@@ -1,0 +1,70 @@
+# Trusting internal / self-signed CAs on Linux clients
+
+## When this applies
+
+Browser shows `ERR_CERT_AUTHORITY_INVALID` (or `SEC_ERROR_UNKNOWN_ISSUER` on Firefox).
+You've confirmed the cert's domain matches and the cert is valid — the issuer just isn't
+trusted by the client. Common causes:
+- **Caddy `tls internal`** — Caddy generates its own CA (most common in this environment)
+- Self-signed cert created with `openssl req -x509`
+- Internal ADCS-issued cert whose root hasn't been distributed to all clients
+
+## Step 1 — Identify the issuing CA
+
+From the client machine that has connectivity to the server:
+
+```bash
+# check what CA issued the server's cert
+echo | openssl s_client -connect it.nomma.tech:443 -servername it.nomma.tech 2>/dev/null \
+  | openssl x509 -noout -issuer -issuer_hash
+```
+
+Caddy's internal CA shows as:
+`issuer=C = Local, O = Caddy Local Authority, CN = Caddy Local Authority - 2026 ECC Root`
+year component varies by cert re-issue date.
+
+## Step 2 — Extract the root CA (Caddy `tls internal`)
+
+From the host running the Caddy container:
+
+```bash
+docker exec $(docker ps -qf name=caddy) cat /data/caddy/pki/authorities/local/root.crt > caddy-root.crt
+```
+
+The path is NOT `/etc/caddy` — it's inside Caddy's data volume at
+`/data/caddy/pki/authorities/local/root.crt` (the default `caddy_data` docker volume or
+bind mount).
+
+### If you can't scp the file
+
+The root CA is a short PEM (~600 bytes). Read it and paste the text directly
+to the client instead of fighting scp/sftp path mismatches (`/workspace` may not be visible
+from the user's SFTP session):
+tFIGHT ING strengths mismatch (`/workspace` may not be visible from
+ated directly and paste it to the client rather than fighting scp paths:
+
+```bash
+# on the container host: just read the cert text
+TER HOST: just read the cert text
+docker exec $(docker ps -qf name=caddy) cat /data/caddy/pki/authorities/local/root .crt
+```
+then paste into a file on the client and verify the fingerprint.
+
+## Ste p 3 — Trust the CA on the client
+
+### Arc h Linux (system-wide, via pki/trust)
+
+```bash
+sudo cp root .crt /etc/ca-certificates/trust-source/anchors/caddy -local .crt
+sudo trust extract -compat
+```
+
+Appli es to all tools and browsers that use the system trust store (curl, Chromium-based,
+Firefox unless it has its own cert store override).
+
+### Debian / Ubuntu
+
+```bash
+sudo cp root .crt /usr/locical/share/ca -certificates/caddy -local .crt
+sudo updte -ca -certificates
+```
