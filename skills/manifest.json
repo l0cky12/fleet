@@ -1,5 +1,13 @@
 [
   {
+    "name": "sol-loop",
+    "kind": "custom",
+    "pack": "ai-skills",
+    "category": "ai-skills",
+    "description": "Use when the user says \"sol loop\".",
+    "path": "custom/sol-loop"
+  },
+  {
     "name": "parent-email-drafter",
     "kind": "custom",
     "pack": "claude.ai",

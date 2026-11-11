@@ -44,6 +44,7 @@ Then commit. The collector rebuilds `skills/custom`, `skills/vendor`, the manife
 |---|---|---|
 | `~/.hermes/skills` | `skills/custom` | Everything except Hermes's bundled skills, hub installs, and copies of vendor packs |
 | claude.ai synced skills | `skills/custom` | Only skills marked as created by you |
+| `~/.local/share/ai-skills` ([fhlkfds/ai-skills](https://github.com/fhlkfds/ai-skills)) | `skills/custom` | Skills that aren't in a vendor pack. Set `AI_SKILLS_DIR` to use another clone. |
 | Claude Code `pstack` plugin | `skills/vendor/pstack` | Full plugin snapshot |
 | Claude Code `mattpocock-skills` plugin | `skills/vendor/mattpocock-skills` | Full plugin snapshot, without `node_modules` |
 | `~/.claude/skills/council` | `skills/vendor/council` | Theo Browne's council skill, MIT |
