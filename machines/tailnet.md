@@ -11,4 +11,3 @@ Generated 2026-11-07 22:45 UTC by `scripts/tailnet-snapshot.py` (admin API). Rer
 | [p-5960-3999](p-5960-3999.md) | 100.91.180.4 | windows |  | 1.104.2 | yes | 2026-11-07 22:45 | 2027-04-13 |  |
 | [tailscale](tailscale.md) | 100.67.121.61 | linux | alpine 3.22.5 | 1.102.3 | yes | 2026-11-07 22:45 | never | 0.0.0.0/0, 10.2.1.0/24, 192.168.1.0/24, ::/0 |
 | [tycho](tycho.md) | 100.77.181.106 | linux | Arch Linux | 1.104.4 | no | 2026-11-06 21:37 | 2027-03-24 |  |
-| [wazuh](wazuh.md) | 100.70.206.76 | linux | debian 13.5 | 1.104.1 | yes | 2026-11-07 22:45 | 2027-04-05 |  |

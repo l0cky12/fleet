@@ -1,6 +1,6 @@
 # Machines
 
-Every device on the `tail36fb9.ts.net` tailnet. [`tailnet.md`](tailnet.md) is the generated live table with IPs, versions, and key expiry. The pages below hold what the API can't tell you.
+Every device on the `tail36fb9.ts.net` tailnet except wazuh, which this repo leaves out. [`tailnet.md`](tailnet.md) is the generated live table with IPs, versions, and key expiry. The pages below hold what the API can't tell you.
 
 | Machine | What it is | Page |
 |---|---|---|
@@ -10,7 +10,6 @@ Every device on the `tail36fb9.ts.net` tailnet. [`tailnet.md`](tailnet.md) is th
 | p-5960-3999 | "The 3999", a Windows machine | [p-5960-3999.md](p-5960-3999.md) |
 | tycho | Arch Linux, runs the Hermes desktop app. Assumed to be the laptop. | [tycho.md](tycho.md) |
 | tailscale | TrueNAS Tailscale app. Subnet router for both LANs and the exit node. | [tailscale.md](tailscale.md) |
-| wazuh | Wazuh SIEM server | [wazuh.md](wazuh.md) |
 | iphone-15-plus-1 | iPhone. Its device hostname reports as `localhost`. | (table only) |
 
 ## Tailnet facts

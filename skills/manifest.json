@@ -392,22 +392,6 @@
     "path": "custom/tailscale-security-audit"
   },
   {
-    "name": "wazuh-monitoring",
-    "kind": "custom",
-    "pack": "hermes",
-    "category": "devops",
-    "description": "Use for Wazuh cloud log sources, custom rules, FIM/syscheck, SCA custom policy authoring, module debug, rootcheck rule 510 triage, powershell 4104/rule-91822 Defender false positive triage, vulnerability-detector CVE alert suppression, custom rule downgrade/suppression workflow with duplicate-ID and logtest pitfalls, dashboard service diagnostics (ERR_CONNECTION_REFUSED, \"not ready yet\"), indexer health checks, startup troubleshooting.",
-    "path": "custom/wazuh-monitoring"
-  },
-  {
-    "name": "wazuh-rule-load-diagnostics",
-    "kind": "custom",
-    "pack": "hermes",
-    "category": "devops",
-    "description": "Use when Wazuh rules report Signature ID not found.",
-    "path": "custom/wazuh-rule-load-diagnostics"
-  },
-  {
     "name": "windows-performance-diagnostics",
     "kind": "custom",
     "pack": "hermes",
