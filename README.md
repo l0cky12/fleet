@@ -1,6 +1,6 @@
 # fleet
 
-This repo describes every machine on the tailnet, and it holds the agent skills for those machines. Clone it on a new machine and run one command to get your skills into Claude Code, Codex, Grok, and Hermes.
+This repo describes every machine on the tailnet except wazuh, and it holds the agent skills for those machines. Clone it on a new machine and run one command to get your skills into Claude Code, Codex, Grok, and Hermes.
 
 | Folder | What's in it |
 |---|---|
@@ -42,7 +42,7 @@ Then commit. The collector rebuilds `skills/custom`, `skills/vendor`, the manife
 
 | Source on hermes | Goes to | Rule |
 |---|---|---|
-| `~/.hermes/skills` | `skills/custom` | Everything except Hermes's bundled skills, hub installs, and copies of vendor packs |
+| `~/.hermes/skills` | `skills/custom` | Everything except Hermes's bundled skills, hub installs, copies of vendor packs, and `wazuh*` skills |
 | claude.ai synced skills | `skills/custom` | Only skills marked as created by you |
 | `~/.local/share/ai-skills` ([fhlkfds/ai-skills](https://github.com/fhlkfds/ai-skills)) | `skills/custom` | Skills that aren't in a vendor pack. Set `AI_SKILLS_DIR` to use another clone. |
 | Claude Code `pstack` plugin | `skills/vendor/pstack` | Full plugin snapshot |

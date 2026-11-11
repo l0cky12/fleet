@@ -15,6 +15,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 KEY_FILE = Path.home() / ".config/tailscale/api-key"
+LEFT_OUT_HOSTS = {"wazuh"}
 
 
 def distro(d: dict) -> str:
@@ -66,7 +67,7 @@ def from_cli():
 
 def main():
     key = os.environ.get("TS_API_KEY") or (KEY_FILE.read_text().strip() if KEY_FILE.exists() else "")
-    rows = from_api(key) if key else from_cli()
+    rows = [r for r in (from_api(key) if key else from_cli()) if r["host"] not in LEFT_OUT_HOSTS]
     rows.sort(key=lambda r: r["host"])
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     lines = [
