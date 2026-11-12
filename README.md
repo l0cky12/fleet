@@ -1,11 +1,12 @@
 # fleet
 
-This repo describes every machine on the tailnet except wazuh, and it holds the agent skills for those machines. Clone it on a new machine and run one command to get your skills into Claude Code, Codex, Grok, and Hermes.
+This repo describes every machine on the tailnet except wazuh, and it holds the agent skills and global rules for those machines. Clone it on a new machine and run one command to get your skills into Claude Code, Codex, Grok, and Hermes.
 
 | Folder | What's in it |
 |---|---|
 | [`machines/`](machines/README.md) | One page per machine, plus [`tailnet.md`](machines/tailnet.md), a generated table of every Tailscale device. |
 | [`skills/`](skills/README.md) | Skills you wrote in `custom/`, and third-party packs in `vendor/`. [`skills/README.md`](skills/README.md) is the full catalog. |
+| [`rules/`](rules/AGENTS.md) | Global rules every agent follows on every repo, such as waiting for a PR's checks to pass before calling it done. |
 | [`scripts/`](scripts) | The tools that build and deploy this repo. |
 
 ## Set up a new machine
@@ -27,7 +28,17 @@ Skills are symlinked into the repo, so `git pull` updates them everywhere. Each 
 | Grok | `~/.grok/skills` | nothing when Claude Code is present, because Grok already reads `~/.claude/skills` |
 | Hermes | `~/.hermes/skills/fleet` | custom skills that aren't already there |
 
-Flags: `--agents claude,codex` limits targets, `--copy` copies instead of linking (use it on Windows), and `--force` backs up a conflicting real folder to `~/.fleet-backup/`. `--uninstall` removes only the links this script made.
+The installer also sets up [`rules/AGENTS.md`](rules/AGENTS.md) as each agent's global rules:
+
+| Agent | How it gets the rules |
+|---|---|
+| Claude Code | An `@` import line added to the end of `~/.claude/CLAUDE.md` |
+| Codex | `~/.codex/AGENTS.md` links to it |
+| Grok | `~/.grok/AGENTS.md` links to it |
+
+Edit the rules in this repo, commit, and `git pull` on each machine. Don't put repo-specific rules here; those go in that repo's own `AGENTS.md`.
+
+Flags: `--agents claude,codex` limits targets, `--copy` copies instead of linking (use it on Windows), and `--force` backs up a conflicting real folder to `~/.fleet-backup/`. `--uninstall` removes only the links and the import line this script made.
 
 ## Keep it current
 
