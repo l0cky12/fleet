@@ -1,10 +1,10 @@
 # Skills catalog
 
-Each folder here is one skill, copied from [mattpocock/skills](https://github.com/mattpocock/skills) or [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude). Both are MIT; each skill folder carries its license.
+Each folder here is one skill, copied from [mattpocock/skills](https://github.com/mattpocock/skills) or [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude), except `council`, which comes from [fhlkfds/ai-skills](https://github.com/fhlkfds/ai-skills/tree/main/skills/council) (adapted from Theo Browne's [tstack](https://github.com/t3dotgg/tstack)) and adds Grok as a third member. All are MIT; each skill folder carries its license.
 
 - `manifest.json` is the machine-readable list that `scripts/install-skills.py` reads.
 
-## Skills (53)
+## Skills (54)
 
 | Skill | Source | Category | What it does |
 |---|---|---|---|
@@ -61,3 +61,4 @@ Each folder here is one skill, copied from [mattpocock/skills](https://github.co
 | [`principle-subtract-before-you-add`](principle-subtract-before-you-add/SKILL.md) | pstack |  | Apply when sequencing an addition, refactor, or rewrite. Remove dead code, redundant validators, and stub references first, then build on... |
 | [`principle-test-behavior-not-implementation`](principle-test-behavior-not-implementation/SKILL.md) | pstack |  | Apply when you write, change, or keep a test. Assert what the code's users can observe, so that the test fails when that behavior breaks ... |
 | [`principle-type-system-discipline`](principle-type-system-discipline/SKILL.md) | pstack |  | Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepre... |
+| [`council`](council/SKILL.md) | council |  | Review or feedback from three delegates: Claude, Codex, and Grok 4.7. Trigger this if the user says 'council'. |
