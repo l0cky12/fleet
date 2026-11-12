@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deploy this repo's skills into each agent's skills dir on this machine.
+"""Deploy this repo's skills and global rules into each agent on this machine.
 
 Default mode symlinks to the repo checkout so `git pull` updates skills.
 Targets are rows in TARGETS; add an agent by adding a row.
@@ -18,6 +18,13 @@ from typing import Callable
 
 REPO = Path(__file__).resolve().parent.parent
 SKILLS = REPO / "skills"
+RULES = REPO / "rules" / "AGENTS.md"
+
+# Where each agent reads its global rules file. Claude is not here: its
+# ~/.claude/CLAUDE.md holds personal settings too, so it imports RULES instead.
+RULE_LINKS = {"codex": ".codex/AGENTS.md", "grok": ".grok/AGENTS.md"}
+CLAUDE_IMPORT = f"@{RULES}"
+CLAUDE_BLOCK = f"\n## Fleet rules\n\n{CLAUDE_IMPORT}\n"
 
 # Earlier wins when two selected skills share a name.
 PRECEDENCE = ["custom", "mattpocock-skills", "pstack", "council", "codex-loose"]
@@ -147,8 +154,10 @@ class Runner:
             self.say(f"{'copy' if self.copy else 'link'} {dest} <- {src}")
             return
         dest.parent.mkdir(parents=True, exist_ok=True)
-        if self.copy:
+        if self.copy and src.is_dir():
             shutil.copytree(src, dest, symlinks=True)
+        elif self.copy:
+            shutil.copy2(src, dest)
         else:
             dest.symlink_to(src)
 
@@ -189,6 +198,49 @@ def install(target: Target, manifest: list, runner: Runner) -> str:
             f"{len(lost)} collisions")
 
 
+def claude_md() -> Path:
+    return home() / ".claude" / "CLAUDE.md"
+
+
+def install_rules(names: set, runner: Runner):
+    counts: Counter = Counter()
+    for agent, rel in RULE_LINKS.items():
+        if agent in names:
+            runner.place(agent, home() / rel, RULES, counts)
+    if "claude" in names:
+        path = claude_md()
+        text = path.read_text() if path.exists() else ""
+        if CLAUDE_IMPORT in text.splitlines():
+            counts["unchanged"] += 1
+        else:
+            runner.say(f"add {CLAUDE_IMPORT} to {path}")
+            counts["linked"] += 1
+            if not runner.dry:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                sep = "" if text.endswith("\n") or not text else "\n"
+                path.write_text(text + sep + CLAUDE_BLOCK)
+    print(f"rules: {counts['linked']} linked, {counts['replaced']} replaced, "
+          f"{counts['unchanged']} unchanged, {counts['skipped']} skipped")
+
+
+def uninstall_rules(names: set, dry: bool) -> str:
+    removed = 0
+    for agent, rel in RULE_LINKS.items():
+        link = home() / rel
+        if agent in names and link.is_symlink() and os.path.realpath(link) == str(RULES):
+            print(("[dry-run] " if dry else "") + f"unlink {link}")
+            if not dry:
+                link.unlink()
+            removed += 1
+    path = claude_md()
+    if "claude" in names and path.exists() and CLAUDE_BLOCK in path.read_text():
+        print(("[dry-run] " if dry else "") + f"remove {CLAUDE_IMPORT} from {path}")
+        if not dry:
+            path.write_text(path.read_text().replace(CLAUDE_BLOCK, ""))
+        removed += 1
+    return f"rules: removed {removed}"
+
+
 def install_plugins(dry: bool):
     if shutil.which("claude") is None:
         print("plugins: claude not on PATH, skipping")
@@ -223,19 +275,21 @@ def main() -> int:
         print("no agents detected; pass --agents to force")
         return 1
 
+    names = {t.name for t in selected}
     if args.uninstall:
         for t in selected:
             print(uninstall(t, args.dry_run))
+        print(uninstall_rules(names, args.dry_run))
         return 0
 
     manifest = load_manifest()
     runner = Runner(args)
-    names = {t.name for t in selected}
     for t in selected:
         if t.redundant(names):
             print(f"{t.name}: nothing to do, it already reads ~/.claude/skills")
             continue
         print(install(t, manifest, runner))
+    install_rules(names, runner)
     if args.plugins:
         install_plugins(args.dry_run)
     return 0
