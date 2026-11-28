@@ -78,9 +78,9 @@ repo's `AGENTS.md` can set fewer, never more.
 
 Stop early when a review meets "Approved". After the last round, the third
 unless the repo set fewer, do not send the change for another review. Run
-the checks again and open the PR for human review, as described in "Stop".
-When a review fails to produce a verdict and you move to a fallback, the
-fallback reruns the same round. It does not start a new one.
+the checks again, then follow "Out of rounds" in "Stop". When a review
+fails to produce a verdict and you move to a fallback, the fallback reruns
+the same round. It does not start a new one.
 
 Round 1 brief:
 
@@ -106,13 +106,14 @@ evidence, or decline a nit as a follow-up.
   that APPROVE from Sol High, unless the loop has moved to a fallback.
 - Out of rounds: the last allowed round finished without meeting
   "Approved". Do not review again. Open the PR, or update it if one exists,
-  with `Needs human review` at the top of its description. List every
-  finding still open or fixed in the last round, with what you changed or
-  why you declined it, and the results of the final checks.
+  with `Needs human review` at the top of its description. Under it, list
+  every finding still open or fixed in the last round, with what you
+  changed or why you declined it, and the results of the final checks.
 - Stuck: a dispute survives two replies. Show both sides and let the user
-  decide.
+  decide. If the rounds have also run out, follow "Out of rounds" instead
+  and list the dispute with both sides in the PR.
 - No reviewer could run: put a "Not reviewed" warning at the top of the PR
   description and follow the repo's rule for a review that can't run.
 
 Add to the PR description:
-`Reviewed with sol-loop: <N> rounds with <model and effort per round>. Sol verdict: <approved|needs human review>`
+`Reviewed with sol-loop: <N> reviews with <model and effort per round>. Sol verdict: <approved|needs human review>`
