@@ -8,10 +8,44 @@ description: Use when the user says "sol loop".
 Have an outside model review your change in a loop, before or after filing a
 PR. Make the smallest changes that satisfy it, and push back on scope creep.
 
-`~/.claude/CLAUDE.md` names the reviewers and their CLI commands. The repo's
-`AGENTS.md` sets round limits, review guidelines, labels and merge rules. If
-it doesn't set a round limit, use 3, or 5 while a blocker is open on
-security, auth, data loss or concurrency.
+`~/.claude/CLAUDE.md` names the Grok fallback and the CLI commands. The
+Codex model and effort come from "Reviewer model selection" below, not from
+CLAUDE.md; put them in the command's `-m` and `model_reasoning_effort`. The
+repo's `AGENTS.md` sets round limits, review guidelines, labels and merge
+rules. If it doesn't set a round limit, use 3, or 5 while a blocker is open
+on security, auth, data loss or concurrency.
+
+## Reviewer model selection
+
+Select the reviewer model and reasoning effort independently for each round.
+
+### Terra: gpt-6.1-terra
+
+- Low: documentation-only changes.
+- Medium: simple UI, styling, and configuration changes that do not affect
+  security or permissions.
+- High: routine bug fixes, small features, tests, and follow-up verification
+  of resolved findings.
+
+### Sol: gpt-6.2-sol
+
+- Medium: standard initial reviews, multi-file changes, and changes affecting
+  multiple components.
+- High: security, authentication, authorization, concurrency, database
+  migrations, data loss risks, complex architecture, and disputed findings.
+
+### Selection rules
+
+- Prefer Terra when the change is low risk.
+- Prefer Sol when the change is complex or high risk.
+- Use Terra High for routine follow-up verification.
+- Use Sol High to resolve disputed blocker findings.
+- High-risk changes require final approval from Sol High.
+- If the risk is uncertain, use Sol Medium or High, depending on the
+  potential impact.
+- Do not escalate solely because of diff size.
+- Do not downgrade a high-risk review to save usage.
+- Once the loop switches to Grok, remain on Grok.
 
 ## 1. Scope
 
@@ -29,6 +63,8 @@ security, auth, data loss or concurrency.
 
 1. Run `~/.claude/skills/sol-loop/codex-limits.sh`. Use Codex unless it
    prints `BLOCKED`, then Grok. Once a loop is on Grok, it stays on Grok.
+   On Codex, pick this round's model and effort from "Reviewer model
+   selection", and note them in the ledger.
 2. In T3, start the review with `delegate_task` (`role: "review"`,
    `mode: "async"`, effort in `target.options`, a new `clientRequestId` each
    round). Outside T3, run the CLAUDE.md command in the background. Every
@@ -76,6 +112,8 @@ behavior changed since the last approval. A round with only nits ends the
 loop.
 
 - Approved: APPROVE on the current diff, with no blocker or should open.
+  A high-risk change needs that APPROVE from Sol High, unless the loop is
+  on Grok.
 - Stuck: a dispute survives two replies, or the budget runs out. Show both
   sides in 2 or 3 lines and let the user decide.
 - No reviewer: Codex and Grok are both out. Don't wait. Put this at the top
@@ -92,7 +130,7 @@ loop.
 
 Push only if the user asked. Add this line to the PR description:
 
-`Reviewed with sol-loop: <N> rounds with <model(s)>. Sol verdict: approved`
+`Reviewed with sol-loop: <N> rounds with <model and effort per round>. Sol verdict: approved`
 
 If Grok reviewed, name it and say why. Report the rounds, reviewers, fixes,
 declined findings with reasons, diff size before and after, and whether you
