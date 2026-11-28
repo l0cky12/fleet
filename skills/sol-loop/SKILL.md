@@ -67,8 +67,20 @@ Select the Codex model and reasoning effort independently for each round.
 ## Rounds
 
 Review the diff from `git merge-base HEAD origin/<base>` to the working
-tree, the same diff every round. Run the checks first. The repo's
-`AGENTS.md` sets the round limit, or else 3.
+tree, the same diff every round. Run the checks first.
+
+A round is one review followed by one fix pass. Run at most 3 rounds. A
+repo's `AGENTS.md` can set fewer, never more.
+
+1. The reviewer reviews the change, and you fix what it finds.
+2. The reviewer reviews the change again, with your fixes, and you fix again.
+3. The reviewer reviews it once more, and you fix again.
+
+Stop early when a review meets "Approved". After the last round, the third
+unless the repo set fewer, do not send the change for another review. Run
+the checks again, then follow "Out of rounds" in "Stop". When a review
+fails to produce a verdict and you move to a fallback, the fallback reruns
+the same round. It does not start a new one.
 
 Round 1 brief:
 
@@ -92,10 +104,17 @@ evidence, or decline a nit as a follow-up.
 
 - Approved: APPROVE with no blocker or should open. A high-risk change needs
   that APPROVE from Sol High, unless the loop has moved to a fallback.
-- Stuck: a dispute survives two replies, or the rounds run out. Show both
-  sides and let the user decide.
+- Out of rounds: the last allowed round finished without meeting
+  "Approved". Do not review again. Open the PR, or update it if one exists,
+  with `Needs human review` at the top of its description. Under it, list
+  every finding still open or fixed in the last round, with what you
+  changed or why you declined it, and the results of the final checks.
+- Stuck: a dispute survives two replies. Show both sides and let the user
+  decide. If this happens in the last allowed round, finish its fix pass,
+  then follow "Out of rounds" and list the dispute with both sides in the
+  PR.
 - No reviewer could run: put a "Not reviewed" warning at the top of the PR
   description and follow the repo's rule for a review that can't run.
 
 Add to the PR description:
-`Reviewed with sol-loop: <N> rounds with <model and effort per round>. Sol verdict: approved`
+`Reviewed with sol-loop: <N> reviews with <model and effort per review>. Sol verdict: <approved|needs human review>`
