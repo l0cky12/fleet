@@ -430,5 +430,13 @@
     "category": "",
     "description": "Trigger this if the user says 'council'.",
     "path": "council"
+  },
+  {
+    "name": "sol-loop",
+    "kind": "custom",
+    "pack": "ai-skills",
+    "category": "",
+    "description": "Use when the user says \"sol loop\".",
+    "path": "sol-loop"
   }
 ]
