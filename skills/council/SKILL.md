@@ -25,10 +25,10 @@ number in the provider's live model list. Look it up each time the council
 runs. Do not take their version number from this skill, an older PR, a memory,
 or your own knowledge, because the providers release new models.
 
-In T3 Code, call `orchestrator_capabilities` and pick each model from its
-list. If the short list leaves a model out, call it again with `search` (for
-example `sol`, `opus`, or `grok`). Then call `delegate_task` once per model,
-in parallel:
+In T3 Code, call `orchestrator_capabilities` and pick the Claude and Codex
+models from its list. If the short list leaves one out, call it again with
+`search` (for example `sol` or `opus`). For Grok, use `grok-4.6` even when a
+newer Grok is listed. Then call `delegate_task` once per model, in parallel:
 
 | Member | Provider | Effort option |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ Rounds: 2
 | `<grok model id>` | 8/10 | 9/10 |
 ```
 
-Name each delegate by the model id you looked up for this run.
+Name each delegate by the model id it ran on.
 If a delegate gives no score, write `no score`. Do not invent one.
 If the PR is open, edit the description. Do not post a comment for this.
 If there is no PR, put the same results in the final reply only.
