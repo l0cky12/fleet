@@ -18,17 +18,17 @@ Otherwise use these three, each at `xhigh` reasoning effort:
 | --- | --- |
 | Claude | The newest Claude Opus model. |
 | Codex | The newest GPT Sol model, an id shaped `gpt-<version>-sol`. |
-| Grok | The newest full Grok model, an id shaped `grok-<version>`. Never a Fast or `build-fast` variant. |
+| Grok | `grok-4.6`. Never `grok-4.7`, and never a Fast or `build-fast` variant. |
 
-The newest model is the one with the highest version number in the provider's
-live model list. Look it up each time the council runs. Do not take a version
-number from this skill, an older PR, a memory, or your own knowledge, because
-the providers release new models.
+For Claude and Codex, the newest model is the one with the highest version
+number in the provider's live model list. Look it up each time the council
+runs. Do not take their version number from this skill, an older PR, a memory,
+or your own knowledge, because the providers release new models.
 
-In T3 Code, call `orchestrator_capabilities` and pick each model from its
-list. If the short list leaves a model out, call it again with `search` (for
-example `sol`, `opus`, or `grok`). Then call `delegate_task` once per model,
-in parallel:
+In T3 Code, call `orchestrator_capabilities` and pick the Claude and Codex
+models from its list. If the short list leaves one out, call it again with
+`search` (for example `sol` or `opus`). For Grok, use `grok-4.6` even when a
+newer Grok is listed. Then call `delegate_task` once per model, in parallel:
 
 | Member | Provider | Effort option |
 | --- | --- | --- |
@@ -38,14 +38,14 @@ in parallel:
 
 Elsewhere, run Claude with the harness's subagent tool, model alias `opus`
 (the alias always points to the newest Opus) and effort `xhigh`. Run Codex and
-Grok through their CLIs. Look up the newest model first:
+Grok through their CLIs. Look up the newest Sol model first:
 
 ```bash
 SOL=$(codex debug models | python3 -c 'import json, re, sys
 ids = [m["slug"] for m in json.load(sys.stdin)["models"]
        if re.fullmatch(r"gpt-[\d.]+-sol", m["slug"])]
 print(max(ids, key=lambda s: [int(n) for n in re.findall(r"\d+", s)]))')
-GROK=$(grok models | awk '{print $2}' | grep -E '^grok-[0-9.]+$' | sort -V | tail -1)
+GROK=grok-4.6
 
 codex exec -s read-only -m "$SOL" -c model_reasoning_effort="xhigh" \
   --ephemeral -C <repo> -o <reply-file> "<brief>"
@@ -54,7 +54,7 @@ grok -p "<brief>" -m "$GROK" --effort xhigh --sandbox read-only \
   --always-approve --no-subagents --cwd <repo> > <reply-file>
 ```
 
-If a lookup finds no model, the newest model does not accept `xhigh`, you
+If a lookup finds no model, a chosen model does not accept `xhigh`, you
 cannot reach all three providers, or a named member is unavailable, report it
 instead of substituting.
 
@@ -81,7 +81,7 @@ Rounds: 2
 | `<grok model id>` | 8/10 | 9/10 |
 ```
 
-Name each delegate by the model id you looked up for this run.
+Name each delegate by the model id it ran on.
 If a delegate gives no score, write `no score`. Do not invent one.
 If the PR is open, edit the description. Do not post a comment for this.
 If there is no PR, put the same results in the final reply only.

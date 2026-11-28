@@ -14,3 +14,8 @@ and end your turn. On each wake:
   `unwatch_pull_request`.
 Never say a PR is done while a check is pending or failing.
 Outside T3 Code, run `gh pr checks <number> --watch` instead.
+
+## Models
+
+For Grok, use `grok-4.6`. Don't use `grok-4.7` or `grok-4.7-build-fast`,
+even when a skill or doc says to pick the newest Grok model.
