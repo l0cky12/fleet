@@ -1,10 +1,10 @@
 # Skills catalog
 
-Each folder here is one skill, copied from [mattpocock/skills](https://github.com/mattpocock/skills) or [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude), except `council`, which comes from [fhlkfds/ai-skills](https://github.com/fhlkfds/ai-skills/tree/main/skills/council) (adapted from Theo Browne's [tstack](https://github.com/t3dotgg/tstack)) and adds Grok as a third member. All are MIT; each skill folder carries its license.
+Each folder here is one skill, copied from [mattpocock/skills](https://github.com/mattpocock/skills) or [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude), except `council`, which comes from [fhlkfds/ai-skills](https://github.com/fhlkfds/ai-skills/tree/main/skills/council) (adapted from Theo Browne's [tstack](https://github.com/t3dotgg/tstack)) and adds Grok as a third member, and `sol-loop`, also from [fhlkfds/ai-skills](https://github.com/fhlkfds/ai-skills/tree/main/skills/sol-loop). All are MIT; each skill folder carries its license.
 
 - `manifest.json` is the machine-readable list that `scripts/install-skills.py` reads.
 
-## Skills (54)
+## Skills (55)
 
 | Skill | Source | Category | What it does |
 |---|---|---|---|
@@ -62,3 +62,4 @@ Each folder here is one skill, copied from [mattpocock/skills](https://github.co
 | [`principle-test-behavior-not-implementation`](principle-test-behavior-not-implementation/SKILL.md) | pstack |  | Apply when you write, change, or keep a test. Assert what the code's users can observe, so that the test fails when that behavior breaks ... |
 | [`principle-type-system-discipline`](principle-type-system-discipline/SKILL.md) | pstack |  | Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepre... |
 | [`council`](council/SKILL.md) | council |  | Review or feedback from three delegates, at xhigh effort: the newest Claude Opus, the newest GPT Sol, and Grok 4.6. Trigger this if the user says 'council'. |
+| [`sol-loop`](sol-loop/SKILL.md) | ai-skills |  | Have Codex (Grok as fallback) review your change in a loop, before or after filing a PR. Use when the user says "sol loop". |
