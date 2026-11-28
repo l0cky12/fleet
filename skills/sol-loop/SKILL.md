@@ -67,8 +67,20 @@ Select the Codex model and reasoning effort independently for each round.
 ## Rounds
 
 Review the diff from `git merge-base HEAD origin/<base>` to the working
-tree, the same diff every round. Run the checks first. The repo's
-`AGENTS.md` sets the round limit, or else 3.
+tree, the same diff every round. Run the checks first.
+
+A round is one review followed by one fix pass. Run at most 3 rounds. A
+repo's `AGENTS.md` can set fewer, never more.
+
+1. The reviewer reviews the change, and you fix what it finds.
+2. The reviewer reviews those fixes, and you fix again.
+3. The reviewer reviews the new fixes, and you fix again.
+
+After the last fix, the third unless the repo set fewer, do not send the
+change for another review. Open the PR for human review, as described in
+"Stop". When a reviewer times out, errors, or hits a usage limit and you
+move to a fallback, the fallback reruns the same round. It does not start
+a new one.
 
 Round 1 brief:
 
@@ -92,10 +104,13 @@ evidence, or decline a nit as a follow-up.
 
 - Approved: APPROVE with no blocker or should open. A high-risk change needs
   that APPROVE from Sol High, unless the loop has moved to a fallback.
-- Stuck: a dispute survives two replies, or the rounds run out. Show both
-  sides and let the user decide.
+- Out of rounds: the last round's fixes are in. Do not review again. Open
+  the PR with `Needs human review` at the top of its description, and list
+  the findings from the last round with what you changed for each.
+- Stuck: a dispute survives two replies. Show both sides and let the user
+  decide.
 - No reviewer could run: put a "Not reviewed" warning at the top of the PR
   description and follow the repo's rule for a review that can't run.
 
 Add to the PR description:
-`Reviewed with sol-loop: <N> rounds with <model and effort per round>. Sol verdict: approved`
+`Reviewed with sol-loop: <N> rounds with <model and effort per round>. Sol verdict: <approved|needs human review>`
