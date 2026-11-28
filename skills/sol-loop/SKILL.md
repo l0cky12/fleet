@@ -110,10 +110,11 @@ evidence, or decline a nit as a follow-up.
   every finding still open or fixed in the last round, with what you
   changed or why you declined it, and the results of the final checks.
 - Stuck: a dispute survives two replies. Show both sides and let the user
-  decide. If the rounds have also run out, follow "Out of rounds" instead
-  and list the dispute with both sides in the PR.
+  decide. If this happens in the last allowed round, finish its fix pass,
+  then follow "Out of rounds" and list the dispute with both sides in the
+  PR.
 - No reviewer could run: put a "Not reviewed" warning at the top of the PR
   description and follow the repo's rule for a review that can't run.
 
 Add to the PR description:
-`Reviewed with sol-loop: <N> reviews with <model and effort per round>. Sol verdict: <approved|needs human review>`
+`Reviewed with sol-loop: <N> reviews with <model and effort per review>. Sol verdict: <approved|needs human review>`
