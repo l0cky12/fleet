@@ -1,10 +1,10 @@
 # Skills catalog
 
-Each folder here is one skill, copied from [mattpocock/skills](https://github.com/mattpocock/skills) or [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude), except `council`, which comes from [fhlkfds/ai-skills](https://github.com/fhlkfds/ai-skills/tree/main/skills/council) (adapted from Theo Browne's [tstack](https://github.com/t3dotgg/tstack)) and adds Grok as a third member, and `sol-loop`, also from [fhlkfds/ai-skills](https://github.com/fhlkfds/ai-skills/tree/main/skills/sol-loop). All are MIT; each skill folder carries its license.
+Each folder here is one skill, copied from [mattpocock/skills](https://github.com/mattpocock/skills) or [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude), except `council`, which comes from [fhlkfds/ai-skills](https://github.com/fhlkfds/ai-skills/tree/main/skills/council) (adapted from Theo Browne's [tstack](https://github.com/t3dotgg/tstack)) and adds Grok as a third member, and `sol-loop`, also from [fhlkfds/ai-skills](https://github.com/fhlkfds/ai-skills/tree/main/skills/sol-loop), except `no-slop-ui`, which is written in-house. All are MIT; each skill folder carries its license.
 
 - `manifest.json` is the machine-readable list that `scripts/install-skills.py` reads.
 
-## Skills (55)
+## Skills (56)
 
 | Skill | Source | Category | What it does |
 |---|---|---|---|
@@ -63,3 +63,4 @@ Each folder here is one skill, copied from [mattpocock/skills](https://github.co
 | [`principle-type-system-discipline`](principle-type-system-discipline/SKILL.md) | pstack |  | Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepre... |
 | [`council`](council/SKILL.md) | council |  | Review or feedback from three delegates, at xhigh effort: the newest Claude Opus, the newest GPT Sol, and Grok 4.6. Trigger this if the user says 'council'. |
 | [`sol-loop`](sol-loop/SKILL.md) | ai-skills |  | Have Codex review your change in rounds, with Grok and then a stronger Claude model as fallbacks. Use when the user says "sol loop". |
+| [`no-slop-ui`](no-slop-ui/SKILL.md) | fleet | design | Build or restyle any UI without the AI-generated look: banned tells, type, color, layout, copy, and DESIGN.md rules, worked in passes with a screenshot critique. Use when building or restyling a screen. |
