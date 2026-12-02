@@ -438,5 +438,13 @@
     "category": "",
     "description": "Use when the user says \"sol loop\".",
     "path": "sol-loop"
+  },
+  {
+    "name": "no-slop-ui",
+    "kind": "custom",
+    "pack": "fleet",
+    "category": "design",
+    "description": "Build or restyle any UI without the AI-generated look: banned tells, type, color, layout, copy, and DESIGN.md rules, worked in passes with a screenshot critique. Use when building or restyling a screen.",
+    "path": "no-slop-ui"
   }
 ]
