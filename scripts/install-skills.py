@@ -18,7 +18,6 @@ from typing import Callable
 
 REPO = Path(__file__).resolve().parent.parent
 SKILLS = REPO / "skills"
-LOCKY = SKILLS / "locky"
 RULES = REPO / "rules" / "AGENTS.md"
 
 # Where each agent reads its global rules file. Claude is not here: its
@@ -91,15 +90,17 @@ TARGETS = [
 
 
 def load_manifest() -> list:
-    return json.loads((SKILLS / "manifest.json").read_text())
-
-
-def load_locky() -> list:
-    return [
-        {"name": skill.parent.name, "kind": "custom",
-         "path": skill.parent.relative_to(SKILLS).as_posix()}
-        for skill in sorted(LOCKY.glob("*/SKILL.md"))
+    # Skills listed in manifest.json, plus any other skills/<name>/SKILL.md
+    # (the Locky skills), so the collector rewriting the manifest drops none.
+    listed = json.loads((SKILLS / "manifest.json").read_text())
+    known = {entry["name"] for entry in listed}
+    extra = [
+        {"name": skill.parent.name, "kind": "custom", "pack": "locky",
+         "path": skill.parent.name}
+        for skill in sorted(SKILLS.glob("*/SKILL.md"))
+        if skill.parent.name not in known
     ]
+    return listed + extra
 
 
 def group_of(entry: dict) -> str:
@@ -130,8 +131,6 @@ class Runner:
         self.copy = args.copy
         self.force = args.force
         self.dry = args.dry_run
-        self.locky = args.locky
-        self.planned_skills: set[Path] = set()
         self.stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
 
     def say(self, msg: str):
@@ -140,11 +139,7 @@ class Runner:
     def place(self, agent: str, dest: Path, src: Path, counts: Counter):
         is_link = dest.is_symlink()
         current = Path(os.path.realpath(dest)) if is_link else None
-        if current and current.is_relative_to(LOCKY) and not self.locky:
-            self.say(f"skip {dest}: Locky is installed")
-            counts["skipped"] += 1
-            return
-        if current and (not self.locky or current.is_relative_to(SKILLS)):
+        if current:
             if not self.copy and os.readlink(dest) == str(src):
                 counts["unchanged"] += 1
                 return
@@ -171,8 +166,6 @@ class Runner:
         else:
             counts["linked"] += 1
         if self.dry:
-            if self.locky:
-                self.planned_skills.add(dest)
             self.say(f"{'copy' if self.copy else 'link'} {dest} <- {src}")
             return
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -184,7 +177,7 @@ class Runner:
             dest.symlink_to(src)
 
 
-def uninstall(target: Target, dry: bool, locky: bool) -> str:
+def uninstall(target: Target, dry: bool) -> str:
     d = target.skills_dir()
     removed = 0
     if d.is_dir():
@@ -192,7 +185,7 @@ def uninstall(target: Target, dry: bool, locky: bool) -> str:
             if not entry.is_symlink():
                 continue
             source = Path(os.path.realpath(entry))
-            if not source.is_relative_to(SKILLS) or locky != source.is_relative_to(LOCKY):
+            if not source.is_relative_to(SKILLS):
                 continue
             if dry:
                 print(f"[dry-run] unlink {entry}")
@@ -286,11 +279,7 @@ def main() -> int:
                    help="remove symlinks that point into this repo")
     p.add_argument("--plugins", action="store_true",
                    help="also install mattpocock-skills as a Claude Code plugin")
-    p.add_argument("--locky", action="store_true",
-                   help="install or uninstall only Locky skills, without changing global rules")
     args = p.parse_args()
-    if args.locky and args.plugins:
-        p.error("--locky and --plugins must be run separately")
 
     known = {t.name for t in TARGETS}
     wanted = set(args.agents.split(",")) if args.agents else None
@@ -304,29 +293,18 @@ def main() -> int:
     names = {t.name for t in selected}
     if args.uninstall:
         for t in selected:
-            print(uninstall(t, args.dry_run, args.locky))
-        if not args.locky:
-            print(uninstall_rules(names, args.dry_run))
+            print(uninstall(t, args.dry_run))
+        print(uninstall_rules(names, args.dry_run))
         return 0
 
-    manifest = load_locky() if args.locky else load_manifest()
+    manifest = load_manifest()
     runner = Runner(args)
     for t in selected:
-        entries = manifest
         if t.redundant(names):
-            if args.locky:
-                shared = home() / ".claude/skills"
-                entries = [entry for entry in manifest
-                           if shared / entry["name"] not in runner.planned_skills
-                           and not (shared / entry["name"] / "SKILL.md").is_file()]
-            else:
-                entries = []
-            if not entries:
-                print(f"{t.name}: nothing to do, it already reads ~/.claude/skills")
-                continue
-        print(install(t, entries, runner))
-    if not args.locky:
-        install_rules(names, runner)
+            print(f"{t.name}: nothing to do, it already reads ~/.claude/skills")
+            continue
+        print(install(t, manifest, runner))
+    install_rules(names, runner)
     if args.plugins:
         install_plugins(args.dry_run)
     return 0

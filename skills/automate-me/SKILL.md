@@ -12,7 +12,7 @@ The owner types fast and answers in a few words. Read a short answer as the full
 
 ## 0. Check for an existing mode skill
 
-Look for `skills/locky/*-mode/SKILL.md` in the fleet repo that matches the owner. Today that is `skills/locky/locky-mode/SKILL.md`. If one exists, ask whether to update it (the default) or start fresh. Starting fresh needs a reason from the owner first. Skip the question if the owner already said "update".
+Look for `skills/*-mode/SKILL.md` in the fleet repo that matches the owner. Today that is `skills/locky-mode/SKILL.md`. If one exists, ask whether to update it (the default) or start fresh. Starting fresh needs a reason from the owner first. Skip the question if the owner already said "update".
 
 In update mode:
 - Mine only history since the file's last commit: `git log -1 --format=%cI -- <path>`.
