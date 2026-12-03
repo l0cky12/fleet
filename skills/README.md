@@ -15,4 +15,4 @@ Each folder here is one skill, copied from [mattpocock/skills](https://github.co
 
 ## Locky
 
-[Locky](LOCKY.md) is Fleet's single-session fork of pstack, used instead of the full pstack plugin to save tokens. Its 69 skills sit in this folder next to the ones above, and they are not listed in `manifest.json`; the installer picks them up from their `SKILL.md` files. Use the [Locky catalog](locky-skills.html) to find a skill.
+[Locky](LOCKY.md) is Fleet's single-session skill pack, independently maintained after a one-time pstack-claude snapshot. The installer discovers the 69 skills directly in this folder. Use the [Locky catalog](locky-skills.html) to find a skill.
