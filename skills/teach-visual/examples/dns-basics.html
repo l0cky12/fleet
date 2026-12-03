@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNS, the basics</title>
+<style>
+:root{
+  --bg:#FBFAF7;--card:#FFFFFF;--ink:#1B1F24;--muted:#4B5563;--line:#C9CED6;--code:#F1F3F6;
+  --blue:#1D4ED8;--orange:#B45309;--green:#15803D;--purple:#6D28D9;--rose:#BE123C;--teal:#0F766E;
+  --onc:#FFFFFF;--base:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0F1319;--card:#171C24;--ink:#E8ECF1;--muted:#A9B3C1;--line:#3A4452;--code:#0C1015;
+    --blue:#7DA2FF;--orange:#F5A25B;--green:#5FD08A;--purple:#B79CFF;--rose:#FF8FA8;--teal:#4FD1C5;
+    --onc:#0F1319;
+  }
+}
+*{box-sizing:border-box}
+html{font-size:var(--base)}
+html.big{--base:21px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,"Segoe UI",Verdana,sans-serif}
+main{max-width:42rem;margin:0 auto;padding:1rem 16px 4rem}
+h1,h2,p,ul,ol,dl{margin:0}
+
+.bar{position:fixed;top:0;left:0;right:0;height:5px;z-index:5}
+.bar i{display:block;height:100%;width:0;background:var(--blue)}
+
+.tools{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:flex-end;margin-bottom:1rem}
+.btn{font:inherit;font-size:.9rem;min-height:44px;padding:.4rem 1rem;border-radius:8px;border:2px solid var(--c,var(--ink));background:var(--card);color:var(--ink);cursor:pointer}
+.btn[aria-pressed="true"],.btn.primary{background:var(--c,var(--ink));color:var(--onc)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,summary:focus-visible,.stepper:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+.hero h1{font-size:2.1rem;line-height:1.15;margin:.5rem 0 .75rem}
+.chip{display:inline-block;background:var(--code);border-radius:999px;padding:.15rem .75rem;font-size:.85rem;color:var(--muted)}
+.lead{font-size:1.25rem;max-width:34rem}
+.gets{list-style:none;padding:0;margin-top:1.1rem;display:grid;gap:.55rem}
+.gets li{position:relative;padding-left:1.6rem}
+.gets li::before{content:"";position:absolute;left:.1rem;top:.5rem;width:.75rem;height:.75rem;border-radius:50%;background:var(--bc)}
+.gets li:nth-child(1){--bc:var(--blue)}
+.gets li:nth-child(2){--bc:var(--orange)}
+.gets li:nth-child(3){--bc:var(--green)}
+
+.c-blue{--c:var(--blue)}.c-orange{--c:var(--orange)}.c-green{--c:var(--green)}
+.c-purple{--c:var(--purple)}.c-rose{--c:var(--rose)}.c-teal{--c:var(--teal)}
+.card{--c:var(--blue);background:var(--card);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:10px;padding:1.1rem 1.1rem 1.25rem;margin:1.5rem 0;transition:opacity .25s}
+.card h2{display:flex;gap:.75rem;align-items:center;font-size:1.3rem;line-height:1.25;margin-bottom:.75rem}
+.card p{margin:.6rem 0;max-width:60ch}
+.badge{flex:none;width:2.2rem;height:2.2rem;display:grid;place-items:center;background:var(--c);color:var(--onc);font-weight:700}
+.s1 .badge{border-radius:50%}
+.s2 .badge{border-radius:6px}
+.s3 .badge{clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)}
+.s4 .badge{border-radius:999px;width:3rem}
+.s5 .badge{clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.s6 .badge{border-radius:50% 0 50% 0}
+html.focus .card{opacity:.35}
+html.focus .card.in-view{opacity:1}
+
+.note{margin:.9rem 0;padding:.6rem .9rem;border-radius:8px;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));background:color-mix(in srgb,var(--c) 10%,var(--card))}
+
+/* Step-through diagram */
+.stepper{margin:1rem 0}
+.stepper svg{display:block;width:100%;max-width:28rem;margin:0 auto;height:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.part .node{fill:var(--card);stroke:var(--muted);stroke-width:2}
+.part .edge{fill:none;stroke:var(--muted);stroke-width:2.5}
+.part .head{fill:var(--muted)}
+.part text{fill:var(--ink);font:600 22px system-ui,"Segoe UI",Verdana,sans-serif}
+.part .sub{fill:var(--muted);font-weight:400;font-size:18px}
+.part.new .node{stroke:var(--c);stroke-width:4;fill:color-mix(in srgb,var(--c) 12%,var(--card))}
+.part.new .edge{stroke:var(--c);stroke-width:4}
+.part.new .head{fill:var(--c)}
+.js .part{opacity:0;transition:opacity .25s}
+.js .part.shown{opacity:1}
+.stepper .ctl{display:none;align-items:center;gap:.75rem;margin-top:.75rem}
+.js .stepper .ctl{display:flex}
+.stepper .lab{color:var(--muted);font-size:.9rem;flex:1;text-align:center}
+.captions{padding-left:1.4rem;margin-top:.75rem}
+.captions li{margin:.35rem 0}
+.js .captions{display:none}
+.cap{font-weight:600;margin-top:.75rem;min-height:3.2em}
+
+/* Code and real output */
+.cmd{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.75rem 0 .4rem}
+.cmd code{background:var(--code);border-radius:6px;padding:.35rem .7rem;font:.95rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--code);border-radius:8px;padding:.8rem 1rem;white-space:pre-wrap;overflow-wrap:anywhere;margin:.5rem 0;font:.85rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.hl{background:color-mix(in srgb,var(--c) 24%,transparent);border-bottom:2px solid var(--c);border-radius:2px}
+.legend{list-style:none;padding:0;display:grid;gap:.4rem;margin-top:.6rem}
+.legend li{display:flex;gap:.6rem;align-items:baseline}
+.legend .sw{flex:none;width:.9rem;height:.9rem;border-radius:3px;background:var(--c);transform:translateY(.1rem)}
+
+/* Term list: a chip per term, one plain line each */
+.terms{display:grid;gap:.6rem;margin-top:.75rem}
+.terms div{display:grid;grid-template-columns:5.2rem 1fr;gap:.75rem;align-items:baseline}
+.terms dt{justify-self:start;font-weight:700;font-size:.9rem;padding:.1rem .7rem;border-radius:6px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 12%,var(--card))}
+.terms dd{margin:0}
+
+details{margin-top:.9rem;padding:0 .9rem;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:600}
+details>*:not(summary){margin-bottom:.8rem}
+
+.next ul{list-style:none;padding:0;display:grid;gap:.5rem;margin-top:.6rem}
+.next li{padding:.55rem .9rem;border:1px dashed var(--line);border-radius:8px}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Page-specific: timeline graphic and footnote */
+.ttl{display:block;width:100%;max-width:28rem;height:auto;margin:.9rem auto}
+.ttl text{fill:var(--ink);font:600 20px system-ui,"Segoe UI",Verdana,sans-serif}
+.ttl .sub{fill:var(--muted);font-weight:400;font-size:18px}
+.ttl .end{fill:var(--muted);font-weight:600;font-size:18px}
+.ttl .ttlbar{fill:color-mix(in srgb,var(--c) 22%,var(--card));stroke:var(--c);stroke-width:3}
+.foot{margin-top:2rem;color:var(--muted);font-size:.85rem}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);border-radius:4px;padding:.05rem .35rem}
+.cmd code{font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="bar" aria-hidden="true"><i></i></div>
+<main>
+
+<div class="tools" role="group" aria-label="Reading options">
+  <button class="btn" type="button" data-tool="focus" aria-pressed="false">Focus mode</button>
+  <button class="btn" type="button" data-tool="big" aria-pressed="false">Bigger text</button>
+</div>
+
+<header class="hero">
+  <span class="chip">About 4 minutes</span>
+  <h1>DNS, the basics</h1>
+  <p class="lead">DNS (the Domain Name System) is the internet's phonebook. It turns a name like example.com into the IP address your computer needs to connect.</p>
+  <ul class="gets">
+    <li>DNS turns names into IP addresses.</li>
+    <li>A lookup asks three kinds of server, one after another.</li>
+    <li>Answers are cached, so changes take time to show up.</li>
+  </ul>
+</header>
+
+<section class="card c-blue s1">
+  <h2><span class="badge">1</span>Computers need numbers, people use names</h2>
+  <p>Every device on the internet has an IP address, like 172.66.147.243. Your computer needs that number to open a connection.</p>
+  <p>Nobody wants to remember numbers. So you type example.com, and DNS finds the number for you.</p>
+  <p class="note"><strong>Example.</strong> When you open a site, your browser asks DNS first. Only after DNS answers does it connect to the site.</p>
+</section>
+
+<section class="card c-orange s2">
+  <h2><span class="badge">2</span>What happens when you type a name</h2>
+  <p>Click through the steps. Each one adds one server.</p>
+  <div class="stepper" tabindex="0" aria-label="Step-through diagram of a DNS lookup. Use the buttons or the arrow keys.">
+    <svg viewBox="0 0 400 300" role="img" aria-label="Your browser asks a resolver. The resolver asks a root server, then a .com server, then the authoritative server for example.com. The answer returns to your browser and the resolver keeps a copy.">
+      <g class="part" data-step="1">
+        <rect class="node" x="2" y="120" width="74" height="60" rx="10"/>
+        <text x="39" y="157" text-anchor="middle">You</text>
+        <rect class="node" x="112" y="120" width="112" height="60" rx="10"/>
+        <text x="168" y="157" text-anchor="middle">Resolver</text>
+        <path class="edge" d="M76 150 H 98"/><polygon class="head" points="98,142 112,150 98,158"/>
+      </g>
+      <g class="part" data-step="2">
+        <rect class="node" x="266" y="14" width="132" height="52" rx="10"/>
+        <text x="332" y="47" text-anchor="middle">Root</text>
+        <path class="edge" d="M224 135 H 240 V 40 H 252"/><polygon class="head" points="252,32 266,40 252,48"/>
+      </g>
+      <g class="part" data-step="3">
+        <rect class="node" x="266" y="124" width="132" height="52" rx="10"/>
+        <text x="332" y="157" text-anchor="middle">.com</text>
+        <path class="edge" d="M224 150 H 252"/><polygon class="head" points="252,142 266,150 252,158"/>
+      </g>
+      <g class="part" data-step="4">
+        <rect class="node" x="266" y="234" width="132" height="52" rx="10"/>
+        <text style="font-size:17px" x="332" y="266" text-anchor="middle">example.com</text>
+        <path class="edge" d="M224 165 H 240 V 260 H 252"/><polygon class="head" points="252,252 266,260 252,268"/>
+      </g>
+      <g class="part" data-step="5">
+        <path class="edge" d="M150 180 V 212 H 39 V 197"/><polygon class="head" points="31,197 39,181 47,197"/>
+        <text class="sub" x="92" y="240" text-anchor="middle">172.66.147.243</text>
+      </g>
+      <g class="part" data-step="6">
+        <rect class="node" x="120" y="30" width="96" height="52" rx="10"/>
+        <text x="168" y="54" text-anchor="middle">Cache</text>
+        <text class="sub" x="168" y="74" text-anchor="middle">300 s</text>
+        <path class="edge" d="M168 120 V 98"/><polygon class="head" points="160,98 168,82 176,98"/>
+      </g>
+    </svg>
+    <ol class="captions">
+      <li>Your browser asks the resolver: "What is example.com?" The resolver is the server your network gave you. It is often your router, your ISP, or 1.1.1.1.</li>
+      <li>The resolver has not seen example.com before, so it asks a root server. The root does not know the IP. It says which servers handle .com.</li>
+      <li>The resolver asks a .com server. That server does not know the IP either. It says example.com is run by hera.ns.cloudflare.com.</li>
+      <li>The resolver asks that authoritative server. It holds the records for example.com, so it answers with the IP: 172.66.147.243.</li>
+      <li>The resolver sends the answer back to your browser. Your browser connects to that IP address.</li>
+      <li>The resolver keeps a copy for 300 seconds. The next person who asks gets the answer straight from the cache.</li>
+    </ol>
+  </div>
+  <details>
+    <summary>Go deeper: who does what</summary>
+    <p>The resolver does the legwork, so it is called a recursive resolver. The other servers only answer for their own part of the naming tree, so they are called authoritative.</p>
+    <p>There are 13 root server names, a to m. Each one is spread over many machines around the world.</p>
+    <p>Before your computer asks a resolver at all, it checks its own cache and its hosts file.</p>
+  </details>
+</section>
+
+<section class="card c-green s3">
+  <h2><span class="badge">3</span>The records DNS stores</h2>
+  <p>A domain holds several kinds of record. Each one answers a different question.</p>
+  <dl class="terms">
+    <div class="c-green"><dt>A</dt><dd>The IPv4 address for a name.</dd></div>
+    <div class="c-green"><dt>AAAA</dt><dd>The IPv6 address for a name.</dd></div>
+    <div class="c-green"><dt>CNAME</dt><dd>An alias. This name points to another name.</dd></div>
+    <div class="c-green"><dt>MX</dt><dd>Which servers receive email for the domain.</dd></div>
+    <div class="c-green"><dt>NS</dt><dd>Which servers are in charge of the domain.</dd></div>
+    <div class="c-green"><dt>TXT</dt><dd>Free text, often used to prove you own a domain.</dd></div>
+  </dl>
+</section>
+
+<section class="card c-purple s4">
+  <h2><span class="badge">4</span>Why DNS changes take time</h2>
+  <p>Every answer comes with a TTL, short for time to live. It is a number of seconds. The resolver keeps the answer that long and does not ask again until it runs out.</p>
+  <svg class="ttl" viewBox="0 0 400 130" role="img" aria-label="A timeline from 0 to 300 seconds. The answer is fetched at 0 seconds, served from the cache until 300 seconds, then fetched again.">
+    <text class="end" x="10" y="34">0 s</text>
+    <text class="end" x="390" y="34" text-anchor="end">300 s</text>
+    <rect class="ttlbar" x="10" y="46" width="380" height="40" rx="8"/>
+    <text x="200" y="72" text-anchor="middle">Cached: no new lookups</text>
+    <text class="sub" x="10" y="114">Fetched from server</text>
+    <text class="sub" x="390" y="114" text-anchor="end">Asks again</text>
+  </svg>
+  <p>So when you change a record, nothing spreads anywhere. Resolvers that cached the old answer keep giving it until their TTL runs out.</p>
+  <details>
+    <summary>Go deeper: choosing a TTL</summary>
+    <p>A short TTL, like 60 seconds, makes changes show up fast but causes more lookups. A long TTL, like a day, is cheaper but slow to change.</p>
+    <p>People often lower the TTL a day before a planned move, then raise it again after.</p>
+  </details>
+</section>
+
+<section class="card c-teal s5">
+  <h2><span class="badge">5</span>Try it yourself</h2>
+  <p>Open a terminal and run this command.</p>
+  <div class="cmd">
+    <code id="cmd1">dig example.com</code>
+    <button class="btn" type="button" data-copy="cmd1">Copy command</button>
+  </div>
+<pre>;; ANSWER SECTION:
+example.com.    <span class="hl c-purple">300</span>   IN   A   <span class="hl c-blue">172.66.147.243</span>
+example.com.    <span class="hl c-purple">300</span>   IN   A   <span class="hl c-blue">104.20.23.154</span>
+
+;; Query time: 5 msec
+;; SERVER: <span class="hl c-orange">100.100.100.100</span>#53(100.100.100.100) (UDP)</pre>
+  <ul class="legend">
+    <li class="c-blue"><span class="sw"></span>The IP addresses. There are two, and your browser can use either.</li>
+    <li class="c-purple"><span class="sw"></span>The TTL in seconds. This answer can be cached for 300 s.</li>
+    <li class="c-orange"><span class="sw"></span>The resolver that answered. Yours will differ.</li>
+  </ul>
+  <p>On Windows there is no dig. Run <code>nslookup example.com</code> instead.</p>
+  <details>
+    <summary>Go deeper: watch the whole chain</summary>
+    <div class="cmd">
+      <code id="cmd2">dig +trace example.com</code>
+      <button class="btn" type="button" data-copy="cmd2">Copy command</button>
+    </div>
+    <p>This does the resolver's job itself, so you see every hop. Each "Received" line names the server that answered. Shortened here.</p>
+<pre>com.           172800 IN NS a.gtld-servers.net.
+;; Received 836 bytes from 192.58.128.30#53(j.root-servers.net)
+
+example.com.   172800 IN NS hera.ns.cloudflare.com.
+;; Received 359 bytes from 192.54.112.30#53(h.gtld-servers.net)
+
+example.com.   300 IN A 172.66.147.243
+;; Received 72 bytes from 173.245.58.162#53(hera.ns.cloudflare.com)</pre>
+  </details>
+</section>
+
+<section class="card c-rose s6">
+  <h2><span class="badge">6</span>When DNS is the problem</h2>
+  <p>If a site will not load, DNS is a common suspect. A quick test is to ask a different resolver and compare.</p>
+  <div class="cmd">
+    <code id="cmd3">dig example.com @1.1.1.1</code>
+    <button class="btn" type="button" data-copy="cmd3">Copy command</button>
+  </div>
+  <p>If that answers and your normal lookup fails, the fault is your resolver, not the site.</p>
+  <details>
+    <summary>Go deeper: other places a name can get stuck</summary>
+    <p>Your computer checks its own cache and its hosts file before it asks a resolver. A wrong line in the hosts file overrides DNS completely.</p>
+    <p>Browsers also keep their own short cache of lookups.</p>
+  </details>
+</section>
+
+<section class="card next c-blue s2">
+  <h2><span class="badge">7</span>Where to go next</h2>
+  <ul>
+    <li>Ask: how does email find my inbox? (MX records)</li>
+    <li>Ask: what does DNSSEC protect, and what does it not?</li>
+    <li>Ask: how do I point my own domain at a server?</li>
+  </ul>
+</section>
+
+<p class="foot">The commands above were run on 3 December 2026. Your numbers will differ.</p>
+
+</main>
+<script>
+(function(){
+  var root=document.documentElement;
+  root.classList.add('js');
+  var store={
+    get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},
+    set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  };
+
+  // Reading options, remembered between visits.
+  [].forEach.call(document.querySelectorAll('[data-tool]'),function(b){
+    var k=b.getAttribute('data-tool');
+    function set(on){root.classList.toggle(k,on);b.setAttribute('aria-pressed',String(on))}
+    set(store.get('tv-'+k)==='1');
+    b.addEventListener('click',function(){
+      var on=!root.classList.contains(k);set(on);store.set('tv-'+k,on?'1':'0');
+    });
+  });
+
+  // Progress bar.
+  var bar=document.querySelector('.bar i');
+  function progress(){
+    var h=root.scrollHeight-window.innerHeight;
+    bar.style.width=(h>0?Math.min(100,window.scrollY/h*100):100)+'%';
+  }
+  window.addEventListener('scroll',progress,{passive:true});
+  window.addEventListener('resize',progress);
+  progress();
+
+  // Focus mode: the card in the middle of the screen stays bright.
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){e.target.classList.toggle('in-view',e.isIntersecting)});
+    },{rootMargin:'-30% 0px -30% 0px'});
+    cards.forEach(function(c){io.observe(c)});
+  }else{
+    cards.forEach(function(c){c.classList.add('in-view')});
+  }
+
+  // Step-through diagrams.
+  function button(label,cls){
+    var b=document.createElement('button');
+    b.type='button';b.className='btn '+(cls||'');b.textContent=label;return b;
+  }
+  [].forEach.call(document.querySelectorAll('.stepper'),function(s){
+    var parts=[].slice.call(s.querySelectorAll('svg [data-step]'));
+    var caps=[].slice.call(s.querySelectorAll('.captions li'));
+    var n=caps.length,i=1;
+    var cap=document.createElement('p');cap.className='cap';cap.setAttribute('aria-live','polite');
+    var ctl=document.createElement('div');ctl.className='ctl';
+    var back=button('Back'),next=button('Next step','primary');
+    var lab=document.createElement('span');lab.className='lab';
+    ctl.appendChild(back);ctl.appendChild(lab);ctl.appendChild(next);
+    s.appendChild(cap);s.appendChild(ctl);
+    function render(){
+      parts.forEach(function(p){
+        var st=+p.getAttribute('data-step');
+        p.classList.toggle('shown',st<=i);p.classList.toggle('new',st===i);
+      });
+      cap.innerHTML=caps[i-1].innerHTML;
+      lab.textContent='Step '+i+' of '+n;
+      back.disabled=i===1;
+      next.textContent=i===n?'Replay':'Next step';
+    }
+    function go(d){i=d===0?1:Math.min(n,Math.max(1,i+d));render()}
+    back.addEventListener('click',function(){go(-1)});
+    next.addEventListener('click',function(){go(i===n?0:1)});
+    s.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){go(1);e.preventDefault()}
+      if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}
+    });
+    render();
+  });
+
+  // Copy buttons.
+  [].forEach.call(document.querySelectorAll('[data-copy]'),function(b){
+    var label=b.textContent;
+    b.addEventListener('click',function(){
+      var text=document.getElementById(b.getAttribute('data-copy')).textContent;
+      try{
+        navigator.clipboard.writeText(text).then(function(){
+          b.textContent='Copied';setTimeout(function(){b.textContent=label},1500);
+        });
+      }catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>

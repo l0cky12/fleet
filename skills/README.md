@@ -1,10 +1,10 @@
 # Skills catalog
 
-Each folder here is one skill, copied from [mattpocock/skills](https://github.com/mattpocock/skills), except `council`, which comes from [fhlkfds/ai-skills](https://github.com/fhlkfds/ai-skills/tree/main/skills/council) (adapted from Theo Browne's [tstack](https://github.com/t3dotgg/tstack)) and adds Grok as a third member, and `sol-loop`, also from [fhlkfds/ai-skills](https://github.com/fhlkfds/ai-skills/tree/main/skills/sol-loop), except `correct`, `figure-it-out` and `interrogate`, which come from [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills) (the full pstack versions; Locky has shorter ones of its own), and `no-slop-ui`, which is written in-house. All are MIT; each skill folder carries its license.
+Each folder here is one skill, copied from [mattpocock/skills](https://github.com/mattpocock/skills), except `council`, which comes from [fhlkfds/ai-skills](https://github.com/fhlkfds/ai-skills/tree/main/skills/council) (adapted from Theo Browne's [tstack](https://github.com/t3dotgg/tstack)) and adds Grok as a third member, and `sol-loop`, also from [fhlkfds/ai-skills](https://github.com/fhlkfds/ai-skills/tree/main/skills/sol-loop), except `correct`, `figure-it-out` and `interrogate`, which come from [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills) (the full pstack versions; Locky has shorter ones of its own), and `no-slop-ui`, which is written in-house, and `teach-visual`, which is adapted from the [pstack-claude](https://github.com/michael-denyer/pstack-claude/blob/main/plugins/pstack/skills/teach/SKILL.md) `teach` skill. All are MIT; each skill folder carries its license.
 
 - `manifest.json` is the machine-readable list that `scripts/install-skills.py` reads.
 
-## Skills (12)
+## Skills (13)
 
 | Skill | Source | Category | What it does |
 |---|---|---|---|
@@ -20,6 +20,7 @@ Each folder here is one skill, copied from [mattpocock/skills](https://github.co
 | [`interrogate`](interrogate/SKILL.md) | cursor-plugins | engineering | Adversaries try to break a change or design, and only findings proven by a run survive. Use for "interrogate" or "adversarial review". |
 | [`sol-loop`](sol-loop/SKILL.md) | ai-skills |  | Have Codex review your change in rounds, with Grok and then a stronger Claude model as fallbacks. Use when the user says "sol loop". |
 | [`no-slop-ui`](no-slop-ui/SKILL.md) | fleet | design | Build or restyle any UI without the AI-generated look: banned tells, type, color, layout, copy, and DESIGN.md rules, worked in passes with a screenshot critique. Use when building or restyling a screen. |
+| [`teach-visual`](teach-visual/SKILL.md) | pstack-claude | productivity | Teach a topic, change, or system as one self-contained HTML page built for ADHD readers: short color-coded cards, a step-by-step diagram, real command output, and a focus mode. Use for "teach me X" or "explain X visually". |
 
 ## Locky
 
