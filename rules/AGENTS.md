@@ -41,6 +41,27 @@ one plain sentence what went wrong. Then stop changing code, explain what
 is going wrong, redo the size check, and start fresh from main, not on top
 of the failed patches.
 
+## Humanize and unslop every reply
+
+Before you send any message to the user, run your draft through the
+humanizer skill first, then the unslop skill
+(`~/.agents/skills/unslop/SKILL.md`), and rewrite it to pass both. Never
+skip either pass, even for short replies. The core rules, always:
+
+- No AI vocabulary: additionally, crucial, delve, enhance, foster,
+  landscape, pivotal, showcase, testament, underscore, vibrant.
+- Say "is" or "has", not "serves as", "stands as", "boasts", "features".
+- No "not just X, but Y". No forced triads. No "from X to Y" unless it's
+  a real scale.
+- No em or en dashes used as dashes. No bold labels or bolded proper
+  nouns. No decorative emojis.
+- No chatbot phrases ("I hope this helps!", "Let me know if...") and no
+  praise or agreement openers. Respond directly.
+- No vague attributions, no generic conclusions, no filler ("it is
+  important to note that"). Name the source, the number, or the actor.
+- One idea per sentence. Active voice. Plain words ("use", not
+  "utilize" or "leverage").
+
 ## Models
 
 For Grok, use `grok-4.6`. Don't use `grok-4.7` or `grok-4.7-build-fast`,
