@@ -4,6 +4,18 @@ description: "Choose what works best for the person using the result."
 disable-model-invocation: true
 ---
 
-<!-- Adapted from pstack-claude/principle-experience-first (MIT), © 2026 Lauren Tan and Michael Denyer. -->
+<!-- Restored from cursor/plugins pstack/skills/principle-experience-first at eb55343 (MIT), (c) 2026 Lauren Tan. -->
 
-Run the task as the owner would. Notice unnecessary steps, unclear labels, or waits. Choose the option that is easiest to use correctly and maintain. Cut any feature or option that does not serve the main task, because a few polished features beat many rough ones. Check the details people feel, such as feedback and error messages. For a library or internal interface, the user is whoever calls it next, and the person who maintains it is a user too. Explain any cost or limitation the owner will feel.
+# Experience First
+
+When implementation convenience conflicts with user delight, choose delight.
+
+- Every feature, control, and option must be justified
+- Ship less, ship better (polished experience with three features beats rough one with ten)
+- Prototype before committing (design decisions are cheaper in throwaway HTML than production code)
+- Get the details right (transitions, alignment, spacing, feedback, error states)
+- Tighten the core loop (every feature should serve the central workflow or get out of the way)
+
+The user is whoever consumes the work. For a UI that is the end user. For a library or an internal API it is the colleague who imports it. The engineer who maintains the code next is a user too. Weigh their experience the same way, and explain impact from their perspective.
+
+Foundations should serve the experience. Foundational thinking governs the *sequence* of work. This principle governs the *target*.
