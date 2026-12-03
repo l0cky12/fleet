@@ -15,6 +15,32 @@ and end your turn. On each wake:
 Never say a PR is done while a check is pending or failing.
 Outside T3 Code, run `gh pr checks <number> --watch` instead.
 
+## Size check before coding
+
+When I ask which issue to do next, or you start work on an issue, read it
+and fill in this check first. Show it to me and wait for my ok before you
+write code.
+1. Could it break something I would not notice right away?
+2. Does it touch logins, passwords, permissions, money, or other people's
+   data?
+3. Does it change more than one part of the app at once?
+4. Could I fail to tell it worked by trying it myself for a minute?
+Add one sentence I can check myself: "Done means: ...".
+
+- All no: small. Go ahead normally.
+- One or two yes: big. Ask me if I want to use `$pstack-poteto-mode`.
+  Whether or not I say yes, prove the result with a test run, and tell me
+  how to check it on a test account or a copy, never on real data.
+- Three or four yes, or no one-sentence "Done means": too big. Do not
+  code. Draft 2 to 5 smaller issues, each with its own "Done means", and
+  wait for my ok before you create them.
+
+One failed test and one fix PR is normal. Stop patching if the second fix
+also fails, a fix touches files unrelated to the bug, or you cannot say in
+one plain sentence what went wrong. Then stop changing code, explain what
+is going wrong, redo the size check, and start fresh from main, not on top
+of the failed patches.
+
 ## Models
 
 For Grok, use `grok-4.6`. Don't use `grok-4.7` or `grok-4.7-build-fast`,
