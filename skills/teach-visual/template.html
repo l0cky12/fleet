@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TODO: Topic name</title>
+<!--
+  Page shell for teach-visual. Copy this file, then:
+  - Replace every TODO. check_page.py fails while any TODO is left.
+  - Keep the CSS and script as they are. Edit only the body content.
+  - Repeat the .card block for each idea (4 to 7 cards). Pick the next color
+    class (c-blue, c-orange, c-green, c-purple, c-rose, c-teal) and the next
+    shape class (s1 to s6), and number the badge.
+  - Delete any pattern you do not use. Delete these comments before you finish.
+-->
+<style>
+:root{
+  --bg:#FBFAF7;--card:#FFFFFF;--ink:#1B1F24;--muted:#4B5563;--line:#C9CED6;--code:#F1F3F6;
+  --blue:#1D4ED8;--orange:#B45309;--green:#15803D;--purple:#6D28D9;--rose:#BE123C;--teal:#0F766E;
+  --onc:#FFFFFF;--base:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0F1319;--card:#171C24;--ink:#E8ECF1;--muted:#A9B3C1;--line:#3A4452;--code:#0C1015;
+    --blue:#7DA2FF;--orange:#F5A25B;--green:#5FD08A;--purple:#B79CFF;--rose:#FF8FA8;--teal:#4FD1C5;
+    --onc:#0F1319;
+  }
+}
+*{box-sizing:border-box}
+html{font-size:var(--base)}
+html.big{--base:21px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,"Segoe UI",Verdana,sans-serif}
+main{max-width:42rem;margin:0 auto;padding:1rem 16px 4rem}
+h1,h2,p,ul,ol,dl{margin:0}
+
+.bar{position:fixed;top:0;left:0;right:0;height:5px;z-index:5}
+.bar i{display:block;height:100%;width:0;background:var(--blue)}
+
+.tools{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:flex-end;margin-bottom:1rem}
+.btn{font:inherit;font-size:.9rem;min-height:44px;padding:.4rem 1rem;border-radius:8px;border:2px solid var(--c,var(--ink));background:var(--card);color:var(--ink);cursor:pointer}
+.btn[aria-pressed="true"],.btn.primary{background:var(--c,var(--ink));color:var(--onc)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,summary:focus-visible,.stepper:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+.hero h1{font-size:2.1rem;line-height:1.15;margin:.5rem 0 .75rem}
+.chip{display:inline-block;background:var(--code);border-radius:999px;padding:.15rem .75rem;font-size:.85rem;color:var(--muted)}
+.lead{font-size:1.25rem;max-width:34rem}
+.gets{list-style:none;padding:0;margin-top:1.1rem;display:grid;gap:.55rem}
+.gets li{position:relative;padding-left:1.6rem}
+.gets li::before{content:"";position:absolute;left:.1rem;top:.5rem;width:.75rem;height:.75rem;border-radius:50%;background:var(--bc)}
+.gets li:nth-child(1){--bc:var(--blue)}
+.gets li:nth-child(2){--bc:var(--orange)}
+.gets li:nth-child(3){--bc:var(--green)}
+
+.c-blue{--c:var(--blue)}.c-orange{--c:var(--orange)}.c-green{--c:var(--green)}
+.c-purple{--c:var(--purple)}.c-rose{--c:var(--rose)}.c-teal{--c:var(--teal)}
+.card{--c:var(--blue);background:var(--card);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:10px;padding:1.1rem 1.1rem 1.25rem;margin:1.5rem 0;transition:opacity .25s}
+.card h2{display:flex;gap:.75rem;align-items:center;font-size:1.3rem;line-height:1.25;margin-bottom:.75rem}
+.card p{margin:.6rem 0;max-width:60ch}
+.badge{flex:none;width:2.2rem;height:2.2rem;display:grid;place-items:center;background:var(--c);color:var(--onc);font-weight:700}
+.s1 .badge{border-radius:50%}
+.s2 .badge{border-radius:6px}
+.s3 .badge{clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)}
+.s4 .badge{border-radius:999px;width:3rem}
+.s5 .badge{clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.s6 .badge{border-radius:50% 0 50% 0}
+html.focus .card{opacity:.35}
+html.focus .card.in-view{opacity:1}
+
+.note{margin:.9rem 0;padding:.6rem .9rem;border-radius:8px;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));background:color-mix(in srgb,var(--c) 10%,var(--card))}
+
+/* Step-through diagram */
+.stepper{margin:1rem 0}
+.stepper svg{display:block;width:100%;max-width:28rem;margin:0 auto;height:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.part .node{fill:var(--card);stroke:var(--muted);stroke-width:2}
+.part .edge{fill:none;stroke:var(--muted);stroke-width:2.5}
+.part .head{fill:var(--muted)}
+.part text{fill:var(--ink);font:600 22px system-ui,"Segoe UI",Verdana,sans-serif}
+.part .sub{fill:var(--muted);font-weight:400;font-size:18px}
+.part.new .node{stroke:var(--c);stroke-width:4;fill:color-mix(in srgb,var(--c) 12%,var(--card))}
+.part.new .edge{stroke:var(--c);stroke-width:4}
+.part.new .head{fill:var(--c)}
+.js .part{opacity:0;transition:opacity .25s}
+.js .part.shown{opacity:1}
+.stepper .ctl{display:none;align-items:center;gap:.75rem;margin-top:.75rem}
+.js .stepper .ctl{display:flex}
+.stepper .lab{color:var(--muted);font-size:.9rem;flex:1;text-align:center}
+.captions{padding-left:1.4rem;margin-top:.75rem}
+.captions li{margin:.35rem 0}
+.js .captions{display:none}
+.cap{font-weight:600;margin-top:.75rem;min-height:3.2em}
+
+/* Code and real output */
+.cmd{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.75rem 0 .4rem}
+.cmd code{background:var(--code);border-radius:6px;padding:.35rem .7rem;font:.95rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--code);border-radius:8px;padding:.8rem 1rem;white-space:pre-wrap;overflow-wrap:anywhere;margin:.5rem 0;font:.85rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.hl{background:color-mix(in srgb,var(--c) 24%,transparent);border-bottom:2px solid var(--c);border-radius:2px}
+.legend{list-style:none;padding:0;display:grid;gap:.4rem;margin-top:.6rem}
+.legend li{display:flex;gap:.6rem;align-items:baseline}
+.legend .sw{flex:none;width:.9rem;height:.9rem;border-radius:3px;background:var(--c);transform:translateY(.1rem)}
+
+/* Term list: a chip per term, one plain line each */
+.terms{display:grid;gap:.6rem;margin-top:.75rem}
+.terms div{display:grid;grid-template-columns:5.2rem 1fr;gap:.75rem;align-items:baseline}
+.terms dt{justify-self:start;font-weight:700;font-size:.9rem;padding:.1rem .7rem;border-radius:6px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 12%,var(--card))}
+.terms dd{margin:0}
+
+details{margin-top:.9rem;padding:0 .9rem;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:600}
+details>*:not(summary){margin-bottom:.8rem}
+
+.next ul{list-style:none;padding:0;display:grid;gap:.5rem;margin-top:.6rem}
+.next li{padding:.55rem .9rem;border:1px dashed var(--line);border-radius:8px}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="bar" aria-hidden="true"><i></i></div>
+<main>
+
+<div class="tools" role="group" aria-label="Reading options">
+  <button class="btn" type="button" data-tool="focus" aria-pressed="false">Focus mode</button>
+  <button class="btn" type="button" data-tool="big" aria-pressed="false">Bigger text</button>
+</div>
+
+<header class="hero">
+  <span class="chip">TODO: about 4 minutes</span>
+  <h1>TODO: Topic name</h1>
+  <p class="lead">TODO: one-sentence plain definition, with the common name of the thing.</p>
+  <ul class="gets">
+    <li>TODO: first thing the reader will understand</li>
+    <li>TODO: second thing</li>
+    <li>TODO: third thing</li>
+  </ul>
+</header>
+
+<!-- Pattern 1: plain card. Heading says what the card tells. -->
+<section class="card c-blue s1">
+  <h2><span class="badge">1</span>TODO: card heading</h2>
+  <p>TODO: one idea in up to three short sentences.</p>
+  <p class="note"><strong>Example.</strong> TODO: one concrete case.</p>
+</section>
+
+<!-- Pattern 2: step-through diagram. One SVG. Each part has data-step="n",
+     and appears at step n and stays. Add one part per step. Label each node
+     in 12 characters or fewer. Keep the viewBox 400 wide. One caption per step. -->
+<section class="card c-orange s2">
+  <h2><span class="badge">2</span>TODO: how it flows</h2>
+  <div class="stepper" tabindex="0" aria-label="Step-through diagram. Use the buttons or the arrow keys.">
+    <svg viewBox="0 0 400 160" role="img" aria-label="TODO: describe the finished diagram in one sentence">
+      <g class="part" data-step="1">
+        <rect class="node" x="2" y="50" width="110" height="60" rx="10"/>
+        <text x="57" y="87" text-anchor="middle">TODO A</text>
+      </g>
+      <g class="part" data-step="2">
+        <rect class="node" x="288" y="50" width="110" height="60" rx="10"/>
+        <text x="343" y="87" text-anchor="middle">TODO B</text>
+        <path class="edge" d="M112 80 H 272"/><polygon class="head" points="272,72 288,80 272,88"/>
+      </g>
+      <g class="part" data-step="3">
+        <path class="edge" d="M343 110 V 138 H 57 V 126"/><polygon class="head" points="49,126 57,112 65,126"/>
+        <text class="sub" x="200" y="130" text-anchor="middle">TODO: label</text>
+      </g>
+    </svg>
+    <ol class="captions">
+      <li>TODO: what happens at step 1.</li>
+      <li>TODO: what the new part adds at step 2.</li>
+      <li>TODO: what the new part adds at step 3.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- Pattern 3: real command and output, with highlights tied to a legend.
+     Only show output you actually ran. Trim it, never invent it. -->
+<section class="card c-green s3">
+  <h2><span class="badge">3</span>TODO: try it yourself</h2>
+  <div class="cmd">
+    <code id="cmd1">TODO: command</code>
+    <button class="btn" type="button" data-copy="cmd1">Copy command</button>
+  </div>
+<pre>TODO: first line of real output
+<span class="hl c-orange">TODO: highlighted part</span> rest of the line</pre>
+  <ul class="legend">
+    <li class="c-orange"><span class="sw"></span>TODO: what the highlighted part means</li>
+  </ul>
+</section>
+
+<!-- Pattern 4: short term list, plus a details block for depth. -->
+<section class="card c-purple s4">
+  <h2><span class="badge">4</span>TODO: card heading</h2>
+  <dl class="terms">
+    <div class="c-purple"><dt>TODO</dt><dd>TODO: one plain line.</dd></div>
+  </dl>
+  <details>
+    <summary>Go deeper: TODO</summary>
+    <p>TODO: the longer account. Depth lives here, not in the main flow.</p>
+  </details>
+</section>
+
+<section class="card next c-teal s5">
+  <h2><span class="badge">5</span>Where to go next</h2>
+  <ul>
+    <li>TODO: a follow-up the reader can ask for</li>
+    <li>TODO: another follow-up</li>
+  </ul>
+</section>
+
+</main>
+<script>
+(function(){
+  var root=document.documentElement;
+  root.classList.add('js');
+  var store={
+    get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},
+    set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  };
+
+  // Reading options, remembered between visits.
+  [].forEach.call(document.querySelectorAll('[data-tool]'),function(b){
+    var k=b.getAttribute('data-tool');
+    function set(on){root.classList.toggle(k,on);b.setAttribute('aria-pressed',String(on))}
+    set(store.get('tv-'+k)==='1');
+    b.addEventListener('click',function(){
+      var on=!root.classList.contains(k);set(on);store.set('tv-'+k,on?'1':'0');
+    });
+  });
+
+  // Progress bar.
+  var bar=document.querySelector('.bar i');
+  function progress(){
+    var h=root.scrollHeight-window.innerHeight;
+    bar.style.width=(h>0?Math.min(100,window.scrollY/h*100):100)+'%';
+  }
+  window.addEventListener('scroll',progress,{passive:true});
+  window.addEventListener('resize',progress);
+  progress();
+
+  // Focus mode: the card in the middle of the screen stays bright.
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){e.target.classList.toggle('in-view',e.isIntersecting)});
+    },{rootMargin:'-30% 0px -30% 0px'});
+    cards.forEach(function(c){io.observe(c)});
+  }else{
+    cards.forEach(function(c){c.classList.add('in-view')});
+  }
+
+  // Step-through diagrams.
+  function button(label,cls){
+    var b=document.createElement('button');
+    b.type='button';b.className='btn '+(cls||'');b.textContent=label;return b;
+  }
+  [].forEach.call(document.querySelectorAll('.stepper'),function(s){
+    var parts=[].slice.call(s.querySelectorAll('svg [data-step]'));
+    var caps=[].slice.call(s.querySelectorAll('.captions li'));
+    var n=caps.length,i=1;
+    var cap=document.createElement('p');cap.className='cap';cap.setAttribute('aria-live','polite');
+    var ctl=document.createElement('div');ctl.className='ctl';
+    var back=button('Back'),next=button('Next step','primary');
+    var lab=document.createElement('span');lab.className='lab';
+    ctl.appendChild(back);ctl.appendChild(lab);ctl.appendChild(next);
+    s.appendChild(cap);s.appendChild(ctl);
+    function render(){
+      parts.forEach(function(p){
+        var st=+p.getAttribute('data-step');
+        p.classList.toggle('shown',st<=i);p.classList.toggle('new',st===i);
+      });
+      cap.innerHTML=caps[i-1].innerHTML;
+      lab.textContent='Step '+i+' of '+n;
+      back.disabled=i===1;
+      next.textContent=i===n?'Replay':'Next step';
+    }
+    function go(d){i=d===0?1:Math.min(n,Math.max(1,i+d));render()}
+    back.addEventListener('click',function(){go(-1)});
+    next.addEventListener('click',function(){go(i===n?0:1)});
+    s.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){go(1);e.preventDefault()}
+      if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}
+    });
+    render();
+  });
+
+  // Copy buttons.
+  [].forEach.call(document.querySelectorAll('[data-copy]'),function(b){
+    var label=b.textContent;
+    b.addEventListener('click',function(){
+      var text=document.getElementById(b.getAttribute('data-copy')).textContent;
+      try{
+        navigator.clipboard.writeText(text).then(function(){
+          b.textContent='Copied';setTimeout(function(){b.textContent=label},1500);
+        });
+      }catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>

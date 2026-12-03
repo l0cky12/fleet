@@ -94,5 +94,13 @@
     "category": "engineering",
     "description": "Use for \"interrogate\", \"adversarial review\", \"multi-model review\", \"challenge this\", \"stress test this code\", \"find blind spots\", or \"tear this apart\". Adversaries try to break a change or design, and only findings proven by a run survive.",
     "path": "interrogate"
+  },
+  {
+    "name": "teach-visual",
+    "kind": "custom",
+    "pack": "pstack-claude",
+    "category": "productivity",
+    "description": "Teach a topic, change, or system as one self-contained HTML page built for ADHD readers: short color-coded cards, a step-by-step diagram, real command output, and a focus mode. Use for 'teach me X', 'explain X visually', 'make me a page about X'.",
+    "path": "teach-visual"
   }
 ]
