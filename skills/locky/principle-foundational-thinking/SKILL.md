@@ -4,6 +4,12 @@ description: "Settle what data exists and who owns it before implementation."
 disable-model-invocation: true
 ---
 
-<!-- Adapted from pstack-claude/principle-foundational-thinking (MIT), © 2026 Lauren Tan and Michael Denyer. -->
+<!-- Restored from cursor/plugins pstack/skills/principle-foundational-thinking at eb55343 (MIT), (c) 2026 Lauren Tan. -->
 
-Identify the records, valid states, and who can change each. Choose ownership and storage that fit those facts. Sketch the most important flow and a retry or concurrent case. Use that sketch to simplify the implementation.
+# Foundational Thinking
+
+Get the data shape right before writing logic. Define core types early, trace every access pattern, and choose structures that match the dominant paths. DRY the structure, not every line.
+
+Before sharing state between actors, ask what happens if another actor modifies it concurrently. If the answer is not "nothing", isolate.
+
+Scaffold first. Whatever helps every later phase (CI, tests, shared types) goes first, after removing dead code. Keep commits small and single-purpose.

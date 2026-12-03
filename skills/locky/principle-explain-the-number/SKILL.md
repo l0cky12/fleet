@@ -4,6 +4,13 @@ description: "Find out what a measured number actually reflects."
 disable-model-invocation: true
 ---
 
-<!-- Adapted from pstack-claude/principle-explain-the-number (MIT), © 2026 Lauren Tan and Michael Denyer. -->
+<!-- Restored from cursor/plugins pstack/skills/principle-explain-the-number at eb55343 (MIT), (c) 2026 Lauren Tan. -->
 
-Before you run, write what the number is meant to count and the result that would change your decision. Check that the work ran, the result is correct, and both runs used comparable conditions. Ask why it is not double: name the limiting resource or code path from a profile or counters taken during the run, because a guess from reading the code is not a limiter. Look for caching, failures, skipped work, or noise that changes the meaning, and rule out each with evidence. If the run-to-run spread is larger than the effect, there is no result yet. Give the unit, sample size, spread, and the limit on the claim. For a before-and-after claim, also use [benchmark-checklist](../benchmark-checklist/SKILL.md).
+# Explain the Number
+
+- **Write the decision before you run.** Name the result that would change it, and the noise floor. Stop when the run-to-run spread is larger than the effect.
+- **Ask "why not double?"** Name the resource or code path that bounds the result, from a profile or counters taken during a run. A guess from reading the code is not a limiter.
+- **List what else the number could be measuring** (errors, skipped or cached work, code that never ran, an untuned side, noise, a piece too small to matter) and rule out each one with evidence.
+- **Keep the run count, the spread, and the limiter with the number.**
+
+For a performance number, run the [benchmark-checklist](../benchmark-checklist/SKILL.md) skill. For an eval result, ask whether every run did the task, whether the gap holds across trials and models, and whether the scenario matters.

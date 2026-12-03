@@ -4,6 +4,13 @@ description: "Make a repeatable tool for work someone may need to rerun."
 disable-model-invocation: true
 ---
 
-<!-- Adapted from pstack-claude/principle-build-the-lever (MIT), © 2026 Lauren Tan and Michael Denyer. -->
+<!-- Restored from cursor/plugins pstack/skills/principle-build-the-lever at eb55343 (MIT), (c) 2026 Lauren Tan. -->
 
-Choose the smallest existing command, script, or recipe that can do or verify the whole job. Build a helper only if it saves repeated work or catches missed steps. Run it on a sample and report what it checked and how an agent can rerun it.
+# Build the Lever
+
+When the work isn't trivial, build the tool that does it (a codemod, script, generator, or rerunnable check) instead of doing it by hand. The bar is triviality, not repetition. Skip the tool only for a couple of obvious edits.
+
+- Do the first unit by hand, then build the tool and prove it by rerunning it on that unit. Make it safe to rerun.
+- A deterministic tool beats fan-out. When you do fan out, write the recipe, the verification contract, and the fences as one skill the delegates read and cannot edit.
+- Applying this produces a file. No script, codemod, generator, or delegate skill in the diff means you didn't apply it. Commit it when the work outlives the session.
+- Build the smallest script that does or proves the job, never a framework.

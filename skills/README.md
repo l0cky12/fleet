@@ -1,10 +1,10 @@
 # Skills catalog
 
-Each folder here is one skill, copied from [mattpocock/skills](https://github.com/mattpocock/skills), except `council`, which comes from [fhlkfds/ai-skills](https://github.com/fhlkfds/ai-skills/tree/main/skills/council) (adapted from Theo Browne's [tstack](https://github.com/t3dotgg/tstack)) and adds Grok as a third member, and `sol-loop`, also from [fhlkfds/ai-skills](https://github.com/fhlkfds/ai-skills/tree/main/skills/sol-loop), except `no-slop-ui`, which is written in-house. All are MIT; each skill folder carries its license.
+Each folder here is one skill, copied from [mattpocock/skills](https://github.com/mattpocock/skills), except `council`, which comes from [fhlkfds/ai-skills](https://github.com/fhlkfds/ai-skills/tree/main/skills/council) (adapted from Theo Browne's [tstack](https://github.com/t3dotgg/tstack)) and adds Grok as a third member, and `sol-loop`, also from [fhlkfds/ai-skills](https://github.com/fhlkfds/ai-skills/tree/main/skills/sol-loop), except `correct`, `figure-it-out` and `interrogate`, which come from [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills) (the full pstack versions; Locky has shorter ones of its own), and `no-slop-ui`, which is written in-house. All are MIT; each skill folder carries its license.
 
 - `manifest.json` is the machine-readable list that `scripts/install-skills.py` reads.
 
-## Skills (9)
+## Skills (12)
 
 | Skill | Source | Category | What it does |
 |---|---|---|---|
@@ -15,6 +15,9 @@ Each folder here is one skill, copied from [mattpocock/skills](https://github.co
 | [`grilling`](grilling/SKILL.md) | mattpocock-skills | productivity | Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' t... |
 | [`handoff`](handoff/SKILL.md) | mattpocock-skills | productivity | Compact the current conversation into a handoff document for another agent to pick up. |
 | [`council`](council/SKILL.md) | council |  | Review or feedback from three delegates, at xhigh effort: the newest Claude Opus, the newest GPT Sol, and Grok 4.6. Trigger this if the user says 'council'. |
+| [`correct`](correct/SKILL.md) | cursor-plugins | engineering | Find the mistakes agents keep repeating in this repo and make each one impossible, using architecture first, then types, lints, and tests, with docs last. Use for /correct. |
+| [`figure-it-out`](figure-it-out/SKILL.md) | cursor-plugins | engineering | Design an auditable playbook when no narrower one fits: a large migration, a multi-part change, or work a human reviews later. Use for /figure-it-out or 'figure it out'. |
+| [`interrogate`](interrogate/SKILL.md) | cursor-plugins | engineering | Adversaries try to break a change or design, and only findings proven by a run survive. Use for "interrogate" or "adversarial review". |
 | [`sol-loop`](sol-loop/SKILL.md) | ai-skills |  | Have Codex review your change in rounds, with Grok and then a stronger Claude model as fallbacks. Use when the user says "sol loop". |
 | [`no-slop-ui`](no-slop-ui/SKILL.md) | fleet | design | Build or restyle any UI without the AI-generated look: banned tells, type, color, layout, copy, and DESIGN.md rules, worked in passes with a screenshot critique. Use when building or restyling a screen. |
 

@@ -4,6 +4,13 @@ description: "Fix the first thing that goes wrong."
 disable-model-invocation: true
 ---
 
-<!-- Adapted from pstack-claude/principle-fix-root-causes (MIT), © 2026 Lauren Tan and Michael Denyer. -->
+<!-- Restored from cursor/plugins pstack/skills/principle-fix-root-causes at eb55343 (MIT), (c) 2026 Lauren Tan. -->
 
-Reproduce the failure first, then follow the failing action back through the real logs, code, or settings. Find the earliest incorrect state and prove it explains the symptom. Fix it there and rerun the original check. Look for other places with the same fault and fix them too. If the state should never happen, a guard, retry, or swallowed error only hides the bug. Keep a guard when the state is a legitimate possibility.
+# Fix Root Causes
+
+Fix the fault, not the place where it surfaced. The root cause is the first place the system did something it should not do, or failed to handle a state it should handle.
+
+- Reproduce first. Ask "why" until the answer is a wrong decision in the code. When stuck, instrument and read the actual state.
+- Ask whether the state that triggered the symptom is legitimate. If it is, handle it where the code broke. If it should never exist, a check there hides the bug, so find what produced it. Guards, retries, swallowed errors, clamped values, and discarded state are the usual ways to hide a bug.
+- Fix the pattern, not the instance. Find every place with the same fault.
+- If the deciding fact took a deep dig, propose the cheap, always-on signal that would have shown it at first look.

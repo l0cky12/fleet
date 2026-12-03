@@ -4,6 +4,17 @@ description: "Remove confirmed dead work before adding a new path."
 disable-model-invocation: true
 ---
 
-<!-- Adapted from pstack-claude/principle-subtract-before-you-add (MIT), © 2026 Lauren Tan and Michael Denyer. -->
+<!-- Restored from cursor/plugins pstack/skills/principle-subtract-before-you-add at eb55343 (MIT), (c) 2026 Lauren Tan. -->
 
-Find unused or redundant code, settings, or steps in the affected flow. Confirm that nothing still depends on them, especially on live machines or shared settings. Remove them and check the simpler base, then add what the task requires. Cut before you polish. Design for what is actually used, not for edge cases nobody has hit, and skip checks the requirement does not ask for. If a file or section has nothing new in it, delete it instead of leaving a stub.
+# Subtract Before You Add
+
+When evolving a system, remove complexity first, then build. Default to subtraction.
+
+Make simplification a continual investment. Leave the design slightly simpler and more capable behind the same or smaller surface than you found it.
+
+- Sequence removal before construction
+- Cut before you polish (get to the minimum before investing in quality)
+- Design for observed usage, not speculative edge cases
+- No speculative validators, parsers, or guards beyond what the spec demands
+- Simplify prompts (remove redundant instructions, excessive templates)
+- When a reference has no novel content, delete it rather than leaving a stub
