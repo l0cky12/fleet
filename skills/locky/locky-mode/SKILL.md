@@ -16,6 +16,8 @@ If a request or an approach does not earn its place, say no and why. Agreement i
 Read the matching skill file when its checks would change the work. If a relative link fails, find the skill by name in the installed list.
 
 - Bug with a cheap reproduction. [Write a failing test](../tdd/SKILL.md)
+- Fixing a bug. [Fix it from evidence](../bug-fix/SKILL.md)
+- Adding a feature. [Build it in checked steps](../feature/SKILL.md)
 - Shared design change. [Sketch alternatives](../architect/SKILL.md)
 - Long or unattended job. [Keep a decision log](../show-me-your-work/SKILL.md)
 - Before-and-after claim. [Check the measurement](../benchmark-checklist/SKILL.md)
