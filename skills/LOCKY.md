@@ -1,6 +1,6 @@
 # Locky
 
-Locky is a set of 69 skills for the agents that run your fleet, maintain repos, manage your homelab, and draft documents and messages. You can start with one skill and a plain request.
+Locky is a set of 71 skills for the agents that run your fleet, maintain repos, manage your homelab, and draft documents and messages. You can start with one skill and a plain request.
 
 Locky is a one-time snapshot fork of pstack-claude (pinned at commit 659af62) and does not track upstream, because most of its skills are rewritten and a few are renamed.
 
@@ -29,7 +29,7 @@ Use `--uninstall` to remove the links the installer made. If you used the old `-
 | Verify a result directly | `$principle-prove-it-works Check that the backup really contains last night's files.` |
 | Pick a skill | `$locky-help Which skill should I use to hand a task back to my fleet agent?` |
 
-In Codex and T3 Code, pick the skill from the `$` menu or type its name. In a runtime with slash commands, use `/locky-mode` or the matching slash name. If a runtime does not offer it in the menu, say “Read and use the locky-mode skill.” [All 69 skills](locky-skills.html)
+In Codex and T3 Code, pick the skill from the `$` menu or type its name. In a runtime with slash commands, use `/locky-mode` or the matching slash name. If a runtime does not offer it in the menu, say “Read and use the locky-mode skill.” [All 71 skills](locky-skills.html)
 
 ## Models and cost
 

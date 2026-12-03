@@ -15,4 +15,4 @@ Each folder here is one skill, copied from [mattpocock/skills](https://github.co
 
 ## Locky
 
-[Locky](LOCKY.md) is Fleet's single-session skill pack, independently maintained after a one-time pstack-claude snapshot. The installer discovers the 69 skills directly in this folder. Use the [Locky catalog](locky-skills.html) to find a skill.
+[Locky](LOCKY.md) is Fleet's single-session skill pack, independently maintained after a one-time pstack-claude snapshot. The installer discovers the 71 skills directly in this folder. Use the [Locky catalog](locky-skills.html) to find a skill.
