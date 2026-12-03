@@ -4,6 +4,14 @@ description: "Test the assumption behind fixes that keep failing."
 disable-model-invocation: true
 ---
 
-<!-- Adapted from pstack-claude/principle-attack-the-premise (MIT), © 2026 Lauren Tan and Michael Denyer. -->
+<!-- Restored from cursor/plugins pstack/skills/principle-attack-the-premise at eb55343 (MIT), (c) 2026 Lauren Tan. -->
 
-After two fixes fail the same check, write the shared assumption in one sentence. Find the cheapest way to show it could be false, and look at how the failures are distributed, not only how large they are. Run that check before editing again. If the evidence contradicts the assumption, look for what the failures share. If one part always lands on the losing side, change what puts it there instead of adding a mechanism that cleans up after it. Use the observed result to change direction or name the remaining uncertainty.
+# Attack the Premise
+
+When two or more fixes that share one premise have failed the same gate, suspect the premise, not the fixes.
+
+- Write the premise down: the one sentence every failed fix assumed.
+- Test it before the next fix. Find an observation that would come out differently if the premise were false, and make it. Look at how the failures are distributed, not only at how large they are.
+- If the evidence contradicts the premise, look for what the failures share that it did not predict. If one part always lands on the losing side, change what puts it there instead of adding a mechanism that cleans up after it.
+
+Do not start the next fix before the premise is written down and tested.

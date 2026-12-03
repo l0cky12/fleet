@@ -4,6 +4,14 @@ description: "Make retries converge on the same result."
 disable-model-invocation: true
 ---
 
-<!-- Adapted from pstack-claude/principle-make-operations-idempotent (MIT), © 2026 Lauren Tan and Michael Denyer. -->
+<!-- Restored from cursor/plugins pstack/skills/principle-make-operations-idempotent at eb55343 (MIT), (c) 2026 Lauren Tan. -->
 
-Identify what happens if a command runs twice or stops halfway. Read what actually exists, compare it to the goal, and do only the difference. Use stable IDs or upserts to avoid duplicate effects. Anything a run leaves behind, such as a lock, temp file, or half-written record, must look stale to the next run. Write to a temporary file, then rename it into place. Test a repeat and a partial-run recovery on safe data. State any external action that cannot be safely retried.
+# Make Operations Idempotent
+
+Design every state-changing operation to converge to the correct state however many times it runs and wherever the previous run stopped.
+
+Derive each step from the state that exists, not from what the previous run meant to do. Read the current state, compare it to the goal, and apply only the difference.
+
+Anything a run leaves behind (a lock, a temporary file, a half-written record, a claimed job) must be recognizable as stale by the next run, by evidence that holds wherever the previous run could have stopped. Write to a temporary path and rename it into place.
+
+The test: what happens if this runs twice? What if the previous run crashed at every possible point? If the answer depends on what was left behind, add a reconciliation step.

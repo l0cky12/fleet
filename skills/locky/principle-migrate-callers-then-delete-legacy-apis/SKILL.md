@@ -4,6 +4,13 @@ description: "Move all known users to the new interface before removing the old 
 disable-model-invocation: true
 ---
 
-<!-- Adapted from pstack-claude/principle-migrate-callers-then-delete-legacy-apis (MIT), © 2026 Lauren Tan and Michael Denyer. -->
+<!-- Restored from cursor/plugins pstack/skills/principle-migrate-callers-then-delete-legacy-apis at eb55343 (MIT), (c) 2026 Lauren Tan. -->
 
-Find every caller of the old interface. Move and check them in the same change if you own them all. Remove the old path only after confirming who still uses it. Report outside callers or rollout requirements before deleting a public interface.
+# Migrate Callers Then Delete Legacy APIs
+
+- Update tests to assert the new contract, and delete tests that only protect pre-refactor implementation details
+
+**When this applies:**
+- No external users depend on backward compatibility
+- The project can absorb coordinated breaking changes
+- The new API is part of a simplification or refactor initiative

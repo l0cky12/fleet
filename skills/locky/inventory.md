@@ -1,5 +1,7 @@
 # Locky port inventory
 
+> Update: `why` and 19 `principle-*` skills were later restored to the upstream pstack text ([cursor/plugins eb55343](https://github.com/cursor/plugins/tree/eb55343ae3a4756eb49fee9367d1e870992414b4/pstack/skills)). The sizes and savings below describe the earlier rewrite and are out of date for those skills.
+
 ## Choice and evidence
 
 We chose A, a single-pass rewrite. Both variants completed the same three small jobs on Fleet at `67fcaca`. A used **62.8% fewer total model tokens** in this sample. It also had fewer skill-file tokens, fewer model calls, and fewer output tokens. B used fewer uncached input tokens because the runs saw different cache hit rates. Total tokens include cached input, so this comparison does not estimate a bill. One run per arm also leaves typical savings unmeasured.

@@ -4,6 +4,10 @@ description: "Make a recurring lesson enforceable."
 disable-model-invocation: true
 ---
 
-<!-- Adapted from pstack-claude/principle-encode-lessons-in-structure (MIT), © 2026 Lauren Tan and Michael Denyer. -->
+<!-- Restored from cursor/plugins pstack/skills/principle-encode-lessons-in-structure at eb55343 (MIT), (c) 2026 Lauren Tan. -->
 
-Find the earliest point where a repeated error can be prevented. Prefer a safer default, validation, or a short check with a fix in its error message. Prove the old mistake is caught. Keep prose for decisions the check cannot make.
+# Encode Lessons in Structure
+
+If the lesson needs judgment and cannot be encoded, make the instruction more prominent and add an example of the failure mode.
+
+**Corollary:** If the fix is structural, only use the structural fix. The instruction is the symptom.
