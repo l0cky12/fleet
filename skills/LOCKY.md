@@ -2,6 +2,8 @@
 
 Locky is a set of 69 skills for the agents that run your fleet, maintain repos, manage your homelab, and draft documents and messages. You can start with one skill and a plain request.
 
+Locky is a one-time snapshot fork of pstack-claude (pinned at commit 659af62) and does not track upstream, because most of its skills are rewritten and a few are renamed.
+
 ## Install
 
 Locky skills install with the rest of Fleet's skills. Ask your agent: “In my Fleet checkout, preview the skill install for the agent I am using, then install it here.” Or run this from the Fleet folder:
