@@ -4,6 +4,9 @@ description: "Prefer the smallest change that solves the whole problem."
 disable-model-invocation: true
 ---
 
-<!-- Adapted from pstack-claude/principle-laziness-protocol (MIT), © 2026 Lauren Tan and Michael Denyer. -->
+<!-- Restored from cursor/plugins pstack/skills/principle-laziness-protocol at eb55343 (MIT), (c) 2026 Lauren Tan. -->
 
-Try removing the cause or reusing the current path before adding a layer, option, or dependency. Keep existing behavior that callers rely on. Compare the result with the user's done condition and run the relevant check.
+# Laziness Protocol
+
+- **Consolidate decisions.** Do not repeat the same choice in several places. Put it behind one source of truth and pass the result as a simple flag.
+- **Minimize the diff.** Make the smallest change that solves the problem. Fewer lines beat "elegant" boilerplate.

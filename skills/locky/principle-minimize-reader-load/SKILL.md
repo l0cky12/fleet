@@ -4,6 +4,14 @@ description: "Make it easier to trace where a result comes from."
 disable-model-invocation: true
 ---
 
-<!-- Adapted from pstack-claude/principle-minimize-reader-load (MIT), © 2026 Lauren Tan and Michael Denyer. -->
+<!-- Restored from cursor/plugins pstack/skills/principle-minimize-reader-load at eb55343 (MIT), (c) 2026 Lauren Tan. -->
 
-Trace one common question through the code or workflow. Reduce unnecessary steps and hidden mutable state. Put rules near the data they govern and keep useful boundaries where they clarify ownership. Check that behavior still matches.
+# Minimize Reader Load
+
+Reader load is the work a reader must do to understand code. It has two independent axes: layers to trace between the question and the answer, and hidden or mutable state to hold in their head. Guard both.
+
+- Collapse layers that only forward: wrappers with one caller, adapters with no second implementation, pass-through methods. Inline them.
+- Shrink state scope: returns over mutations, locals over fields, fields over module state, module state over globals. Derive instead of sync.
+- Name an invariant once at the boundary, not in every consumer.
+
+The test: can a new reader answer "where does X come from?" and "what can change X?" in under 30 seconds? If not, cut layers or cut state.
