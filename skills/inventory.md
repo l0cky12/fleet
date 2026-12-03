@@ -34,6 +34,30 @@ One fresh Codex agent per arm used the same GPT-6.2 Sol model and high effort. A
 
 Both arms removed repeated wording from a copy of Fleet's installer and preserved Python behavior and the reason for Claude's import. Both ran the real Codex install preview in an empty temporary home, confirmed the source skill exists, observed exit status 0, and confirmed the predicted link was absent. Both explained how the manifest, selection order, and filesystem links work. A kept the short collision comment. B removed it after tracing the behavior to the selection code. Either left the code behavior unchanged.
 
+## Cheap-model check
+
+This reruns the three jobs from the real three-task run on the Codex model that [the model sheet](setup/references/models.md) names: `gpt-6-luna` at medium effort. The run is one fresh agent, one run per job, so it is a single sample and not a bill. It shows how many tokens one run took and whether the jobs still passed.
+
+| Real three-task run | A on GPT-6.2 Sol, high (above) | A on `gpt-6-luna`, medium |
+| --- | ---: | ---: |
+| Total tokens | 216,689 | 388,425 |
+| Input tokens | 214,154 | 385,020 |
+| Cached input (included above) | 180,224 | 346,624 |
+| Output tokens (includes reasoning) | 2,535 | 3,405 |
+| Model-usage events | 7 | 13 |
+| Uncached input | 33,930 | 38,396 |
+| Additional helpers | 0 | 0 |
+| Tasks passed | 3/3 | 3/3 |
+
+Same inputs as before: Fleet at `67fcaca` and the same three prototype skills (`no-comments`, `principle-prove-it-works`, `how`), one agent, no helpers. The original job prompts were not saved, so these were rewritten from the description in the section above. The effort also changed from high to medium, because the sheet's default is medium. Token counts come from the final cumulative `token_count` record of the session.
+
+I checked each job myself:
+- `no-comments`: the edited copy parses to the same syntax tree as the original, so behavior is unchanged, and the Claude import comment stayed. The original file was untouched.
+- `principle-prove-it-works`: the agent predicted the `sol-loop` link, read exit status 0, and saw that the link was not created. Rerunning the same preview by hand gave the same result.
+- `how`: the explanation of manifest, selection order, and links matched the installer code.
+
+Nothing failed. Two things were worse on the cheap model. It used 79% more total tokens and 13 model calls against 7. It also removed only one of the installer's ten comment lines. The earlier run's outputs were not kept, so I cannot say whether that is fewer removals than before. This compares counts and pass checks, not answers.
+
 ## Source inventory
 
 Source is [canonical pstack-claude 659af62](https://github.com/michael-denyer/pstack-claude/tree/659af623a39f8265119e79eff784bf9338f39d58/plugins/pstack/skills). Its 68 suite entry points are included. The separate Grok startup shim sits outside the suite and has no Locky counterpart. The installed pstack snapshot was older and did not have `reframe` in the main suite.
