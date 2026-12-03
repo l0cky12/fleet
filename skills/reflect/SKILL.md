@@ -21,5 +21,5 @@ Present Accepted (problem, proposal, target file, evidence line), Rejected (reas
 
 After approval:
 - Edit the Fleet checkout under `skills/`, on a branch in a worktree. `~/.claude/skills/<name>` is a symlink into the live checkout, so editing through it changes every agent on the machine at once. Never edit a plugin cache.
-- Run `python3 scripts/test-locky.py`. If a skill's size changed, update its token count in `skills/locky/inventory.md` and `locky-skills.html`.
+- If a skill's size changed, update its token count in `skills/inventory.md` and `locky-skills.html`.
 - Check the new wording against one real example from the session. Open a PR or push only when the owner asks.
