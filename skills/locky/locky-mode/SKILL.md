@@ -22,6 +22,8 @@ Read the matching skill file when its checks would change the work. If a relativ
 - Draft for another reader. [Tighten the prose](../unslop/SKILL.md)
 - Before committing. [Clean up noisy edits](../deslop/SKILL.md)
 - Before asking for review. [Drop comments that repeat code](../no-comments/SKILL.md)
+- Opening a pull request. [Write a short description](../opening-a-pr/SKILL.md)
+- Following a pull request to done. [Watch checks and reviews](../babysit/SKILL.md)
 - Before saying a job is done. [Check the real result](../principle-prove-it-works/SKILL.md)
 - Failure or a fault that keeps coming back. [Fix the first wrong state](../principle-fix-root-causes/SKILL.md)
 - Writing or judging a test. [Test what callers can see](../principle-test-behavior-not-implementation/SKILL.md)
