@@ -214,7 +214,7 @@ def write_catalog(skills, quarantined):
         "",
         "- `custom/` holds skills you wrote: claude.ai custom skills, the skills your Hermes agent built, and your ai-skills repo.",
         "- `vendor/` holds pinned snapshots of third-party packs (Matt Pocock, council, and a few loose Codex skills).",
-        "- [Locky](locky/README.md) is Fleet's token-friendly pstack fork, used instead of the pstack plugin, and has its own [catalog](locky/locky-skills.html).",
+        "- [Locky](locky/README.md) is Fleet's independently maintained skill pack from a one-time pstack-claude snapshot. See its [catalog](locky/locky-skills.html).",
         "- `manifest.json` is the machine-readable list that `scripts/install-skills.py` reads.",
         "",
     ]

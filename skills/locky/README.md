@@ -1,6 +1,6 @@
 # Locky
 
-Locky is a set of 71 short instructions for the agents that run your fleet, maintain repos, manage your homelab, and draft documents and messages. It adapts pstack for one agent working in the current session. You can start with one skill and a plain request.
+Locky is a set of 71 skills for the agents that run your fleet, maintain repos, manage your homelab, and draft documents and messages. You can start with one skill and a plain request.
 
 ## Install
 
@@ -33,12 +33,14 @@ In Codex and T3 Code, pick the skill from the `$` menu or type its name. In a ru
 
 ## Models and cost
 
-Use `$setup` to see the budget model and medium effort for your runtime, or ask it to change your preferences. The [default model sheet](setup/references/models.md) explains how to override choices in one file, `~/.config/locky/models.md`. Use your model picker to set the model for the current chat.
+The [Locky model configuration](locky-models.md) holds Fleet's model and effort defaults for the whole pack. Use `$setup` to see the effective choice or request a change in your personal override, `~/.config/locky/models.md`. Use your model picker to set the model for the current chat.
 
 Skills are designed for explicit use. Codex and Claude are configured to leave them out of automatic skill selection. Other runtimes handle that metadata according to their own rules. Locky has no startup hook. The swarm skill can use extra agents when you explicitly request them.
 
 ## Source and measurements
 
-Locky is adapted from [pstack-claude at 659af62](https://github.com/michael-denyer/pstack-claude/tree/659af623a39f8265119e79eff784bf9338f39d58). Each skill has an attribution header. The [original notice](NOTICE.md), [skills notice](NOTICE-skills.md), and MIT licenses for [pstack](LICENSE), [Cursor Team Kit](LICENSE-cursor-team-kit), and [Thermos](LICENSE-thermos) are included. See the [inventory and prototype results](inventory.md).
+Locky began as a one-time snapshot of [pstack-claude at 659af62](https://github.com/michael-denyer/pstack-claude/tree/659af623a39f8265119e79eff784bf9338f39d58). Fleet owns subsequent changes and does not track or sync upstream releases. Individual upstream ideas can be adopted as deliberate Fleet edits.
+
+The ported skills include attribution headers. The [original notice](NOTICE.md), [skills notice](NOTICE-skills.md), and MIT licenses for [pstack](LICENSE), [Cursor Team Kit](LICENSE-cursor-team-kit), and [Thermos](LICENSE-thermos) are included. See the [inventory and prototype results](inventory.md).
 
 Run `python3 scripts/test-locky.py` from Fleet's checkout to check installer and collector behavior in temporary profiles.

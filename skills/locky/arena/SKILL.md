@@ -14,7 +14,7 @@ Every candidate gets the same brief, so the brief is the contract.
 
 1. Name the artifact each candidate produces.
 2. Write 3 to 6 gradeable checks for success on this task. Only you and the judge see them. Candidates see the task.
-3. Pick the runners from the [model sheet](../setup/references/models.md) and the owner's `~/.config/locky/models.md`: one seat per runtime listed there that the owner has set up, at least two. Use the sheet's model and effort for each seat. Grok is always `grok-4.6`. If a model is unavailable, use an enabled model on the same provider or drop the seat, and say which. Raise a model only if the owner asks. Repeat one runtime for more seats when the work is generation-bound, not judgment-sensitive.
+3. Use the [Locky model configuration](../locky-models.md) and the owner's override. Pick at least two seats from the configured runtimes the owner has set up. Repeat a runtime only when the work needs different drafts and the same model can produce them. Report any unavailable seat.
 4. Give each candidate its own location: a git worktree, or `/tmp/arena-<slug>/candidate-<n>/` if that is not possible. See [keep their writes apart](../principle-separate-before-serializing-shared-state/SKILL.md). Candidates work on copies. None may deploy, delete data, or send anything outside the repo.
 
 ## Phase B: Fan out
@@ -29,18 +29,8 @@ Every candidate gets the same brief, so the brief is the contract.
 
 Start this only after Phase B is finished.
 
-1. Choose one read-only judge from this pool, in this order:
-   - `claude-opus-5-5`
-   - `gpt-6.2-sol` (Codex) at `xhigh` effort
-2. The judge is never from the vendor running you. Fable counts as Claude for that check. Use the first pool entry from another vendor. If you do not know which vendor is running you, use the first entry and say the vendor check did not run.
-3. If a slug is rejected, use the nearest valid slug of the same family, then the next pool entry. If none works, skip the judge and say so.
-4. Start it in the background with the candidates labeled by path only, not by model or runtime, plus the Phase A checks. It scores each candidate on each check and recommends a base. Use a read-only helper from your harness if it can run that model. Otherwise use the command line:
-
-```
-codex exec -s read-only -m gpt-6.2-sol -c model_reasoning_effort="xhigh" \
-  --ephemeral -C <repo> -o <reply> "<brief>"
-cd <repo> && claude -p "<brief>" --model opus --permission-mode plan > <reply>
-```
+1. Choose the first available read-only judge allowed by the model configuration. If none can run, skip the judge and say so.
+2. Give the judge the candidates by path, with model names hidden, and the Phase A checks. Ask for a score per candidate per check and a recommended base.
 
 A timeout, error, empty reply or usage limit is not a verdict. Skipping the judge is allowed. Treating a failed judge as agreement is not.
 

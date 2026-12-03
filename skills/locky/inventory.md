@@ -17,7 +17,7 @@ Fleet's [rules](../../rules/AGENTS.md), [installer](../../scripts/install-skills
 | `how` | 378 | 105 | 110 |
 | Total | 2,020 | 334 | 370 |
 
-The file sizes above count the prototype Markdown with `o200k_base`. The final shipped sizes below include invocation metadata. The original pstack column measures files. The original workflows did not run as a third model arm.
+The file sizes above count the prototype Markdown with `o200k_base`. The original pstack column measures files. The original workflows did not run as a third model arm.
 
 | Real three-task run | A · one pass | B · compressed with helpers |
 | --- | ---: | ---: |
@@ -30,13 +30,27 @@ The file sizes above count the prototype Markdown with `o200k_base`. The final s
 | Additional helpers | 0 | 2 |
 | Tasks passed | 3/3 | 3/3 |
 
-One fresh Codex agent per arm used the same GPT-6.2 Sol model and high effort. Arm B launched a read-only comment reviewer and installer explorer. Numbers come from the final cumulative `token_count` records for each agent and include repeated context, tool results, and reasoning. The parent coordinating the experiment was outside both runs. This test did not compare model prices or try the shipped medium-effort setting.
+One fresh Codex agent per arm used GPT-6.2 Sol at high effort. Arm B launched a read-only comment reviewer and installer explorer. Numbers come from the final cumulative `token_count` records for each agent and include repeated context, tool results, and reasoning. The parent coordinating the experiment was outside both runs.
 
 Both arms removed repeated wording from a copy of Fleet's installer and preserved Python behavior and the reason for Claude's import. Both ran the real Codex install preview in an empty temporary home, confirmed the source skill exists, observed exit status 0, and confirmed the predicted link was absent. Both explained how the manifest, selection order, and filesystem links work. A kept the short collision comment. B removed it after tracing the behavior to the selection code. Either left the code behavior unchanged.
 
+### Budget-model rerun
+
+Both models ran the same three tasks at low effort, with the original prompts and prototype files against an archive of Fleet `67fcaca`. A ran in one session. For B, two independent helpers produced reports first, then a third session used them to complete the jobs. B's totals include all three sessions. T3's final per-turn usage records supplied the numbers. The totals include cached input and reasoning. These are one-run comparisons within each model. Cache warmth differed and the original run used nested helpers, so the figures do not establish a cross-model cost comparison or a general savings rate.
+
+| Model and effort | A total | B total | A reduction | Tasks passed A / B |
+| --- | ---: | ---: | ---: | ---: |
+| GPT-6.2 Sol, high (original) | 216,689 | 581,870 | 62.8% | 3/3 · 3/3 |
+| GPT-6 Luna, low | 250,277 | 522,687 | 52.1% | 2/3 · 3/3 |
+| Claude Haiku 5.5, low | 729,038 | 882,216 | 17.4% | 3/3 · 2/3 |
+
+Cached input was 215,040 in Luna A and 396,160 in Luna B, and 642,146 in Haiku A and 782,266 in Haiku B. Haiku also reported 73,736 and 86,200 cache-creation tokens, included in input. The non-completing initial B attempts were excluded from this comparison.
+
+All four budget arms passed the dry run and source walkthrough. Luna A removed the operational reason for Claude's import. Haiku B kept the source unchanged and did not remove repetitive wording. Locky keeps the single-session design and now asks the comment pass to preserve reasons even when they can be inferred elsewhere. A focused Luna recheck with that wording preserved the reason and left both comment blocks intact, so it still did not complete the cleanup. The result supports a smaller default workflow and shows why the model choice still matters. Medium effort remains the configured default and was outside this experiment.
+
 ## Source inventory
 
-Source is [canonical pstack-claude 659af62](https://github.com/michael-denyer/pstack-claude/tree/659af623a39f8265119e79eff784bf9338f39d58/plugins/pstack/skills). Its 68 suite entry points are included. The separate Grok startup shim sits outside the suite and has no Locky counterpart. The installed pstack snapshot was older and did not have `reframe` in the main suite.
+The original port was a one-time snapshot of [pstack-claude 659af62](https://github.com/michael-denyer/pstack-claude/tree/659af623a39f8265119e79eff784bf9338f39d58/plugins/pstack/skills). The table records its 68 suite entry points. Fleet maintains Locky independently and has since changed and added skills. The separate Grok startup shim sits outside the suite and has no Locky counterpart. The installed pstack snapshot at the time was older and did not have `reframe` in the main suite.
 
 Source words are word-like groups with internal apostrophes and hyphens. Token columns use `o200k_base` over each complete `SKILL.md` including metadata. All original files together total **53,643** tokens. All Locky files total **8,529**, **84.1% fewer**. These totals compare instruction text. A normal run reads the invoked file.
 

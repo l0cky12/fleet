@@ -24,4 +24,4 @@ Each folder here is one skill, copied from [mattpocock/skills](https://github.co
 
 ## Locky
 
-[Locky](locky/README.md) is Fleet's single-session fork of pstack, used instead of the full pstack plugin to save tokens. Use the [Locky catalog](locky/locky-skills.html) to find a skill.
+[Locky](locky/README.md) is Fleet's single-session skill pack, independently maintained after a one-time pstack-claude snapshot. Use the [Locky catalog](locky/locky-skills.html) to find a skill.

@@ -29,7 +29,7 @@ python3 -I <skill folder>/scripts/extract-prompts.py --out <new private dir> --s
 
 The extractor costs no tokens. Use a new folder outside any repo, for example under `/tmp`. Delete it when the skill is done. Do not open raw session files by hand. The extractor is the only reader of those stores. Everything stays on this machine. Do not send prompts to another service, provider or project. The owner works on more than one machine, so say which machines the digest covers.
 
-Split `all-prompts.tsv` by date into two or three slices. Give each slice to a cheap reader, all at once. Use a same-harness helper on the budget tier in `../setup/references/models.md` if the harness has one. Otherwise read the slices yourself, one at a time. A helper gets only its slice file, never a raw store. Each reader returns a short list: the signal, the harness and date as evidence, and strong or weak. The `repeats` column counts how often the owner typed the same words, so a repeated correction is a strong signal. Check the signals in `references/signals.md`. Add others you see. Judge the final draft yourself, on the strongest model you have.
+Split `all-prompts.tsv` by date into two or three slices. Read them one at a time, or use same-harness helpers with the [Locky model configuration](../locky-models.md) if the owner asks for parallel readers. Give each helper only its slice file. Collect short findings with the signal, harness and date, and whether it is strong or weak. The `repeats` column counts repeated wording. Check the signals in `references/signals.md` and judge the final draft yourself.
 
 Cross-check before you trust a signal. A signal seen in two or more slices is strong. A lone signal is weak. Drop it unless the owner confirms it in step 2.
 
@@ -45,7 +45,7 @@ Not every finding belongs in the mode skill. Put each one where it applies:
 - A rule for every agent on every machine goes in `rules/AGENTS.md`. Propose the exact line and change that file only with the owner's ok.
 - A rule for one repo goes in that repo's AGENTS.md.
 - A rule for one skill goes in that skill's SKILL.md.
-- The owner's style, approval and model habits go in the mode skill.
+- The owner's style and approval habits go in the mode skill. Model preferences go in the Locky model configuration or personal override.
 - An idea, bug or request becomes a GitHub issue, not a markdown file in the repo.
 
 Group what is left into sections. Use the headings in `references/signals.md`, and only where the owner has a specific rule. Skip empty sections.
