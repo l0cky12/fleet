@@ -1,6 +1,6 @@
 # Locky
 
-Locky is a set of 68 short instructions for the agents that run your fleet, maintain repos, manage your homelab, and draft documents and messages. It adapts pstack for one agent working in the current session. You can start with one skill and a plain request.
+Locky is a set of 69 short instructions for the agents that run your fleet, maintain repos, manage your homelab, and draft documents and messages. It adapts pstack for one agent working in the current session. You can start with one skill and a plain request.
 
 ## Install
 
@@ -29,7 +29,7 @@ Use `--locky --uninstall` to remove the pack's links. For links shared by Claude
 | Verify a result directly | `$principle-prove-it-works Check that the backup really contains last night's files.` |
 | Pick a skill | `$locky-help Which skill should I use to hand a task back to my fleet agent?` |
 
-In Codex and T3 Code, pick the skill from the `$` menu or type its name. In a runtime with slash commands, use `/locky-mode` or the matching slash name. If a runtime does not offer it in the menu, say “Read and use the locky-mode skill.” [All 68 skills](locky-skills.html)
+In Codex and T3 Code, pick the skill from the `$` menu or type its name. In a runtime with slash commands, use `/locky-mode` or the matching slash name. If a runtime does not offer it in the menu, say “Read and use the locky-mode skill.” [All 69 skills](locky-skills.html)
 
 ## Models and cost
 
