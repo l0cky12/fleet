@@ -28,7 +28,7 @@ Collected with `scripts/host-facts.sh` on 2026-11-07.
 
 | Tool | Version | Skills live in |
 |---|---|---|
-| Claude Code | 2.1.319 | `~/.claude/skills`, plugins `pstack`, `mattpocock-skills`, `frontend-design` |
+| Claude Code | 2.1.319 | `~/.claude/skills`, plugins `mattpocock-skills`, `frontend-design` |
 | Codex | 0.167.0 | `~/.codex/skills` |
 | Grok | 1.0.77 | plugin `mattpocock-skills`, and it also reads `~/.claude/skills` |
 | Hermes Agent | 0.22.6 | `~/.hermes/skills` (origin of the `hermes` custom skills) |

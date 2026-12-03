@@ -28,11 +28,9 @@ CLAUDE_IMPORT = f"@{RULES}"
 CLAUDE_BLOCK = f"\n## Fleet rules\n\n{CLAUDE_IMPORT}\n"
 
 # Earlier wins when two selected skills share a name.
-PRECEDENCE = ["custom", "mattpocock-skills", "pstack", "council", "codex-loose"]
+PRECEDENCE = ["custom", "mattpocock-skills", "council", "codex-loose"]
 
 PLUGINS = [
-    (["claude", "plugin", "marketplace", "add", "michael-denyer/pstack-claude"],
-     ["claude", "plugin", "install", "pstack@pstack-claude"]),
     (["claude", "plugin", "marketplace", "add", "anthropics/claude-plugins-official"],
      ["claude", "plugin", "install", "mattpocock-skills@claude-plugins-official"]),
 ]
@@ -287,7 +285,7 @@ def main() -> int:
     p.add_argument("--uninstall", action="store_true",
                    help="remove symlinks that point into this repo")
     p.add_argument("--plugins", action="store_true",
-                   help="also install pstack and mattpocock-skills as Claude Code plugins")
+                   help="also install mattpocock-skills as a Claude Code plugin")
     p.add_argument("--locky", action="store_true",
                    help="install or uninstall only Locky skills, without changing global rules")
     args = p.parse_args()
