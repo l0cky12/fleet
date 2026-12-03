@@ -6,4 +6,4 @@ disable-model-invocation: true
 
 <!-- Adapted from pstack-claude/maintain-verification-skill (MIT), © 2026 Lauren Tan and Michael Denyer. -->
 
-Compare the current features to the saved recipes. In one safe session, run the normal steps for each affected feature, or every feature when asked for a full audit. Distinguish a stale recipe from a real break. Fix verified recipe drift and rerun it. Report coverage, gaps, and evidence.
+Compare the saved feature index with current routes, screens, or commands. Flag new or missing recipes. In one safe session, drive every indexed feature during a maintenance audit. For a request scoped to named features, check that scope. Distinguish stale instructions from a real break. Fix proven recipe drift, rerun changed recipes, and report coverage, gaps, and evidence.

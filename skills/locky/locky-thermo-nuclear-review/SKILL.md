@@ -6,4 +6,6 @@ disable-model-invocation: true
 
 <!-- Adapted from pstack-claude/thermo-nuclear-review (MIT), © 2026 Cursor and Michael Denyer. -->
 
-Check changed behavior, validation, permissions, privacy, settings, and failure paths within the authorized scope. Read callers and relevant tests. Use safe checks to verify findings where possible. Give severity, file, user impact, and a concrete fix. Call out important gaps and keep product edits separate from the review.
+Review issues introduced by the diff. Trace changed behavior through callers and tests. Check validation, permissions, privacy, and recovery after failures. Check config names, secret locations, ports, compatibility, and whether disabled features stay disabled.
+
+Use safe checks and report findings with evidence, realistic severity, user impact, a file location, and a concrete fix. Label unresolved questions as gaps. Read review-bot claims after your own pass and check them against the diff.

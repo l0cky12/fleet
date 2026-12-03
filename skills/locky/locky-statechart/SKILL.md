@@ -6,4 +6,4 @@ disable-model-invocation: true
 
 <!-- Adapted from pstack-claude/statechart (MIT), © 2026 Lauren Tan and Michael Denyer. -->
 
-Trace the actual states and allowed transitions. Include retries, cancellation, or restart when relevant. Name the rules that must hold. Use a small state model and a checker if available. Show a readable diagram and the shortest known sequence for each violation. Say which rules you checked and any bounds.
+Trace the actual states and allowed transitions, including retries, cancellation, or restart when relevant. Name the rules that must hold. Run a checker on a small state model if available. Show a readable diagram and the shortest known sequence for each violation. State the checked rules and bounds. If no checker ran, label the diagram unchecked.

@@ -13,7 +13,7 @@ python3 scripts/install-skills.py --locky
 
 Use `--agents codex`, `--agents claude`, `--agents grok`, or `--agents hermes` to select one runtime. If you use Claude and Grok together, select them together with `--agents claude,grok`. Grok can read the same skill links as Claude. Restart the chat so it sees the skills. The installer links the skills to your Fleet checkout. A later `git pull` updates linked files. Rerun the installer to pick up new skills.
 
-Use `--locky --uninstall` to remove the pack's links. If you installed with `--copy`, ask the agent to remove just the copied Locky folders. The Locky install leaves existing skills and global rules in place. To save on pstack's automatic routing if it is already enabled, turn that routing off using its own settings.
+Use `--locky --uninstall` to remove the pack's links. For links shared by Claude and Grok, select Claude or both agents. If you installed with `--copy`, ask the agent to remove just the copied Locky folders. Locky leaves existing skills and global rules in place. A conflicting skill is skipped unless you request `--force`, which backs it up. If pstack's automatic routing is still enabled, turn it off in pstack's settings to save tokens.
 
 ## Use
 
@@ -29,7 +29,7 @@ In Codex and T3 Code, pick the skill from the `$` menu or type its name. In a ru
 
 ## Models and cost
 
-Use `$locky-setup-locky` to see the budget model and medium effort for your runtime, or ask it to change your preferences. The [default model sheet](locky-setup-locky/references/models.md) explains how to override choices in one file, `~/.config/locky/models.md`. Use your model picker to set the model for the current chat. The sheet leaves your existing session settings under your control.
+Use `$locky-setup-locky` to see the budget model and medium effort for your runtime, or ask it to change your preferences. The [default model sheet](locky-setup-locky/references/models.md) explains how to override choices in one file, `~/.config/locky/models.md`. Use your model picker to set the model for the current chat.
 
 Skills are designed for explicit use. Codex and Claude are configured to leave them out of automatic skill selection. Other runtimes handle that metadata according to their own rules. Locky has no startup hook. The swarm skill can use extra agents when you explicitly request them.
 

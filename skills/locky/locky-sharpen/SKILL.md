@@ -6,4 +6,4 @@ disable-model-invocation: true
 
 <!-- Adapted from pstack-claude/sharpen (MIT), © 2026 Lauren Tan and Michael Denyer. -->
 
-Find the part of the request where guessing could change the answer. Read the available context and resolve what you can. Rewrite the brief with its goal, scope, limits, and one visible done condition. Surface only decisions that the owner still needs to make.
+Find where guessing could change the answer. Check what an experienced practitioner would do differently, which firsthand evidence they would use, and what a quick experiment could settle. Improve the method within the same scope. Rewrite the brief with the goal, limits, and one visible done condition. Surface decisions the owner still needs to make.

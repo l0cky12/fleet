@@ -2,6 +2,8 @@
 
 Choose the matching runtime in your model picker. Use the same model for a helper if you explicitly request one. One agent works by default.
 
+For a review of access, backups, or a complicated code change, consider a stronger model in the same session. A second opinion is worth a separate run when you need an independent judgment.
+
 ```text
 codex: gpt-6-luna
 claude: haiku
