@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 <!-- Adapted from pstack-claude/thermo-nuclear-code-quality-review (MIT), © 2026 Cursor and Michael Denyer. -->
 
-Review read-only, and only the code the diff adds or changes. Diff against `git merge-base HEAD origin/<base>`, and read untracked files. Follow the connected callers and settings. If the brief gives a reply format, such as the sol-loop one, use it.
+Review read-only, and only the code the diff adds or changes. Diff against `git merge-base HEAD origin/<base>`, and read untracked files. Follow the connected callers and settings. If the brief gives a reply format, use it.
 
 Ask first: is there a restructuring that keeps behavior and deletes whole branches, helpers, modes, or layers? Prefer a fix that removes a moving part over one that moves the same complexity somewhere else. Say so when a diff misses that move.
 
