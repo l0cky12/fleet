@@ -6,7 +6,7 @@
 
 We chose A, a single-pass rewrite. Both variants completed the same three small jobs on Fleet at `67fcaca`. A used **62.8% fewer total model tokens** in this sample. It also had fewer skill-file tokens, fewer model calls, and fewer output tokens. B used fewer uncached input tokens because the runs saw different cache hit rates. Total tokens include cached input, so this comparison does not estimate a bill. One run per arm also leaves typical savings unmeasured.
 
-Fleet's [rules](../../rules/AGENTS.md), [installer](../../scripts/install-skills.py), [machine notes](../../machines/README.md), and the owner's local OpenBot role instructions and Deorbital docs guided the work. The port focuses on one accountable agent, named machines and repos, test copies, owner-observable checks, and short handoffs. The two December pstack setup sessions show explicit skill calls and a move toward larger model panels. The budget sheet trades those automatic panels for a single current session and an optional helper only when requested.
+Fleet's [rules](../rules/AGENTS.md), [installer](../scripts/install-skills.py), [machine notes](../machines/README.md), and the owner's local OpenBot role instructions and Deorbital docs guided the work. The port focuses on one accountable agent, named machines and repos, test copies, owner-observable checks, and short handoffs. The two December pstack setup sessions show explicit skill calls and a move toward larger model panels. The budget sheet trades those automatic panels for a single current session and an optional helper only when requested.
 
 ## Prototype measurement
 
