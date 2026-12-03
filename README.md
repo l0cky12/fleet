@@ -42,7 +42,7 @@ Flags: `--agents claude,codex` limits targets, `--copy` copies instead of linkin
 
 ## Install Locky
 
-Fleet uses [Locky](skills/locky/README.md), a smaller, on-demand fork of pstack, instead of the full pstack plugin, to save tokens. Run `python3 scripts/install-skills.py --locky` from this checkout to install it. To remove an old pstack plugin, run `claude plugin uninstall pstack@pstack-claude` and `codex plugin remove pstack@pstack-claude`.
+Fleet uses [Locky](skills/LOCKY.md), a smaller, on-demand fork of pstack, instead of the full pstack plugin, to save tokens. Its skills sit in `skills/` with the others, so the normal install above covers them. To remove an old pstack plugin, run `claude plugin uninstall pstack@pstack-claude` and `codex plugin remove pstack@pstack-claude`.
 
 ## Keep it current
 

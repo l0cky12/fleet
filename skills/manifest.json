@@ -1,51 +1,11 @@
 [
   {
-    "name": "ask-matt",
-    "kind": "vendor",
-    "pack": "mattpocock-skills",
-    "category": "engineering",
-    "description": "Ask which skill or flow fits your situation. A router over the skills in this repo.",
-    "path": "ask-matt"
-  },
-  {
-    "name": "grill-with-docs",
-    "kind": "vendor",
-    "pack": "mattpocock-skills",
-    "category": "engineering",
-    "description": "A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.",
-    "path": "grill-with-docs"
-  },
-  {
     "name": "retro",
     "kind": "vendor",
     "pack": "mattpocock-skills",
     "category": "engineering",
     "description": "Conduct a retrospective on a coding session.",
     "path": "retro"
-  },
-  {
-    "name": "grill-me",
-    "kind": "vendor",
-    "pack": "mattpocock-skills",
-    "category": "productivity",
-    "description": "A relentless interview to sharpen a plan or design.",
-    "path": "grill-me"
-  },
-  {
-    "name": "grilling",
-    "kind": "vendor",
-    "pack": "mattpocock-skills",
-    "category": "productivity",
-    "description": "Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.",
-    "path": "grilling"
-  },
-  {
-    "name": "handoff",
-    "kind": "vendor",
-    "pack": "mattpocock-skills",
-    "category": "productivity",
-    "description": "Compact the current conversation into a handoff document for another agent to pick up.",
-    "path": "handoff"
   },
   {
     "name": "council",
@@ -62,38 +22,6 @@
     "category": "",
     "description": "Use when the user says \"sol loop\".",
     "path": "sol-loop"
-  },
-  {
-    "name": "no-slop-ui",
-    "kind": "custom",
-    "pack": "fleet",
-    "category": "design",
-    "description": "Build or restyle any UI without the AI-generated look: banned tells, type, color, layout, copy, and DESIGN.md rules, worked in passes with a screenshot critique. Use when building or restyling a screen.",
-    "path": "no-slop-ui"
-  },
-  {
-    "name": "correct",
-    "kind": "custom",
-    "pack": "cursor-plugins",
-    "category": "engineering",
-    "description": "Find the mistakes agents keep repeating in this repo and make each one impossible. Try architecture first, then types, then a lint whose error names the fix, then a test, and write docs last. Prove each check fails on a real past mistake. Repeat this each time the operator corrects you. Use for /correct.",
-    "path": "correct"
-  },
-  {
-    "name": "figure-it-out",
-    "kind": "custom",
-    "pack": "cursor-plugins",
-    "category": "engineering",
-    "description": "Design an auditable playbook when no narrower one fits: a large migration, an ambitious multi-part change, or work a human reviews after stepping away. Scales rigor to the task, runs a hypothesis loop, and logs decisions. Use for /figure-it-out or 'figure it out'.",
-    "path": "figure-it-out"
-  },
-  {
-    "name": "interrogate",
-    "kind": "custom",
-    "pack": "cursor-plugins",
-    "category": "engineering",
-    "description": "Use for \"interrogate\", \"adversarial review\", \"multi-model review\", \"challenge this\", \"stress test this code\", \"find blind spots\", or \"tear this apart\". Adversaries try to break a change or design, and only findings proven by a run survive.",
-    "path": "interrogate"
   },
   {
     "name": "teach-visual",
