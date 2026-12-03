@@ -29,6 +29,8 @@ Add one sentence I can check myself: "Done means: ...".
 
 - All no: small. Go ahead normally.
 - One or two yes: big. Ask me if I want to use `$locky-mode`.
+  If question 3 is a yes, also sketch it with `$architect` and show me the
+  sketch before you code.
   Whether or not I say yes, prove the result with a test run, and tell me
   how to check it on a test account or a copy, never on real data.
 - Three or four yes, or no one-sentence "Done means": too big. Do not
