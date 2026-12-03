@@ -100,7 +100,7 @@ def load_locky() -> list:
     return [
         {"name": skill.parent.name, "kind": "custom",
          "path": skill.parent.relative_to(SKILLS).as_posix()}
-        for skill in sorted(LOCKY.glob("locky-*/SKILL.md"))
+        for skill in sorted(LOCKY.glob("*/SKILL.md"))
     ]
 
 
@@ -141,7 +141,12 @@ class Runner:
 
     def place(self, agent: str, dest: Path, src: Path, counts: Counter):
         is_link = dest.is_symlink()
-        if is_link and (not self.locky or Path(os.path.realpath(dest)).is_relative_to(LOCKY)):
+        current = Path(os.path.realpath(dest)) if is_link else None
+        if current and current.is_relative_to(LOCKY) and not self.locky:
+            self.say(f"skip {dest}: Locky is installed")
+            counts["skipped"] += 1
+            return
+        if current and (not self.locky or current.is_relative_to(SKILLS)):
             if not self.copy and os.readlink(dest) == str(src):
                 counts["unchanged"] += 1
                 return

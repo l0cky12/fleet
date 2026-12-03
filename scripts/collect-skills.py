@@ -34,7 +34,7 @@ SECRET_PATTERNS = [
 ]
 PLACEHOLDER = re.compile(r"(?i)secret\d*['\"]|example|changeme|your[_-]|xxxx|redacted|<|['\"]/")
 SKIP_DIRS = {"node_modules", ".git", "__pycache__", ".venv", "venv"}
-LEFT_OUT_PREFIXES = ("wazuh", "locky-")
+LEFT_OUT_PREFIX = "wazuh"
 
 
 @dataclass
@@ -50,7 +50,7 @@ class Skill:
 def frontmatter(skill_md: Path) -> dict:
     text = skill_md.read_text(errors="ignore")
     m = re.match(r"---\n(.*?)\n---", text, re.S)
-    fm = {}
+    fm = {"locky_port": "\n<!-- Adapted from pstack-claude/" in text}
     if m:
         for key in ("name", "description"):
             hit = re.search(rf"^{key}:\s*(.+)$", m.group(1), re.M)
@@ -148,11 +148,13 @@ def main():
 
     codex_loose = OUT / "vendor" / "codex-loose"
     for d in skill_dirs(HOME / ".codex/skills"):
-        name = frontmatter(d / "SKILL.md").get("name", d.name)
-        if name.startswith(LEFT_OUT_PREFIXES) or name in third_party or name in {s.name for s in skills}:
+        fm = frontmatter(d / "SKILL.md")
+        name = fm.get("name", d.name)
+        if (fm["locky_port"] or name.startswith(LEFT_OUT_PREFIX)
+                or name in third_party or name in {s.name for s in skills}):
             continue
         copy_tree(d, codex_loose / d.name)
-        skills.append(Skill(name, "vendor", "codex-loose", "", frontmatter(d / "SKILL.md").get("description", ""),
+        skills.append(Skill(name, "vendor", "codex-loose", "", fm.get("description", ""),
                             f"vendor/codex-loose/{d.name}"))
 
     manifest = json.loads((claude_ai / "manifest.json").read_text())
@@ -179,7 +181,7 @@ def main():
     for d, origin in candidates:
         fm = frontmatter(d / "SKILL.md")
         name = fm.get("name", d.name)
-        if name.startswith(LEFT_OUT_PREFIXES):
+        if fm["locky_port"] or name.startswith(LEFT_OUT_PREFIX):
             continue
         if name in seen:
             sys.exit(f"name collision: {name} in {seen[name]} and {d}")

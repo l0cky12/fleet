@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 REPO = Path(__file__).resolve().parent.parent
-LOCKY_SKILL = (REPO / "skills/locky/locky-how/SKILL.md").read_text()
+LOCKY_SKILL = (REPO / "skills/locky/setup/SKILL.md").read_text()
 
 
 def install(profile, *args, output=None):
@@ -43,11 +43,11 @@ class LockyTest(unittest.TestCase):
                 profile / ".claude/skills/synced/1/manifest.json": '{"skills":[]}',
                 profile / ".hermes/skills/.bundled_manifest": "",
                 profile / ".hermes/skills/.hub/lock.json": '{"installed":{}}',
-                profile / ".codex/skills/locky-how/SKILL.md": LOCKY_SKILL,
-                profile / ".hermes/skills/fleet/locky-how/SKILL.md": LOCKY_SKILL,
-                profile / ".codex/skills/regular/SKILL.md": "---\nname: regular\n---\n",
-                ai_skills / "skills/locky-how/SKILL.md": LOCKY_SKILL,
-                output / "locky/locky-how/SKILL.md": LOCKY_SKILL,
+                profile / ".codex/skills/setup/SKILL.md": LOCKY_SKILL,
+                profile / ".hermes/skills/fleet/setup/SKILL.md": LOCKY_SKILL,
+                profile / ".codex/skills/how/SKILL.md": "---\nname: how\n---\n",
+                ai_skills / "skills/setup/SKILL.md": LOCKY_SKILL,
+                output / "locky/setup/SKILL.md": LOCKY_SKILL,
             }
             for path, content in files.items():
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -61,29 +61,29 @@ class LockyTest(unittest.TestCase):
                 collect()
 
             manifest = json.loads((output / "manifest.json").read_text())
-            self.assertEqual([skill["name"] for skill in manifest], ["regular"])
-            self.assertEqual((output / "locky/locky-how/SKILL.md").read_text(), LOCKY_SKILL)
+            self.assertEqual([skill["name"] for skill in manifest], ["how"])
+            self.assertEqual((output / "locky/setup/SKILL.md").read_text(), LOCKY_SKILL)
             self.assertIn("locky/README.md", (output / "README.md").read_text())
 
     def test_grok_skips_skills_it_can_read_from_claude(self):
         with tempfile.TemporaryDirectory() as temp:
             profile = Path(temp)
-            shared = profile / ".claude/skills/locky-how"
+            shared = profile / ".claude/skills/how"
             shared.parent.mkdir(parents=True)
-            shared.symlink_to(REPO / "skills/locky/locky-how", target_is_directory=True)
+            shared.symlink_to(REPO / "skills/locky/how", target_is_directory=True)
             invalid = shared.parent / "locky-mode"
             invalid.mkdir()
 
             self.assertEqual(install(profile, "--locky", "--agents", "grok"), 0)
 
             grok = profile / ".grok/skills"
-            self.assertFalse((grok / "locky-how").is_symlink())
+            self.assertFalse((grok / "how").is_symlink())
             self.assertTrue((grok / "locky-mode/SKILL.md").is_file())
 
     def test_combined_install_gives_grok_the_skill_claude_cannot_install(self):
         with tempfile.TemporaryDirectory() as temp:
             profile = Path(temp)
-            blocked = profile / ".claude/skills/locky-how"
+            blocked = profile / ".claude/skills/how"
             blocked.parent.mkdir(parents=True)
             blocked.symlink_to(profile / "missing")
             args = ("--locky", "--agents", "claude,grok")
@@ -96,24 +96,35 @@ class LockyTest(unittest.TestCase):
             self.assertFalse(grok.exists())
             self.assertEqual(install(profile, *args), 0)
             self.assertEqual(blocked.readlink(), profile / "missing")
-            self.assertEqual([skill.name for skill in grok.iterdir()], ["locky-how"])
-            self.assertTrue((grok / "locky-how/SKILL.md").is_file())
+            self.assertEqual([skill.name for skill in grok.iterdir()], ["how"])
+            self.assertTrue((grok / "how/SKILL.md").is_file())
 
     def test_default_and_locky_uninstall_are_independent(self):
         with tempfile.TemporaryDirectory() as temp:
             profile = Path(temp)
             normal = ("--agents", "codex")
             locky = (*normal, "--locky")
-            for opts in (normal, locky, (*locky, "--uninstall")):
-                self.assertEqual(install(profile, *opts), 0)
-
             directory = profile / ".codex/skills"
-            self.assertTrue((directory / "how").is_symlink())
-            self.assertFalse((directory / "locky-how").is_symlink())
+            shared_name = directory / "how"
+            regular_only = directory / "ask-matt"
+            self.assertEqual(install(profile, *normal), 0)
+            self.assertEqual(shared_name.resolve(), REPO / "skills/how")
             self.assertEqual(install(profile, *locky), 0)
+            self.assertEqual(shared_name.resolve(), REPO / "skills/locky/how")
+            self.assertEqual(install(profile, *normal), 0)
+            self.assertEqual(shared_name.resolve(), REPO / "skills/locky/how")
             self.assertEqual(install(profile, *normal, "--uninstall"), 0)
-            self.assertFalse((directory / "how").is_symlink())
-            self.assertTrue((directory / "locky-how").is_symlink())
+            self.assertEqual(shared_name.resolve(), REPO / "skills/locky/how")
+            self.assertFalse(regular_only.is_symlink())
+            self.assertEqual(install(profile, *normal), 0)
+            old_link = directory / "locky-how"
+            old_link.symlink_to(REPO / "skills/locky/locky-how", target_is_directory=True)
+            self.assertEqual(install(profile, *locky, "--uninstall"), 0)
+            self.assertFalse(shared_name.is_symlink())
+            self.assertFalse(old_link.is_symlink())
+            self.assertTrue(regular_only.is_symlink())
+            self.assertEqual(install(profile, *normal), 0)
+            self.assertEqual(shared_name.resolve(), REPO / "skills/how")
 
     def test_foreign_symlink_requires_force_and_is_backed_up(self):
         with tempfile.TemporaryDirectory() as temp:

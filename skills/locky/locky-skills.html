@@ -53,7 +53,7 @@ td:last-child { font-variant-numeric: tabular-nums; color: var(--muted); }
 <main>
 <header>
   <h1>Locky skills</h1>
-  <p>Pick a skill, then type its name in T3 Code with your request. For example, <code>$locky-how</code> Explain where my backups go.</p>
+  <p>Pick a skill, then type its name in T3 Code with your request. For example, <code>$how</code> Explain where my backups go.</p>
 </header>
 <h2>Find a skill</h2>
 <div class="controls" hidden id="search">
@@ -65,74 +65,74 @@ td:last-child { font-variant-numeric: tabular-nums; color: var(--muted); }
 <table aria-label="Locky skills and their estimated token sizes">
 <thead><tr><th scope="col">Skill</th><th scope="col">What it does</th><th scope="col">Tokens</th></tr></thead>
 <tbody>
-  <tr><td><code>$locky-architect</code></td><td>Sketch how a change should fit before building it.</td><td>121</td></tr>
-  <tr><td><code>$locky-arena</code></td><td>Compare two candidate solutions against the same checks.</td><td>115</td></tr>
-  <tr><td><code>$locky-automate-me</code></td><td>Turn repeated owner preferences into a reusable skill.</td><td>125</td></tr>
-  <tr><td><code>$locky-babysit</code></td><td>Follow a pull request until its checks and reviews settle.</td><td>175</td></tr>
-  <tr><td><code>$locky-benchmark-checklist</code></td><td>Check whether a before-and-after measurement is worth trusting.</td><td>127</td></tr>
-  <tr><td><code>$locky-blast-radius</code></td><td>Find what else a change could affect and check the biggest risk.</td><td>121</td></tr>
-  <tr><td><code>$locky-bro</code></td><td>Restate the last answer in everyday language.</td><td>97</td></tr>
-  <tr><td><code>$locky-correct</code></td><td>Stop an agent mistake from recurring.</td><td>112</td></tr>
-  <tr><td><code>$locky-create-formal-verification-skill</code></td><td>Build a repeatable check for a rule that must always hold.</td><td>139</td></tr>
-  <tr><td><code>$locky-create-verification-skill</code></td><td>Save a repeatable check that uses the app or service as the owner does.</td><td>153</td></tr>
-  <tr><td><code>$locky-deslop</code></td><td>Clean up noisy code edits while keeping behavior intact.</td><td>108</td></tr>
-  <tr><td><code>$locky-figure-it-out</code></td><td>Plan and carry out a large job with checks at each step.</td><td>138</td></tr>
-  <tr><td><code>$locky-fix-ci</code></td><td>Fix an automated pull request check that is failing.</td><td>114</td></tr>
-  <tr><td><code>$locky-fix-merge-conflicts</code></td><td>Reconcile conflicting branch edits and verify the combined result.</td><td>123</td></tr>
-  <tr><td><code>$locky-get-pr-comments</code></td><td>Turn open review comments into a short action list.</td><td>115</td></tr>
-  <tr><td><code>$locky-help</code></td><td>Help the owner pick a Locky skill and keep runs cheap.</td><td>162</td></tr>
-  <tr><td><code>$locky-how</code></td><td>Explain how a service, agent, or app works.</td><td>114</td></tr>
-  <tr><td><code>$locky-in-your-own-words</code></td><td>Restate the owner&#x27;s goal and what success would look like.</td><td>105</td></tr>
-  <tr><td><code>$locky-interrogate</code></td><td>Challenge a proposed change and report proven problems.</td><td>120</td></tr>
-  <tr><td><code>$locky-ketchup</code></td><td>Catch the owner up on what changed and what needs a decision.</td><td>110</td></tr>
-  <tr><td><code>$locky-ketchup-video</code></td><td>Make a short captioned video about progress and open decisions.</td><td>123</td></tr>
-  <tr><td><code>$locky-maintain-formal-verification-skill</code></td><td>Check that a saved proof still matches today&#x27;s code.</td><td>147</td></tr>
-  <tr><td><code>$locky-maintain-verification-skill</code></td><td>Check that saved test recipes still work on the real app or service.</td><td>144</td></tr>
-  <tr><td><code>$locky-make-pr-easy-to-review</code></td><td>Make a pull request easy to understand and verify.</td><td>127</td></tr>
-  <tr><td><code>$locky-mode</code></td><td>Run an everyday Fleet, homelab, docs, or repo task in one pass.</td><td>388</td></tr>
-  <tr><td><code>$locky-no-comments</code></td><td>Remove comments that repeat the code and keep the reasons people need.</td><td>125</td></tr>
-  <tr><td><code>$locky-principle-attack-the-premise</code></td><td>Test the assumption behind fixes that keep failing.</td><td>114</td></tr>
-  <tr><td><code>$locky-principle-boundary-discipline</code></td><td>Check incoming data where it first enters a system.</td><td>117</td></tr>
-  <tr><td><code>$locky-principle-build-the-lever</code></td><td>Make a repeatable tool for work someone may need to rerun.</td><td>122</td></tr>
-  <tr><td><code>$locky-principle-encode-lessons-in-structure</code></td><td>Make a recurring lesson enforceable.</td><td>117</td></tr>
-  <tr><td><code>$locky-principle-exhaust-the-design-space</code></td><td>Try two small designs before committing to a novel one.</td><td>116</td></tr>
-  <tr><td><code>$locky-principle-experience-first</code></td><td>Choose what works best for the person using the result.</td><td>105</td></tr>
-  <tr><td><code>$locky-principle-explain-the-number</code></td><td>Find out what a measured number actually reflects.</td><td>121</td></tr>
-  <tr><td><code>$locky-principle-fix-root-causes</code></td><td>Fix the first thing that goes wrong.</td><td>114</td></tr>
-  <tr><td><code>$locky-principle-foundational-thinking</code></td><td>Settle what data exists and who owns it before implementation.</td><td>108</td></tr>
-  <tr><td><code>$locky-principle-guard-the-context-window</code></td><td>Keep long logs and repeated reads from filling the session.</td><td>122</td></tr>
-  <tr><td><code>$locky-principle-laziness-protocol</code></td><td>Prefer the smallest change that solves the whole problem.</td><td>110</td></tr>
-  <tr><td><code>$locky-principle-make-operations-idempotent</code></td><td>Make retries converge on the same result.</td><td>120</td></tr>
-  <tr><td><code>$locky-principle-migrate-callers-then-delete-legacy-apis</code></td><td>Move all known users to the new interface before removing the old one.</td><td>130</td></tr>
-  <tr><td><code>$locky-principle-minimize-reader-load</code></td><td>Make it easier to trace where a result comes from.</td><td>107</td></tr>
-  <tr><td><code>$locky-principle-model-the-domain</code></td><td>Make the code reflect the real rules and states of the job.</td><td>111</td></tr>
-  <tr><td><code>$locky-principle-never-block-on-the-human</code></td><td>Keep moving on safe, reversible work.</td><td>116</td></tr>
-  <tr><td><code>$locky-principle-outcome-oriented-execution</code></td><td>Keep each stage of a change pointed at the final result.</td><td>117</td></tr>
-  <tr><td><code>$locky-principle-prove-it-works</code></td><td>Prove the result by checking what the owner will actually use.</td><td>141</td></tr>
-  <tr><td><code>$locky-principle-redesign-from-first-principles</code></td><td>Fit a new requirement into a coherent design.</td><td>114</td></tr>
-  <tr><td><code>$locky-principle-separate-before-serializing-shared-state</code></td><td>Keep concurrent jobs from overwriting each other.</td><td>127</td></tr>
-  <tr><td><code>$locky-principle-sequence-verifiable-units</code></td><td>Finish big work in small blocks that each have proof.</td><td>117</td></tr>
-  <tr><td><code>$locky-principle-subtract-before-you-add</code></td><td>Remove confirmed dead work before adding a new path.</td><td>106</td></tr>
-  <tr><td><code>$locky-principle-test-behavior-not-implementation</code></td><td>Test the result a user, service, or caller can observe.</td><td>118</td></tr>
-  <tr><td><code>$locky-principle-type-system-discipline</code></td><td>Use types to rule out impossible combinations.</td><td>109</td></tr>
-  <tr><td><code>$locky-recall</code></td><td>Recover the last verified state of a job and its next step.</td><td>121</td></tr>
-  <tr><td><code>$locky-reflect</code></td><td>Turn a durable lesson from this session into a small skill edit.</td><td>121</td></tr>
-  <tr><td><code>$locky-reframe</code></td><td>Find the right terms to describe what the owner wants to build.</td><td>110</td></tr>
-  <tr><td><code>$locky-setup-locky</code></td><td>Show or change Locky&#x27;s model and reasoning preferences.</td><td>147</td></tr>
-  <tr><td><code>$locky-sharpen</code></td><td>Rewrite a vague request into a task an agent can complete.</td><td>124</td></tr>
-  <tr><td><code>$locky-show-me-your-work</code></td><td>Record the decisions and proof for a long or unattended job.</td><td>127</td></tr>
-  <tr><td><code>$locky-statechart</code></td><td>Draw the states a process moves through and check which rules can fail.</td><td>126</td></tr>
-  <tr><td><code>$locky-swarm</code></td><td>Split a large task into independent slices and combine the results.</td><td>152</td></tr>
-  <tr><td><code>$locky-tdd</code></td><td>Reproduce a behavior bug with a test before fixing it.</td><td>137</td></tr>
-  <tr><td><code>$locky-teach</code></td><td>Explain a change, app, or service one step at a time.</td><td>123</td></tr>
-  <tr><td><code>$locky-technical-writing</code></td><td>Write instructions and notes that the intended reader can use.</td><td>119</td></tr>
-  <tr><td><code>$locky-thermo-nuclear-code-quality-review</code></td><td>Find changes that make a repo harder to maintain.</td><td>126</td></tr>
-  <tr><td><code>$locky-thermo-nuclear-review</code></td><td>Review a branch for correctness, breakage, and defensive security issues.</td><td>158</td></tr>
-  <tr><td><code>$locky-thermos</code></td><td>Review a change for breakage and maintenance cost in one session.</td><td>135</td></tr>
-  <tr><td><code>$locky-typescript-best-practices</code></td><td>Keep TypeScript settings and data safe and readable.</td><td>132</td></tr>
-  <tr><td><code>$locky-unslop</code></td><td>Cut filler and vague phrasing from a draft.</td><td>245</td></tr>
-  <tr><td><code>$locky-what-did-i-get-done</code></td><td>Summarize a person&#x27;s commits in a date range.</td><td>126</td></tr>
-  <tr><td><code>$locky-why</code></td><td>Explain a decision using the records that led to it.</td><td>107</td></tr>
+  <tr><td><code>$architect</code></td><td>Sketch how a change should fit before building it.</td><td>118</td></tr>
+  <tr><td><code>$arena</code></td><td>Compare two candidate solutions against the same checks.</td><td>112</td></tr>
+  <tr><td><code>$automate-me</code></td><td>Turn repeated owner preferences into a reusable skill.</td><td>121</td></tr>
+  <tr><td><code>$babysit</code></td><td>Follow a pull request until its checks and reviews settle.</td><td>168</td></tr>
+  <tr><td><code>$benchmark-checklist</code></td><td>Check whether a before-and-after measurement is worth trusting.</td><td>124</td></tr>
+  <tr><td><code>$blast-radius</code></td><td>Find what else a change could affect and check the biggest risk.</td><td>118</td></tr>
+  <tr><td><code>$bro</code></td><td>Restate the last answer in everyday language.</td><td>94</td></tr>
+  <tr><td><code>$correct</code></td><td>Stop an agent mistake from recurring.</td><td>109</td></tr>
+  <tr><td><code>$create-formal-verification-skill</code></td><td>Build a repeatable check for a rule that must always hold.</td><td>137</td></tr>
+  <tr><td><code>$create-verification-skill</code></td><td>Save a repeatable check that uses the app or service as the owner does.</td><td>151</td></tr>
+  <tr><td><code>$deslop</code></td><td>Clean up noisy code edits while keeping behavior intact.</td><td>106</td></tr>
+  <tr><td><code>$figure-it-out</code></td><td>Plan and carry out a large job with checks at each step.</td><td>135</td></tr>
+  <tr><td><code>$fix-ci</code></td><td>Fix an automated pull request check that is failing.</td><td>111</td></tr>
+  <tr><td><code>$fix-merge-conflicts</code></td><td>Reconcile conflicting branch edits and verify the combined result.</td><td>120</td></tr>
+  <tr><td><code>$get-pr-comments</code></td><td>Turn open review comments into a short action list.</td><td>113</td></tr>
+  <tr><td><code>$how</code></td><td>Explain how a service, agent, or app works.</td><td>112</td></tr>
+  <tr><td><code>$in-your-own-words</code></td><td>Restate the owner&#x27;s goal and what success would look like.</td><td>103</td></tr>
+  <tr><td><code>$interrogate</code></td><td>Challenge a proposed change and report proven problems.</td><td>118</td></tr>
+  <tr><td><code>$ketchup</code></td><td>Catch the owner up on what changed and what needs a decision.</td><td>107</td></tr>
+  <tr><td><code>$ketchup-video</code></td><td>Make a short captioned video about progress and open decisions.</td><td>120</td></tr>
+  <tr><td><code>$locky-help</code></td><td>Help the owner pick a Locky skill and keep runs cheap.</td><td>149</td></tr>
+  <tr><td><code>$locky-mode</code></td><td>Run an everyday Fleet, homelab, docs, or repo task in one pass.</td><td>376</td></tr>
+  <tr><td><code>$maintain-formal-verification-skill</code></td><td>Check that a saved proof still matches today&#x27;s code.</td><td>144</td></tr>
+  <tr><td><code>$maintain-verification-skill</code></td><td>Check that saved test recipes still work on the real app or service.</td><td>141</td></tr>
+  <tr><td><code>$make-pr-easy-to-review</code></td><td>Make a pull request easy to understand and verify.</td><td>124</td></tr>
+  <tr><td><code>$no-comments</code></td><td>Remove comments that repeat the code and keep the reasons people need.</td><td>123</td></tr>
+  <tr><td><code>$principle-attack-the-premise</code></td><td>Test the assumption behind fixes that keep failing.</td><td>110</td></tr>
+  <tr><td><code>$principle-boundary-discipline</code></td><td>Check incoming data where it first enters a system.</td><td>113</td></tr>
+  <tr><td><code>$principle-build-the-lever</code></td><td>Make a repeatable tool for work someone may need to rerun.</td><td>118</td></tr>
+  <tr><td><code>$principle-encode-lessons-in-structure</code></td><td>Make a recurring lesson enforceable.</td><td>113</td></tr>
+  <tr><td><code>$principle-exhaust-the-design-space</code></td><td>Try two small designs before committing to a novel one.</td><td>112</td></tr>
+  <tr><td><code>$principle-experience-first</code></td><td>Choose what works best for the person using the result.</td><td>101</td></tr>
+  <tr><td><code>$principle-explain-the-number</code></td><td>Find out what a measured number actually reflects.</td><td>117</td></tr>
+  <tr><td><code>$principle-fix-root-causes</code></td><td>Fix the first thing that goes wrong.</td><td>110</td></tr>
+  <tr><td><code>$principle-foundational-thinking</code></td><td>Settle what data exists and who owns it before implementation.</td><td>104</td></tr>
+  <tr><td><code>$principle-guard-the-context-window</code></td><td>Keep long logs and repeated reads from filling the session.</td><td>118</td></tr>
+  <tr><td><code>$principle-laziness-protocol</code></td><td>Prefer the smallest change that solves the whole problem.</td><td>106</td></tr>
+  <tr><td><code>$principle-make-operations-idempotent</code></td><td>Make retries converge on the same result.</td><td>116</td></tr>
+  <tr><td><code>$principle-migrate-callers-then-delete-legacy-apis</code></td><td>Move all known users to the new interface before removing the old one.</td><td>126</td></tr>
+  <tr><td><code>$principle-minimize-reader-load</code></td><td>Make it easier to trace where a result comes from.</td><td>103</td></tr>
+  <tr><td><code>$principle-model-the-domain</code></td><td>Make the code reflect the real rules and states of the job.</td><td>107</td></tr>
+  <tr><td><code>$principle-never-block-on-the-human</code></td><td>Keep moving on safe, reversible work.</td><td>112</td></tr>
+  <tr><td><code>$principle-outcome-oriented-execution</code></td><td>Keep each stage of a change pointed at the final result.</td><td>113</td></tr>
+  <tr><td><code>$principle-prove-it-works</code></td><td>Prove the result by checking what the owner will actually use.</td><td>137</td></tr>
+  <tr><td><code>$principle-redesign-from-first-principles</code></td><td>Fit a new requirement into a coherent design.</td><td>110</td></tr>
+  <tr><td><code>$principle-separate-before-serializing-shared-state</code></td><td>Keep concurrent jobs from overwriting each other.</td><td>123</td></tr>
+  <tr><td><code>$principle-sequence-verifiable-units</code></td><td>Finish big work in small blocks that each have proof.</td><td>113</td></tr>
+  <tr><td><code>$principle-subtract-before-you-add</code></td><td>Remove confirmed dead work before adding a new path.</td><td>102</td></tr>
+  <tr><td><code>$principle-test-behavior-not-implementation</code></td><td>Test the result a user, service, or caller can observe.</td><td>114</td></tr>
+  <tr><td><code>$principle-type-system-discipline</code></td><td>Use types to rule out impossible combinations.</td><td>105</td></tr>
+  <tr><td><code>$recall</code></td><td>Recover the last verified state of a job and its next step.</td><td>118</td></tr>
+  <tr><td><code>$reflect</code></td><td>Turn a durable lesson from this session into a small skill edit.</td><td>118</td></tr>
+  <tr><td><code>$reframe</code></td><td>Find the right terms to describe what the owner wants to build.</td><td>108</td></tr>
+  <tr><td><code>$setup</code></td><td>Show or change Locky&#x27;s model and reasoning preferences.</td><td>142</td></tr>
+  <tr><td><code>$sharpen</code></td><td>Rewrite a vague request into a task an agent can complete.</td><td>120</td></tr>
+  <tr><td><code>$show-me-your-work</code></td><td>Record the decisions and proof for a long or unattended job.</td><td>125</td></tr>
+  <tr><td><code>$statechart</code></td><td>Draw the states a process moves through and check which rules can fail.</td><td>124</td></tr>
+  <tr><td><code>$swarm</code></td><td>Split a large task into independent slices and combine the results.</td><td>144</td></tr>
+  <tr><td><code>$tdd</code></td><td>Reproduce a behavior bug with a test before fixing it.</td><td>135</td></tr>
+  <tr><td><code>$teach</code></td><td>Explain a change, app, or service one step at a time.</td><td>120</td></tr>
+  <tr><td><code>$technical-writing</code></td><td>Write instructions and notes that the intended reader can use.</td><td>116</td></tr>
+  <tr><td><code>$thermo-nuclear-code-quality-review</code></td><td>Find changes that make a repo harder to maintain.</td><td>122</td></tr>
+  <tr><td><code>$thermo-nuclear-review</code></td><td>Review a branch for correctness, breakage, and defensive security issues.</td><td>154</td></tr>
+  <tr><td><code>$thermos</code></td><td>Review a change for breakage and maintenance cost in one session.</td><td>126</td></tr>
+  <tr><td><code>$typescript-best-practices</code></td><td>Keep TypeScript settings and data safe and readable.</td><td>130</td></tr>
+  <tr><td><code>$unslop</code></td><td>Cut filler and vague phrasing from a draft.</td><td>243</td></tr>
+  <tr><td><code>$what-did-i-get-done</code></td><td>Summarize a person&#x27;s commits in a date range.</td><td>123</td></tr>
+  <tr><td><code>$why</code></td><td>Explain a decision using the records that led to it.</td><td>104</td></tr>
 </tbody>
 </table>
 </div>

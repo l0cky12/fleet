@@ -13,8 +13,8 @@ disable-model-invocation: true
 
 Read the matching skill file when its checks would change the work. If a relative link fails, find the skill by name in the installed list.
 
-- Bug with a cheap reproduction. [Write a failing test](../locky-tdd/SKILL.md)
-- Shared design change. [Sketch alternatives](../locky-architect/SKILL.md)
-- Long or unattended job. [Keep a decision log](../locky-show-me-your-work/SKILL.md)
-- Before-and-after claim. [Check the measurement](../locky-benchmark-checklist/SKILL.md)
-- Draft for another reader. [Tighten the prose](../locky-unslop/SKILL.md)
+- Bug with a cheap reproduction. [Write a failing test](../tdd/SKILL.md)
+- Shared design change. [Sketch alternatives](../architect/SKILL.md)
+- Long or unattended job. [Keep a decision log](../show-me-your-work/SKILL.md)
+- Before-and-after claim. [Check the measurement](../benchmark-checklist/SKILL.md)
+- Draft for another reader. [Tighten the prose](../unslop/SKILL.md)
