@@ -28,7 +28,7 @@ write code.
 Add one sentence I can check myself: "Done means: ...".
 
 - All no: small. Go ahead normally.
-- One or two yes: big. Ask me if I want to use `$pstack-poteto-mode`.
+- One or two yes: big. Ask me if I want to use `$locky-mode`.
   Whether or not I say yes, prove the result with a test run, and tell me
   how to check it on a test account or a copy, never on real data.
 - Three or four yes, or no one-sentence "Done means": too big. Do not

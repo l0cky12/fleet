@@ -15,7 +15,7 @@ This repo describes every machine on the tailnet except wazuh, and it holds the 
 git clone git@github.com:l0cky12/fleet.git ~/fleet
 cd ~/fleet
 python3 scripts/install-skills.py --dry-run     # preview
-python3 scripts/install-skills.py --plugins     # link skills, install the pstack and Matt Pocock plugins
+python3 scripts/install-skills.py --plugins     # link skills, install the Matt Pocock plugin
 bash scripts/host-facts.sh                      # paste into machines/<host>.md
 ```
 
@@ -23,7 +23,7 @@ Skills are symlinked into the repo, so `git pull` updates them everywhere. Each 
 
 | Agent | Skills dir | Gets |
 |---|---|---|
-| Claude Code | `~/.claude/skills` | custom skills and council. pstack and Matt Pocock come in as plugins (`--plugins`). |
+| Claude Code | `~/.claude/skills` | custom skills and council. Matt Pocock comes in as a plugin (`--plugins`). |
 | Codex | `~/.codex/skills` | custom skills and every vendor pack |
 | Grok | `~/.grok/skills` | nothing when Claude Code is present, because Grok already reads `~/.claude/skills` |
 | Hermes | `~/.hermes/skills/fleet` | custom skills that aren't already there |
@@ -42,7 +42,7 @@ Flags: `--agents claude,codex` limits targets, `--copy` copies instead of linkin
 
 ## Install Locky
 
-For the smaller, on-demand pstack fork, see [Locky](skills/locky/README.md). Run `python3 scripts/install-skills.py --locky` from this checkout to install it.
+Fleet uses [Locky](skills/locky/README.md), a smaller, on-demand fork of pstack, instead of the full pstack plugin, to save tokens. Run `python3 scripts/install-skills.py --locky` from this checkout to install it. To remove an old pstack plugin, run `claude plugin uninstall pstack@pstack-claude` and `codex plugin remove pstack@pstack-claude`.
 
 ## Keep it current
 
@@ -60,7 +60,6 @@ Then commit. The collector rebuilds `skills/custom`, `skills/vendor`, the manife
 | `~/.hermes/skills` | `skills/custom` | Everything except Hermes's bundled skills, hub installs, copies of vendor packs, and `wazuh*` skills |
 | claude.ai synced skills | `skills/custom` | Only skills marked as created by you |
 | `~/.local/share/ai-skills` ([fhlkfds/ai-skills](https://github.com/fhlkfds/ai-skills)) | `skills/custom` | Skills that aren't in a vendor pack. Set `AI_SKILLS_DIR` to use another clone. |
-| Claude Code `pstack` plugin | `skills/vendor/pstack` | Full plugin snapshot |
 | Claude Code `mattpocock-skills` plugin | `skills/vendor/mattpocock-skills` | Full plugin snapshot, without `node_modules` |
 | `~/.claude/skills/council` | `skills/vendor/council` | Theo Browne's council skill, MIT |
 | `~/.codex/skills` | `skills/vendor/codex-loose` | Codex skills that aren't in the packs above |

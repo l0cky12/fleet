@@ -33,7 +33,6 @@ class LockyTest(unittest.TestCase):
             output = root / "checkout/skills"
             ai_skills = root / "ai-skills"
             for path in (
-                ".claude/plugins/cache/pstack-claude/pstack/1",
                 ".claude/plugins/cache/claude-plugins-official/mattpocock-skills/1",
                 ".claude/skills/council",
             ):
@@ -105,26 +104,24 @@ class LockyTest(unittest.TestCase):
             normal = ("--agents", "codex")
             locky = (*normal, "--locky")
             directory = profile / ".codex/skills"
-            shared_name = directory / "how"
+            locky_only = directory / "how"
             regular_only = directory / "ask-matt"
             self.assertEqual(install(profile, *normal), 0)
-            self.assertEqual(shared_name.resolve(), REPO / "skills/how")
+            self.assertFalse(locky_only.exists())
             self.assertEqual(install(profile, *locky), 0)
-            self.assertEqual(shared_name.resolve(), REPO / "skills/locky/how")
+            self.assertEqual(locky_only.resolve(), REPO / "skills/locky/how")
             self.assertEqual(install(profile, *normal), 0)
-            self.assertEqual(shared_name.resolve(), REPO / "skills/locky/how")
+            self.assertEqual(locky_only.resolve(), REPO / "skills/locky/how")
             self.assertEqual(install(profile, *normal, "--uninstall"), 0)
-            self.assertEqual(shared_name.resolve(), REPO / "skills/locky/how")
+            self.assertEqual(locky_only.resolve(), REPO / "skills/locky/how")
             self.assertFalse(regular_only.is_symlink())
             self.assertEqual(install(profile, *normal), 0)
             old_link = directory / "locky-how"
             old_link.symlink_to(REPO / "skills/locky/locky-how", target_is_directory=True)
             self.assertEqual(install(profile, *locky, "--uninstall"), 0)
-            self.assertFalse(shared_name.is_symlink())
+            self.assertFalse(locky_only.is_symlink())
             self.assertFalse(old_link.is_symlink())
             self.assertTrue(regular_only.is_symlink())
-            self.assertEqual(install(profile, *normal), 0)
-            self.assertEqual(shared_name.resolve(), REPO / "skills/how")
 
     def test_foreign_symlink_requires_force_and_is_backed_up(self):
         with tempfile.TemporaryDirectory() as temp:
