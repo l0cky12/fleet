@@ -6,9 +6,9 @@ disable-model-invocation: true
 
 <!-- Adapted from pstack-claude/show-me-your-work (MIT), © 2026 Lauren Tan and Michael Denyer. -->
 
-Skip this when the size check says small. Otherwise keep one log per job, a TSV with one row per decision. Copy `references/decision-log-template.tsv` for the header: `ts`, `phase`, `decision`, `why`, `evidence`, `result`. Write cells in plain words ([unslop](../unslop/SKILL.md)). Evidence is a pointer, never prose: a commit, PR link, `file:line`, or test output path.
+Skip this when the size check says small. Otherwise keep one log per job, a TSV with one row per decision. Copy `references/decision-log-template.tsv` from this skill's folder for the header: `ts`, `phase`, `decision`, `why`, `evidence`, `result`. Write cells in plain words ([unslop](../unslop/SKILL.md)). Evidence is a pointer, never prose: a commit, PR link, `file:line`, or test output path.
 
-Add rows with `scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>`. It stamps the time, keeps cells on one line, and appends in one write, so parallel agents do not mix rows.
+Add rows with `<this skill's folder>/scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>`. It stamps the time, keeps cells on one line, and appends in one write, so parallel agents do not mix rows.
 
 Rows to write:
 - First row, phase `size-check`: small, big, or too big, and the skills used. Last row, phase `done`: the "Done means" sentence and `met` or `not met`.

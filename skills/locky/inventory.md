@@ -54,9 +54,9 @@ The last two columns count direct, non-negated `$pstack-*` mentions and explicit
 | 6 | `maintain-verification-skill` | 819 | 1,170 | 1 reader per feature, 3 assumed for rank | 4,170 | [`maintain-verification-skill`](maintain-verification-skill/SKILL.md) | 141 | 0 | 0 |
 | 7 | `swarm` | 744 | 1,123 | N workers, 3 assumed for rank, retries possible | 4,123 | [`swarm`](swarm/SKILL.md) | 144 | 0 | 0 |
 | 8 | `poteto-help` | 2,439 | 3,865 | 0 | 3,865 | [`locky-help`](locky-help/SKILL.md) | 149 | 1 | 11 |
-| 9 | `thermos` | 552 | 897 | 2 reviewers | 2,897 | [`thermos`](thermos/SKILL.md) | 126 | 0 | 0 |
-| 10 | `show-me-your-work` | 1,165 | 1,728 | 1 independent reviewer | 2,728 | [`show-me-your-work`](show-me-your-work/SKILL.md) | 566 | 0 | 0 |
-| 11 | `thermo-nuclear-code-quality-review` | 1,979 | 2,716 | 0 required, optional swarm | 2,716 | [`thermo-nuclear-code-quality-review`](thermo-nuclear-code-quality-review/SKILL.md) | 122 | 0 | 0 |
+| 9 | `thermos` | 552 | 897 | 2 reviewers | 2,897 | [`thermos`](thermos/SKILL.md) | 417 | 0 | 0 |
+| 10 | `show-me-your-work` | 1,165 | 1,728 | 1 independent reviewer | 2,728 | [`show-me-your-work`](show-me-your-work/SKILL.md) | 576 | 0 | 0 |
+| 11 | `thermo-nuclear-code-quality-review` | 1,979 | 2,716 | 0 required, optional swarm | 2,716 | [`thermo-nuclear-code-quality-review`](thermo-nuclear-code-quality-review/SKILL.md) | 540 | 0 | 0 |
 | 12 | `setup-pstack` | 1,735 | 2,605 | 0 | 2,605 | [`setup`](setup/SKILL.md) | 142 | 0 | 2 |
 | 13 | `teach` | 1,040 | 1,364 | 1 indirectly via how when used | 2,364 | [`teach`](teach/SKILL.md) | 120 | 0 | 0 |
 | 14 | `no-comments` | 844 | 1,291 | 1 comment reviewer, retry or architect when needed | 2,291 | [`no-comments`](no-comments/SKILL.md) | 123 | 0 | 0 |
@@ -70,10 +70,10 @@ The last two columns count direct, non-negated `$pstack-*` mentions and explicit
 | 22 | `benchmark-checklist` | 856 | 1,157 | 0 | 1,157 | [`benchmark-checklist`](benchmark-checklist/SKILL.md) | 124 | 0 | 0 |
 | 23 | `technical-writing` | 696 | 998 | 0 | 998 | [`technical-writing`](technical-writing/SKILL.md) | 116 | 0 | 0 |
 | 24 | `figure-it-out` | 682 | 987 | 0 inline, optional N workers + judge | 987 | [`figure-it-out`](figure-it-out/SKILL.md) | 135 | 0 | 2 |
-| 25 | `thermo-nuclear-review` | 711 | 893 | 0 | 893 | [`thermo-nuclear-review`](thermo-nuclear-review/SKILL.md) | 154 | 0 | 0 |
+| 25 | `thermo-nuclear-review` | 711 | 893 | 0 | 893 | [`thermo-nuclear-review`](thermo-nuclear-review/SKILL.md) | 549 | 0 | 0 |
 | 26 | `ketchup-video` | 702 | 855 | 0 | 855 | [`ketchup-video`](ketchup-video/SKILL.md) | 120 | 0 | 0 |
 | 27 | `typescript-best-practices` | 457 | 802 | 0 | 802 | [`typescript-best-practices`](typescript-best-practices/SKILL.md) | 130 | 0 | 0 |
-| 28 | `reflect` | 510 | 743 | 0 | 743 | [`reflect`](reflect/SKILL.md) | 682 | 0 | 0 |
+| 28 | `reflect` | 510 | 743 | 0 | 743 | [`reflect`](reflect/SKILL.md) | 685 | 0 | 0 |
 | 29 | `tdd` | 511 | 652 | 0 | 652 | [`tdd`](tdd/SKILL.md) | 135 | 0 | 1 |
 | 30 | `unslop` | 389 | 580 | 0 | 580 | [`unslop`](unslop/SKILL.md) | 243 | 0 | 0 |
 | 31 | `correct` | 426 | 536 | 0 | 536 | [`correct`](correct/SKILL.md) | 109 | 0 | 0 |
@@ -97,7 +97,7 @@ The last two columns count direct, non-negated `$pstack-*` mentions and explicit
 | 49 | `principle-type-system-discipline` | 135 | 207 | 0 | 207 | [`principle-type-system-discipline`](principle-type-system-discipline/SKILL.md) | 105 | 0 | 0 |
 | 50 | `principle-attack-the-premise` | 161 | 201 | 0 | 201 | [`principle-attack-the-premise`](principle-attack-the-premise/SKILL.md) | 110 | 0 | 0 |
 | 51 | `fix-merge-conflicts` | 133 | 199 | 0 | 199 | [`fix-merge-conflicts`](fix-merge-conflicts/SKILL.md) | 120 | 0 | 0 |
-| 52 | `what-did-i-get-done` | 135 | 199 | 0 | 199 | [`what-did-i-get-done`](what-did-i-get-done/SKILL.md) | 123 | 0 | 0 |
+| 52 | `what-did-i-get-done` | 135 | 199 | 0 | 199 | [`what-did-i-get-done`](what-did-i-get-done/SKILL.md) | 453 | 0 | 0 |
 | 53 | `principle-never-block-on-the-human` | 128 | 197 | 0 | 197 | [`principle-never-block-on-the-human`](principle-never-block-on-the-human/SKILL.md) | 112 | 0 | 0 |
 | 54 | `principle-separate-before-serializing-shared-state` | 137 | 196 | 0 | 196 | [`principle-separate-before-serializing-shared-state`](principle-separate-before-serializing-shared-state/SKILL.md) | 123 | 0 | 0 |
 | 55 | `principle-sequence-verifiable-units` | 144 | 196 | 0 | 196 | [`principle-sequence-verifiable-units`](principle-sequence-verifiable-units/SKILL.md) | 113 | 0 | 0 |

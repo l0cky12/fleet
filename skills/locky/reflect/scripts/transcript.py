@@ -43,6 +43,11 @@ def find_path() -> Path | None:
     if here.is_dir():
         files = sorted(here.glob("*.jsonl"), key=lambda p: p.stat().st_mtime, reverse=True)
         if files:
+            print(
+                "transcript.py: no CLAUDE_CODE_SESSION_ID match, using the newest transcript for this folder; "
+                "it may belong to another session",
+                file=sys.stderr,
+            )
             return files[0]
     return None
 
