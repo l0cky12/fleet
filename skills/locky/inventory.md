@@ -84,7 +84,7 @@ The last two columns count direct, non-negated `$pstack-*` mentions and explicit
 | 36 | `principle-build-the-lever` | 241 | 330 | 0 required, optional N delegated workers | 330 | [`principle-build-the-lever`](principle-build-the-lever/SKILL.md) | 118 | 0 | 0 |
 | 37 | `principle-test-behavior-not-implementation` | 245 | 314 | 0 | 314 | [`principle-test-behavior-not-implementation`](principle-test-behavior-not-implementation/SKILL.md) | 114 | 0 | 0 |
 | 38 | `fix-ci` | 204 | 289 | 0 | 289 | [`fix-ci`](fix-ci/SKILL.md) | 111 | 0 | 0 |
-| 39 | `reframe` | 234 | 282 | 0 | 282 | [`reframe`](reframe/SKILL.md) | 108 | 0 | 0 |
+| 39 | `reframe` | 234 | 282 | 0 | 282 | [`reframe`](reframe/SKILL.md) | 422 | 0 | 0 |
 | 40 | `get-pr-comments` | 197 | 277 | 0 | 277 | [`get-pr-comments`](get-pr-comments/SKILL.md) | 113 | 0 | 0 |
 | 41 | `principle-explain-the-number` | 194 | 274 | 0 | 274 | [`principle-explain-the-number`](principle-explain-the-number/SKILL.md) | 117 | 0 | 0 |
 | 42 | `why` | 157 | 251 | 0 | 251 | [`why`](why/SKILL.md) | 104 | 0 | 0 |
