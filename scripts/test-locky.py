@@ -13,12 +13,12 @@ REPO = Path(__file__).resolve().parent.parent
 LOCKY_SKILL = (REPO / "skills/locky/locky-how/SKILL.md").read_text()
 
 
-def install(profile, *args):
+def install(profile, *args, output=None):
     main = runpy.run_path(str(REPO / "scripts/install-skills.py"))["main"]
     with (
         patch.dict(main.__globals__, {"home": lambda: profile}),
         patch("sys.argv", ["install-skills.py", *args]),
-        redirect_stdout(io.StringIO()),
+        redirect_stdout(output if output is not None else io.StringIO()),
     ):
         return main()
 
@@ -79,6 +79,25 @@ class LockyTest(unittest.TestCase):
             grok = profile / ".grok/skills"
             self.assertFalse((grok / "locky-how").is_symlink())
             self.assertTrue((grok / "locky-mode/SKILL.md").is_file())
+
+    def test_combined_install_gives_grok_the_skill_claude_cannot_install(self):
+        with tempfile.TemporaryDirectory() as temp:
+            profile = Path(temp)
+            blocked = profile / ".claude/skills/locky-how"
+            blocked.parent.mkdir(parents=True)
+            blocked.symlink_to(profile / "missing")
+            args = ("--locky", "--agents", "claude,grok")
+            preview = io.StringIO()
+
+            self.assertEqual(install(profile, *args, "--dry-run", output=preview), 0)
+            summary, = [line for line in preview.getvalue().splitlines() if line.startswith("grok:")]
+            self.assertTrue(summary.startswith("grok: 1 linked,"), summary)
+            grok = profile / ".grok/skills"
+            self.assertFalse(grok.exists())
+            self.assertEqual(install(profile, *args), 0)
+            self.assertEqual(blocked.readlink(), profile / "missing")
+            self.assertEqual([skill.name for skill in grok.iterdir()], ["locky-how"])
+            self.assertTrue((grok / "locky-how/SKILL.md").is_file())
 
     def test_default_and_locky_uninstall_are_independent(self):
         with tempfile.TemporaryDirectory() as temp:

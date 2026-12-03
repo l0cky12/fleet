@@ -133,6 +133,7 @@ class Runner:
         self.force = args.force
         self.dry = args.dry_run
         self.locky = args.locky
+        self.planned_skills: set[Path] = set()
         self.stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
 
     def say(self, msg: str):
@@ -167,6 +168,8 @@ class Runner:
         else:
             counts["linked"] += 1
         if self.dry:
+            if self.locky:
+                self.planned_skills.add(dest)
             self.say(f"{'copy' if self.copy else 'link'} {dest} <- {src}")
             return
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -308,10 +311,11 @@ def main() -> int:
     for t in selected:
         entries = manifest
         if t.redundant(names):
-            if args.locky and "claude" not in names:
+            if args.locky:
                 shared = home() / ".claude/skills"
                 entries = [entry for entry in manifest
-                           if not (shared / entry["name"] / "SKILL.md").is_file()]
+                           if shared / entry["name"] not in runner.planned_skills
+                           and not (shared / entry["name"] / "SKILL.md").is_file()]
             else:
                 entries = []
             if not entries:

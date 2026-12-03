@@ -36,7 +36,7 @@ Both arms removed repeated wording from a copy of Fleet's installer and preserve
 
 Source is [canonical pstack-claude 659af62](https://github.com/michael-denyer/pstack-claude/tree/659af623a39f8265119e79eff784bf9338f39d58/plugins/pstack/skills). Its 68 suite entry points are included. The separate Grok startup shim sits outside the suite and has no Locky counterpart. The installed pstack snapshot was older and did not have `reframe` in the main suite.
 
-Source words are word-like groups with internal apostrophes and hyphens. Token columns use `o200k_base` over each complete `SKILL.md` including metadata. All original files together total **53,643** tokens. All Locky files total **8,795**, **83.6% fewer**. These totals compare instruction text. A normal run reads the invoked file.
+Source words are word-like groups with internal apostrophes and hyphens. Token columns use `o200k_base` over each complete `SKILL.md` including metadata. All original files together total **53,643** tokens. All Locky files total **8,783**, **83.6% fewer**. These totals compare instruction text. A normal run reads the invoked file.
 
 The estimate for ranking one invocation adds 1,000 proxy tokens per planned helper to the skill-file tokens. The weight is a ranking assumption. It excludes model pricing, source files fetched at runtime, and retries. The role column calls out variable fan-out and conditional routes. The unchanged historical model sheet has four panel entries. Locky defaults to zero helper agents.
 
@@ -52,7 +52,7 @@ The last two columns count direct, non-negated `$pstack-*` mentions and explicit
 | 6 | `maintain-verification-skill` | 819 | 1,170 | 1 reader per feature, 3 assumed for rank | 4,170 | [`locky-maintain-verification-skill`](locky-maintain-verification-skill/SKILL.md) | 144 | 0 | 0 |
 | 7 | `swarm` | 744 | 1,123 | N workers, 3 assumed for rank, retries possible | 4,123 | [`locky-swarm`](locky-swarm/SKILL.md) | 152 | 0 | 0 |
 | 8 | `poteto-help` | 2,439 | 3,865 | 0 | 3,865 | [`locky-help`](locky-help/SKILL.md) | 162 | 1 | 11 |
-| 9 | `thermos` | 552 | 897 | 2 reviewers | 2,897 | [`locky-thermos`](locky-thermos/SKILL.md) | 150 | 0 | 0 |
+| 9 | `thermos` | 552 | 897 | 2 reviewers | 2,897 | [`locky-thermos`](locky-thermos/SKILL.md) | 135 | 0 | 0 |
 | 10 | `show-me-your-work` | 1,165 | 1,728 | 1 independent reviewer | 2,728 | [`locky-show-me-your-work`](locky-show-me-your-work/SKILL.md) | 127 | 0 | 0 |
 | 11 | `thermo-nuclear-code-quality-review` | 1,979 | 2,716 | 0 required, optional swarm | 2,716 | [`locky-thermo-nuclear-code-quality-review`](locky-thermo-nuclear-code-quality-review/SKILL.md) | 126 | 0 | 0 |
 | 12 | `setup-pstack` | 1,735 | 2,605 | 0 | 2,605 | [`locky-setup-locky`](locky-setup-locky/SKILL.md) | 147 | 0 | 2 |
@@ -61,7 +61,7 @@ The last two columns count direct, non-negated `$pstack-*` mentions and explicit
 | 15 | `statechart` | 1,722 | 2,217 | 0 | 2,217 | [`locky-statechart`](locky-statechart/SKILL.md) | 126 | 0 | 0 |
 | 16 | `maintain-formal-verification-skill` | 1,308 | 1,690 | 0 | 1,690 | [`locky-maintain-formal-verification-skill`](locky-maintain-formal-verification-skill/SKILL.md) | 147 | 0 | 0 |
 | 17 | `create-verification-skill` | 1,207 | 1,671 | 0 | 1,671 | [`locky-create-verification-skill`](locky-create-verification-skill/SKILL.md) | 153 | 0 | 0 |
-| 18 | `babysit` | 1,006 | 1,583 | 0 | 1,583 | [`locky-babysit`](locky-babysit/SKILL.md) | 172 | 0 | 0 |
+| 18 | `babysit` | 1,006 | 1,583 | 0 | 1,583 | [`locky-babysit`](locky-babysit/SKILL.md) | 175 | 0 | 0 |
 | 19 | `ketchup` | 1,199 | 1,438 | 0 | 1,438 | [`locky-ketchup`](locky-ketchup/SKILL.md) | 110 | 0 | 1 |
 | 20 | `create-formal-verification-skill` | 1,076 | 1,397 | 0 | 1,397 | [`locky-create-formal-verification-skill`](locky-create-formal-verification-skill/SKILL.md) | 139 | 0 | 0 |
 | 21 | `how` | 246 | 378 | 1 explorer and explainer | 1,378 | [`locky-how`](locky-how/SKILL.md) | 114 | 0 | 1 |

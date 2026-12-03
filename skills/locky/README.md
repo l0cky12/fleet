@@ -13,6 +13,8 @@ python3 scripts/install-skills.py --locky
 
 Use `--agents codex`, `--agents claude`, `--agents grok`, or `--agents hermes` to select one runtime. If you use Claude and Grok together, select them together with `--agents claude,grok`. Grok can read the same skill links as Claude. Restart the chat so it sees the skills. The installer links the skills to your Fleet checkout. A later `git pull` updates linked files. Rerun the installer to pick up new skills.
 
+If you installed Locky for Grok first and later added all the skills to Claude, use `--locky --uninstall --agents grok` to remove the extra Grok links. Grok can still read the Claude links.
+
 Use `--locky --uninstall` to remove the pack's links. For links shared by Claude and Grok, select Claude or both agents. If you installed with `--copy`, ask the agent to remove just the copied Locky folders. Locky leaves existing skills and global rules in place. A conflicting skill is skipped unless you request `--force`, which backs it up. If pstack's automatic routing is still enabled, turn it off in pstack's settings to save tokens.
 
 ## Use
@@ -36,3 +38,5 @@ Skills are designed for explicit use. Codex and Claude are configured to leave t
 ## Source and measurements
 
 Locky is adapted from [pstack-claude at 659af62](https://github.com/michael-denyer/pstack-claude/tree/659af623a39f8265119e79eff784bf9338f39d58). Each skill has an attribution header. The [original notice](NOTICE.md), [skills notice](NOTICE-skills.md), and MIT licenses for [pstack](LICENSE), [Cursor Team Kit](LICENSE-cursor-team-kit), and [Thermos](LICENSE-thermos) are included. See the [inventory and prototype results](inventory.md).
+
+Run `python3 scripts/test-locky.py` from Fleet's checkout to check installer and collector behavior in temporary profiles.
