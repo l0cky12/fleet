@@ -47,7 +47,7 @@ The last two columns count direct, non-negated `$pstack-*` mentions and explicit
 | Rank | pstack skill | Words | Source tokens | Planned roles | Rank estimate | Locky skill | Locky tokens | Dollar calls | Slash calls |
 | ---: | --- | ---: | ---: | --- | ---: | --- | ---: | ---: | ---: |
 | 1 | `arena` | 1,000 | 1,480 | 5 (4 candidates + 1 judge) | 6,480 | [`arena`](arena/SKILL.md) | 112 | 0 | 1 |
-| 2 | `recall` | 1,100 | 1,528 | N history readers + one per source, 4 assumed for rank | 5,528 | [`recall`](recall/SKILL.md) | 118 | 0 | 0 |
+| 2 | `recall` | 1,100 | 1,528 | N history readers + one per source, 4 assumed for rank | 5,528 | [`recall`](recall/SKILL.md) | 699 | 0 | 0 |
 | 3 | `poteto-mode` | 2,848 | 4,338 | 0 to N by playbook, 1 implementation helper assumed | 5,338 | [`locky-mode`](locky-mode/SKILL.md) | 376 | 2 | 60 |
 | 4 | `interrogate` | 647 | 993 | 4 reviewers | 4,993 | [`interrogate`](interrogate/SKILL.md) | 118 | 0 | 0 |
 | 5 | `automate-me` | 1,163 | 1,867 | N history readers, 3 in source example | 4,867 | [`automate-me`](automate-me/SKILL.md) | 121 | 0 | 0 |
@@ -55,7 +55,7 @@ The last two columns count direct, non-negated `$pstack-*` mentions and explicit
 | 7 | `swarm` | 744 | 1,123 | N workers, 3 assumed for rank, retries possible | 4,123 | [`swarm`](swarm/SKILL.md) | 144 | 0 | 0 |
 | 8 | `poteto-help` | 2,439 | 3,865 | 0 | 3,865 | [`locky-help`](locky-help/SKILL.md) | 149 | 1 | 11 |
 | 9 | `thermos` | 552 | 897 | 2 reviewers | 2,897 | [`thermos`](thermos/SKILL.md) | 126 | 0 | 0 |
-| 10 | `show-me-your-work` | 1,165 | 1,728 | 1 independent reviewer | 2,728 | [`show-me-your-work`](show-me-your-work/SKILL.md) | 125 | 0 | 0 |
+| 10 | `show-me-your-work` | 1,165 | 1,728 | 1 independent reviewer | 2,728 | [`show-me-your-work`](show-me-your-work/SKILL.md) | 566 | 0 | 0 |
 | 11 | `thermo-nuclear-code-quality-review` | 1,979 | 2,716 | 0 required, optional swarm | 2,716 | [`thermo-nuclear-code-quality-review`](thermo-nuclear-code-quality-review/SKILL.md) | 122 | 0 | 0 |
 | 12 | `setup-pstack` | 1,735 | 2,605 | 0 | 2,605 | [`setup`](setup/SKILL.md) | 142 | 0 | 2 |
 | 13 | `teach` | 1,040 | 1,364 | 1 indirectly via how when used | 2,364 | [`teach`](teach/SKILL.md) | 120 | 0 | 0 |
@@ -73,7 +73,7 @@ The last two columns count direct, non-negated `$pstack-*` mentions and explicit
 | 25 | `thermo-nuclear-review` | 711 | 893 | 0 | 893 | [`thermo-nuclear-review`](thermo-nuclear-review/SKILL.md) | 154 | 0 | 0 |
 | 26 | `ketchup-video` | 702 | 855 | 0 | 855 | [`ketchup-video`](ketchup-video/SKILL.md) | 120 | 0 | 0 |
 | 27 | `typescript-best-practices` | 457 | 802 | 0 | 802 | [`typescript-best-practices`](typescript-best-practices/SKILL.md) | 130 | 0 | 0 |
-| 28 | `reflect` | 510 | 743 | 0 | 743 | [`reflect`](reflect/SKILL.md) | 118 | 0 | 0 |
+| 28 | `reflect` | 510 | 743 | 0 | 743 | [`reflect`](reflect/SKILL.md) | 682 | 0 | 0 |
 | 29 | `tdd` | 511 | 652 | 0 | 652 | [`tdd`](tdd/SKILL.md) | 135 | 0 | 1 |
 | 30 | `unslop` | 389 | 580 | 0 | 580 | [`unslop`](unslop/SKILL.md) | 243 | 0 | 0 |
 | 31 | `correct` | 426 | 536 | 0 | 536 | [`correct`](correct/SKILL.md) | 109 | 0 | 0 |
