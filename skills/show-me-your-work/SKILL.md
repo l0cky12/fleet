@@ -15,7 +15,7 @@ Rows to write:
 - Phase `start` when a new agent, chat, or babysit wake picks the job up. Name the agent and the rows it did not write. Use `start` for nothing else.
 - Each fork chosen, unit finished with its check result, revert with its trigger, and blocker.
 - Each failed PR check and each fix push. Two failed fixes in a row means stop patching, explain, and restart from main.
-- Each [sol-loop](../sol-loop/SKILL.md) round: reviewer model, findings, result. A timeout, error, empty reply, or usage limit is `INCONCLUSIVE`, never approval.
+- Each review round, whether [thermos](../thermos/SKILL.md) or an outside reviewer: reviewer model, findings, result. A timeout, error, empty reply, or usage limit is `INCONCLUSIVE`, never approval.
 
 Rules:
 - Append only. A wrong call gets a new row that supersedes it.

@@ -12,6 +12,6 @@ Run the checks first, then apply the checklists from the installed [thermo-nucle
 
 Use two parallel helpers only when the owner asks. Give each the same scoped diff and context, one skill each, with a separate output path, and tell them to review without editing, committing, pushing, or commenting. Use the [Locky model configuration](../locky-models.md) and the owner's override.
 
-For a high-risk change (logins, permissions, money, other people's data, data loss, or a migration), the review that counts is an outside model. Hand the same diff to [sol-loop](../sol-loop/SKILL.md) instead of judging it yourself.
+For a high-risk change (logins, permissions, money, other people's data, data loss, or a migration), do not judge it only yourself. Run the same scoped diff past a read-only reviewer on a different model, chosen from the [Locky model configuration](../locky-models.md), or tell the owner a person should review it. The review stays open until one of them finishes.
 
 Combine the findings by cause, not by reviewer. Deduplicate them and rank by owner impact. A finding both reviews reached weighs more. Settle a disagreement yourself with evidence and say what decided it. Report the verdict first, then the findings with `file:line`, evidence, and the smallest fix, then the checks you ran and the gaps left. Do not restate helper summaries the owner already saw. A timeout, error, or empty helper reply is a gap, never an approval.

@@ -16,14 +16,6 @@
     "path": "council"
   },
   {
-    "name": "sol-loop",
-    "kind": "custom",
-    "pack": "ai-skills",
-    "category": "",
-    "description": "Use when the user says \"sol loop\".",
-    "path": "sol-loop"
-  },
-  {
     "name": "teach-visual",
     "kind": "custom",
     "pack": "pstack-claude",

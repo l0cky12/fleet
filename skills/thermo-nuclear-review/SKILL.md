@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 <!-- Adapted from pstack-claude/thermo-nuclear-review (MIT), © 2026 Cursor and Michael Denyer. -->
 
-Review read-only. Report only problems in code the diff adds or changes. Diff against `git merge-base HEAD origin/<base>`, and read untracked files too. Do not report old problems in untouched code. If the brief gives a reply format, such as the sol-loop one, use it.
+Review read-only. Report only problems in code the diff adds or changes. Diff against `git merge-base HEAD origin/<base>`, and read untracked files too. Do not report old problems in untouched code. If the brief gives a reply format, use it.
 
 Trace each changed behavior through its callers, tests, scripts, and settings until you can state the failure end to end. Do not report a guess. Never write "this breaks unless the other side handles it" when you can open the other side and check.
 
