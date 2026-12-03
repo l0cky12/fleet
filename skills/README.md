@@ -64,3 +64,7 @@ Each folder here is one skill, copied from [mattpocock/skills](https://github.co
 | [`council`](council/SKILL.md) | council |  | Review or feedback from three delegates, at xhigh effort: the newest Claude Opus, the newest GPT Sol, and Grok 4.6. Trigger this if the user says 'council'. |
 | [`sol-loop`](sol-loop/SKILL.md) | ai-skills |  | Have Codex review your change in rounds, with Grok and then a stronger Claude model as fallbacks. Use when the user says "sol loop". |
 | [`no-slop-ui`](no-slop-ui/SKILL.md) | fleet | design | Build or restyle any UI without the AI-generated look: banned tells, type, color, layout, copy, and DESIGN.md rules, worked in passes with a screenshot critique. Use when building or restyling a screen. |
+
+## Locky
+
+[Locky](locky/README.md) is Fleet's opt-in, single-session fork of pstack. Use the [Locky catalog](locky/locky-skills.html) to find a skill.

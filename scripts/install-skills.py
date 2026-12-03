@@ -18,6 +18,7 @@ from typing import Callable
 
 REPO = Path(__file__).resolve().parent.parent
 SKILLS = REPO / "skills"
+LOCKY = SKILLS / "locky"
 RULES = REPO / "rules" / "AGENTS.md"
 
 # Where each agent reads its global rules file. Claude is not here: its
@@ -95,6 +96,14 @@ def load_manifest() -> list:
     return json.loads((SKILLS / "manifest.json").read_text())
 
 
+def load_locky() -> list:
+    return [
+        {"name": skill.parent.name, "kind": "custom",
+         "path": skill.parent.relative_to(SKILLS).as_posix()}
+        for skill in sorted(LOCKY.glob("locky-*/SKILL.md"))
+    ]
+
+
 def group_of(entry: dict) -> str:
     return "custom" if entry["kind"] == "custom" else entry["pack"]
 
@@ -162,16 +171,12 @@ class Runner:
             dest.symlink_to(src)
 
 
-def points_into_repo(link: Path) -> bool:
-    return os.path.realpath(link).startswith(str(SKILLS) + os.sep)
-
-
-def uninstall(target: Target, dry: bool) -> str:
+def uninstall(target: Target, dry: bool, source: Path = SKILLS) -> str:
     d = target.skills_dir()
     removed = 0
     if d.is_dir():
         for entry in sorted(d.iterdir()):
-            if entry.is_symlink() and points_into_repo(entry):
+            if entry.is_symlink() and Path(os.path.realpath(entry)).is_relative_to(source):
                 if dry:
                     print(f"[dry-run] unlink {entry}")
                 if not dry:
@@ -264,7 +269,11 @@ def main() -> int:
                    help="remove symlinks that point into this repo")
     p.add_argument("--plugins", action="store_true",
                    help="also install pstack and mattpocock-skills as Claude Code plugins")
+    p.add_argument("--locky", action="store_true",
+                   help="install or uninstall only Locky skills, without changing global rules")
     args = p.parse_args()
+    if args.locky and args.plugins:
+        p.error("--locky and --plugins must be run separately")
 
     known = {t.name for t in TARGETS}
     wanted = set(args.agents.split(",")) if args.agents else None
@@ -278,18 +287,21 @@ def main() -> int:
     names = {t.name for t in selected}
     if args.uninstall:
         for t in selected:
-            print(uninstall(t, args.dry_run))
-        print(uninstall_rules(names, args.dry_run))
+            print(uninstall(t, args.dry_run, LOCKY if args.locky else SKILLS))
+        if not args.locky:
+            print(uninstall_rules(names, args.dry_run))
         return 0
 
-    manifest = load_manifest()
+    manifest = load_locky() if args.locky else load_manifest()
     runner = Runner(args)
     for t in selected:
-        if t.redundant(names):
+        # A Grok-only Locky run cannot assume Claude already has the pack.
+        if t.redundant(names) and (not args.locky or "claude" in names):
             print(f"{t.name}: nothing to do, it already reads ~/.claude/skills")
             continue
         print(install(t, manifest, runner))
-    install_rules(names, runner)
+    if not args.locky:
+        install_rules(names, runner)
     if args.plugins:
         install_plugins(args.dry_run)
     return 0
