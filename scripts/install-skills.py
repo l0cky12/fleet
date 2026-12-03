@@ -18,6 +18,7 @@ from typing import Callable
 
 REPO = Path(__file__).resolve().parent.parent
 SKILLS = REPO / "skills"
+LOCKY = SKILLS / "locky"
 RULES = REPO / "rules" / "AGENTS.md"
 
 # Where each agent reads its global rules file. Claude is not here: its
@@ -95,6 +96,14 @@ def load_manifest() -> list:
     return json.loads((SKILLS / "manifest.json").read_text())
 
 
+def load_locky() -> list:
+    return [
+        {"name": skill.parent.name, "kind": "custom",
+         "path": skill.parent.relative_to(SKILLS).as_posix()}
+        for skill in sorted(LOCKY.glob("*/SKILL.md"))
+    ]
+
+
 def group_of(entry: dict) -> str:
     return "custom" if entry["kind"] == "custom" else entry["pack"]
 
@@ -123,13 +132,21 @@ class Runner:
         self.copy = args.copy
         self.force = args.force
         self.dry = args.dry_run
+        self.locky = args.locky
+        self.planned_skills: set[Path] = set()
         self.stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
 
     def say(self, msg: str):
         print(("[dry-run] " if self.dry else "") + msg)
 
     def place(self, agent: str, dest: Path, src: Path, counts: Counter):
-        if dest.is_symlink():
+        is_link = dest.is_symlink()
+        current = Path(os.path.realpath(dest)) if is_link else None
+        if current and current.is_relative_to(LOCKY) and not self.locky:
+            self.say(f"skip {dest}: Locky is installed")
+            counts["skipped"] += 1
+            return
+        if current and (not self.locky or current.is_relative_to(SKILLS)):
             if not self.copy and os.readlink(dest) == str(src):
                 counts["unchanged"] += 1
                 return
@@ -137,7 +154,7 @@ class Runner:
             if not self.dry:
                 dest.unlink()
             counts["replaced"] += 1
-        elif dest.exists():
+        elif is_link or dest.exists():
             if not self.force:
                 self.say(f"skip {dest}: real path exists (use --force to back it up)")
                 counts["skipped"] += 1
@@ -146,11 +163,18 @@ class Runner:
             self.say(f"backup {dest} -> {backup}")
             if not self.dry:
                 backup.parent.mkdir(parents=True, exist_ok=True)
-                shutil.move(str(dest), str(backup))
+                if is_link:
+                    target = dest.parent.resolve() / os.readlink(dest)
+                    backup.symlink_to(target, target_is_directory=dest.is_dir())
+                    dest.unlink()
+                else:
+                    shutil.move(str(dest), str(backup))
             counts["linked"] += 1
         else:
             counts["linked"] += 1
         if self.dry:
+            if self.locky:
+                self.planned_skills.add(dest)
             self.say(f"{'copy' if self.copy else 'link'} {dest} <- {src}")
             return
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -162,21 +186,21 @@ class Runner:
             dest.symlink_to(src)
 
 
-def points_into_repo(link: Path) -> bool:
-    return os.path.realpath(link).startswith(str(SKILLS) + os.sep)
-
-
-def uninstall(target: Target, dry: bool) -> str:
+def uninstall(target: Target, dry: bool, locky: bool) -> str:
     d = target.skills_dir()
     removed = 0
     if d.is_dir():
         for entry in sorted(d.iterdir()):
-            if entry.is_symlink() and points_into_repo(entry):
-                if dry:
-                    print(f"[dry-run] unlink {entry}")
-                if not dry:
-                    entry.unlink()
-                removed += 1
+            if not entry.is_symlink():
+                continue
+            source = Path(os.path.realpath(entry))
+            if not source.is_relative_to(SKILLS) or locky != source.is_relative_to(LOCKY):
+                continue
+            if dry:
+                print(f"[dry-run] unlink {entry}")
+            else:
+                entry.unlink()
+            removed += 1
     return f"{target.name}: removed {removed}"
 
 
@@ -264,7 +288,11 @@ def main() -> int:
                    help="remove symlinks that point into this repo")
     p.add_argument("--plugins", action="store_true",
                    help="also install pstack and mattpocock-skills as Claude Code plugins")
+    p.add_argument("--locky", action="store_true",
+                   help="install or uninstall only Locky skills, without changing global rules")
     args = p.parse_args()
+    if args.locky and args.plugins:
+        p.error("--locky and --plugins must be run separately")
 
     known = {t.name for t in TARGETS}
     wanted = set(args.agents.split(",")) if args.agents else None
@@ -278,18 +306,29 @@ def main() -> int:
     names = {t.name for t in selected}
     if args.uninstall:
         for t in selected:
-            print(uninstall(t, args.dry_run))
-        print(uninstall_rules(names, args.dry_run))
+            print(uninstall(t, args.dry_run, args.locky))
+        if not args.locky:
+            print(uninstall_rules(names, args.dry_run))
         return 0
 
-    manifest = load_manifest()
+    manifest = load_locky() if args.locky else load_manifest()
     runner = Runner(args)
     for t in selected:
+        entries = manifest
         if t.redundant(names):
-            print(f"{t.name}: nothing to do, it already reads ~/.claude/skills")
-            continue
-        print(install(t, manifest, runner))
-    install_rules(names, runner)
+            if args.locky:
+                shared = home() / ".claude/skills"
+                entries = [entry for entry in manifest
+                           if shared / entry["name"] not in runner.planned_skills
+                           and not (shared / entry["name"] / "SKILL.md").is_file()]
+            else:
+                entries = []
+            if not entries:
+                print(f"{t.name}: nothing to do, it already reads ~/.claude/skills")
+                continue
+        print(install(t, entries, runner))
+    if not args.locky:
+        install_rules(names, runner)
     if args.plugins:
         install_plugins(args.dry_run)
     return 0

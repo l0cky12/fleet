@@ -40,6 +40,10 @@ Edit the rules in this repo, commit, and `git pull` on each machine. Don't put r
 
 Flags: `--agents claude,codex` limits targets, `--copy` copies instead of linking (use it on Windows), and `--force` backs up a conflicting real folder to `~/.fleet-backup/`. `--uninstall` removes only the links and the import line this script made.
 
+## Install Locky
+
+For the smaller, on-demand pstack fork, see [Locky](skills/locky/README.md). Run `python3 scripts/install-skills.py --locky` from this checkout to install it.
+
 ## Keep it current
 
 | When | Run on | Command |
