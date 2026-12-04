@@ -41,6 +41,14 @@ Build and fix
 - Failure or a fault that keeps coming back. [Fix the first wrong state](../principle-fix-root-causes/SKILL.md)
 - Two fixes failed the same check. [Test the shared assumption](../principle-attack-the-premise/SKILL.md)
 
+Frontend
+- Any page, screen, or component. `impeccable` leads the design. Use `ui-ux-pro-max` only to look up a palette, font pair, or UX rule that Impeccable left open. The project's DESIGN.md wins a conflict.
+- New dialog, toast, drawer, or chart dependency. `pick-ui-library` first.
+- Motion. `animate` for one element, `choreograph` for several, `gestures` for drag or swipe, then `review-animations`.
+- Hover, press, popover, or tooltip feel. `emil-design-eng`.
+- Before saying UI work is done. Run `break-ui`, then look at the rendered page at phone and desktop widths.
+- Owner corrected the design. Run `learn-taste` before the session ends.
+
 Check
 - Writing or judging a test. [Test what callers can see](../principle-test-behavior-not-implementation/SKILL.md)
 - Change that could break something outside the diff. [Find what it could break](../blast-radius/SKILL.md)
