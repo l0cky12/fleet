@@ -11,6 +11,8 @@ This repo describes every machine on the tailnet except wazuh, and it holds the 
 
 ## Set up a new machine
 
+Tell an agent: "Read ~/fleet/INSTALL.md and follow it." It installs fleet's skills and the pinned third-party packs. Or do it by hand:
+
 ```bash
 git clone git@github.com:l0cky12/fleet.git ~/fleet
 cd ~/fleet
