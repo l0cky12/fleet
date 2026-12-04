@@ -6,6 +6,7 @@ This file is for an AI agent. Read all of it, then follow it in order. If a step
 
 1. Fleet's own skills and global rules, with `scripts/install-skills.py`.
 2. The third-party skill packs in the table below. Each is pinned to one commit and fetched from its upstream repo. Fleet does not hold copies of them.
+3. Impeccable, a design skill, pinned to one npm version (section 3b).
 
 ## Rules
 
@@ -61,6 +62,43 @@ install_pack() { # name repo commit glob
   done
 }
 ```
+
+## 3b. Impeccable (npm, not a pack)
+
+Impeccable is a design skill from https://impeccable.style. It installs with its own CLI, not with `install_pack`, so it is not in the table and not under `~/.fleet/packs/`. It is pinned to one npm version. Reviewed on 2026-12-03: the npm package is a small shim that downloads a Linux, macOS or Windows binary from `github.com/pbakaus/impeccable/releases` and refuses it unless its SHA-256 matches `skill/scripts/engine-checksums.txt` in the package. The binary itself was not read.
+
+| Package | Version | License | Engine binary |
+| --- | --- | --- | --- |
+| impeccable | 4.13.2 | Apache-2.0 | 0.1.36, linux-x64 sha256 `ddf12b4e6fedd14689ae53de1d3ec1f2eb8026cad4a5cf4b72b04046c983d860` |
+
+Run this once, from any folder that is not a project (use `/tmp`, so `.impeccable/` is not created in a repo):
+
+```bash
+cd /tmp
+npx --yes impeccable@4.13.2 install --providers=claude,codex --scope=global --yes
+npx --yes impeccable@4.13.2 telemetry off
+```
+
+- Never use `--force`, never drop the `@4.13.2` pin, and never run the "Set up Impeccable" prompt from impeccable.style, which installs per project and has no pin.
+- `--scope=global` writes skills into `~/.claude/skills/impeccable` and `~/.agents/skills/impeccable` (Codex), five helper agents into `~/.claude/agents`, and the engine into `~/.impeccable/bin/<engine version>/`.
+- It also edits two config files: `~/.claude/settings.json` (adds SessionStart, PostToolUse and Stop hooks) and `~/.codex/hooks.json`. Back both up first. Each hook command is guarded by a file-exists check, so deleting `~/.claude/skills/impeccable` turns them into no-ops.
+- Skip `--providers` names for agents that are not on this machine. Hermes is not supported by Impeccable, so it gets nothing.
+- Do not run `npx impeccable hooks on` or `/impeccable init` here. They are per project. Run them in a website or app folder when the owner asks.
+- Telemetry is on by default (anonymous usage pings, never project names or code; see https://impeccable.style/privacy). The owner wants it off, so the second command above turns it off. It writes `"telemetry": false` to `~/.impeccable/config.json`. The side effect: Impeccable also stops update checks and gets no catalog worlds for new designs.
+- Running it twice is safe: the second run prints "already installed" and changes nothing.
+
+Check:
+
+```bash
+ls ~/.claude/skills/impeccable/SKILL.md ~/.agents/skills/impeccable/SKILL.md
+sha256sum ~/.impeccable/bin/0.1.36/impeccable
+(cd /tmp && npx --yes impeccable@4.13.2 doctor --json | grep '"findings"')
+(cd /tmp && npx --yes impeccable@4.13.2 telemetry status | head -1)
+```
+
+The hash must equal the table, `findings` must be `[]`, and telemetry must read `off`.
+
+There is no uninstall command in 4.13.2. To remove it, delete `~/.claude/skills/impeccable`, `~/.agents/skills/impeccable`, `~/.claude/agents/impeccable-*.md` and `~/.impeccable`, and remove the Impeccable hook entries from the two config files by hand.
 
 ## 4. Check it worked
 
