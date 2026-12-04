@@ -44,6 +44,10 @@ Flags: `--agents claude,codex` limits targets, `--copy` copies instead of linkin
 
 Fleet uses [Locky](skills/LOCKY.md), a smaller, on-demand skill pack maintained in Fleet. It began as a one-time snapshot of pstack-claude at `659af62`. The regular installer includes it. To remove an old pstack plugin, run `claude plugin uninstall pstack@pstack-claude` and `codex plugin remove pstack@pstack-claude`.
 
+## Emil Kowalski's UI skills
+
+`skills/` also holds 21 UI design and animation skills copied from [emilkowalski/skills](https://github.com/emilkowalski/skills) at commit `f2a50de`, such as `animate`, `choreograph`, `mobile-native` and `break-ui`. The installer picks them up like the Locky skills, and `collect-skills.py` does not touch them. To update, copy the new `skills/*` folders over the old ones, then change the commit in [`skills/NOTICE-skills.md`](skills/NOTICE-skills.md).
+
 ## Keep it current
 
 | When | Run on | Command |
