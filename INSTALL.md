@@ -122,7 +122,28 @@ No `BROKEN` lines, each agent folder that exists shows 28 pack links (21 plus 7)
 
 Give one short table: pack, commit, and skills linked, unchanged and skipped per agent. Use the first run's results. If this was a rerun, everything should read unchanged. Name every skipped skill and why. Repeat each pack's Notes that matter on this machine, such as the API-key and `npx` notes above. Tell the owner to restart their chats so the skills load.
 
+## 6. Keep it current (weekly sync)
+
+`scripts/sync.sh` pulls fleet, relinks its skills, brings the packs to the commits in the table above, and re-runs the pinned Impeccable install if Impeccable is already there. Run it by hand any time, or let a weekly timer do it (Mondays around 06:00, and at next boot if the machine was off).
+
+```bash
+mkdir -p ~/.config/systemd/user
+cp ~/fleet/scripts/systemd/fleet-sync.* ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now fleet-sync.timer
+loginctl enable-linger "$USER"   # lets the timer run when nobody is logged in
+```
+
+Check it: `systemctl --user list-timers fleet-sync.timer` shows the next run, and `journalctl --user -u fleet-sync.service` shows the last one. Run it now with `systemctl --user start fleet-sync.service`.
+
+- It only fast-forwards `~/fleet`. If the pull fails, it stops and changes nothing.
+- It never installs Impeccable on a machine that lacks it, because that edits settings files. Do the first install with section 3b.
+- Impeccable does not upgrade without `--force`, and this file forbids `--force`. When the owner bumps the pinned version, upgrade by hand: back up the two config files, then run the owner's chosen upgrade steps.
+- The timer needs systemd, so it covers Linux machines only. On Windows, run `sync.sh` from Git Bash by hand or with Task Scheduler.
+
 ## Remove the packs
+
+First turn off the timer with `systemctl --user disable --now fleet-sync.timer`.
 
 ```bash
 for t in ~/.claude/skills ~/.codex/skills ~/.hermes/skills/fleet; do
