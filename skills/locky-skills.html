@@ -139,7 +139,19 @@ td:last-child { font-variant-numeric: tabular-nums; color: var(--muted); }
 </tbody>
 </table>
 </div>
-<p class="note">71 skills. Token sizes are approximate and cover the skill instructions. They predate the restore of upstream text for <code>why</code> and 19 principles, which are larger now.</p>
+<h2>Other Fleet skills</h2>
+<div class="table">
+<table aria-label="Other Fleet skills and their estimated token sizes">
+<thead><tr><th scope="col">Skill</th><th scope="col">What it does</th><th scope="col">Tokens</th></tr></thead>
+<tbody>
+  <tr><td><code>$audit-agent-text</code></td><td>Cut a repo&#x27;s AGENTS.md, skills and rules down to what helps, then test what is left on Claude, Codex and Grok. Costs 27 to 54 agent runs.</td><td>1384</td></tr>
+  <tr><td><code>$council</code></td><td>Get review or feedback from three models at once: Claude Opus, GPT and Grok.</td><td>940</td></tr>
+  <tr><td><code>$retro</code></td><td>Run a retrospective on a coding session.</td><td>1092</td></tr>
+  <tr><td><code>$teach-visual</code></td><td>Teach a topic or change as one HTML page built for ADHD readers.</td><td>1252</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Token sizes are approximate and cover the skill instructions. They predate the restore of upstream text for <code>why</code> and 19 principles, which are larger now.</p>
 </main>
 <script>
 const search = document.querySelector('#search');

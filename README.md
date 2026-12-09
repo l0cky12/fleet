@@ -5,7 +5,7 @@ This repo describes every machine on the tailnet except wazuh, and it holds the 
 | Folder | What's in it |
 |---|---|
 | [`machines/`](machines/README.md) | One page per machine, plus [`tailnet.md`](machines/tailnet.md), a generated table of every Tailscale device. |
-| [`skills/`](skills/README.md) | Skills you wrote in `custom/`, and third-party packs in `vendor/`. [`skills/README.md`](skills/README.md) is the full catalog. |
+| [`skills/`](skills/README.md) | One folder per skill: the Locky pack plus a few others. [`skills/locky-skills.html`](skills/locky-skills.html) lists every skill, and [`skills/README.md`](skills/README.md) covers the ones outside Locky. |
 | [`rules/`](rules/AGENTS.md) | Global rules every agent follows on every repo, such as waiting for a PR's checks to pass before calling it done. |
 | [`scripts/`](scripts) | The tools that build and deploy this repo. |
 
@@ -50,10 +50,10 @@ Fleet uses [Locky](skills/LOCKY.md), a smaller, on-demand skill pack maintained 
 
 | When | Run on | Command |
 |---|---|---|
-| You added or edited a skill | hermes | `python3 scripts/collect-skills.py` |
+| You added, removed or renamed a skill | any | Add or fix its row in `skills/locky-skills.html` (and in `skills/README.md` and `manifest.json` if it is outside Locky), then `python3 scripts/test-catalog.py` |
 | A machine joined or changed | hermes | `python3 scripts/tailnet-snapshot.py` |
 
-Then commit. The collector rebuilds `skills/custom`, `skills/vendor`, the manifest, and the catalog from scratch. It leaves out any skill that looks like it contains a secret, and lists it at the top of the catalog.
+Then commit. Don't run `scripts/collect-skills.py` for now. It still writes the old `skills/custom` and `skills/vendor` layout and overwrites `skills/README.md` and the manifest, so it would undo the flat layout. The next section describes what it does.
 
 ## Where the skills come from
 

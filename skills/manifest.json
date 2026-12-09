@@ -22,5 +22,13 @@
     "category": "productivity",
     "description": "Teach a topic, change, or system as one self-contained HTML page built for ADHD readers: short color-coded cards, a step-by-step diagram, real command output, and a focus mode. Use for 'teach me X', 'explain X visually', 'make me a page about X'.",
     "path": "teach-visual"
+  },
+  {
+    "name": "audit-agent-text",
+    "kind": "custom",
+    "pack": "fleet",
+    "category": "engineering",
+    "description": "Cut a repo's agent-facing text (AGENTS.md, skills, rules, spec docs) down to what earns its context window. Turn enforceable claims into lints and tests, then measure what is left with a blinded ablation across Claude, Codex and Grok.",
+    "path": "audit-agent-text"
   }
 ]
