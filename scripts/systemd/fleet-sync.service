@@ -1,0 +1,8 @@
+[Unit]
+Description=Sync fleet skills and pinned packs
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/fleet/scripts/sync.sh
