@@ -55,6 +55,8 @@ Fleet uses [Locky](skills/LOCKY.md), a smaller, on-demand skill pack maintained 
 
 Then commit. Don't run `scripts/collect-skills.py` for now. It still writes the old `skills/custom` and `skills/vendor` layout and overwrites `skills/README.md` and the manifest, so it would undo the flat layout. The next section describes what it does.
 
+CI runs `.github/workflows/check.yml` on every push and pull request. Run the same checks locally with `python3 scripts/test-catalog.py && python3 scripts/test-teach-visual.py`.
+
 ## Where the skills come from
 
 | Source on hermes | Goes to | Rule |
