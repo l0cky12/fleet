@@ -68,6 +68,8 @@ skip either pass, even for short replies. The core rules, always:
 
 For Grok, use `grok-4.6`. Don't use `grok-4.7` or `grok-4.7-build-fast`,
 even when a skill or doc says to pick the newest Grok model.
+Never use Grok to review code. Reviews cross providers: GPT Sol reviews
+what Claude wrote, and Opus 5.5 reviews what GPT wrote.
 
 Pick the cheapest model that can do the job. Move up one tier after two
 failed tries or when the task turns out harder than it looked.
