@@ -7,7 +7,9 @@ Targets are rows in TARGETS; add an agent by adding a row.
 import argparse
 import json
 import os
+import re
 import shutil
+import stat
 import subprocess
 import sys
 from collections import Counter
@@ -28,6 +30,12 @@ CLAUDE_BLOCK = f"\n## Fleet rules\n\n{CLAUDE_IMPORT}\n"
 
 # Earlier wins when two selected skills share a name.
 PRECEDENCE = ["custom", "mattpocock-skills", "council", "codex-loose"]
+
+# A server campaign ("grok-4.7-launch") set models.default above config.toml,
+# so pinning the model also needs campaigns off. GROK_MODEL must match the
+# model rules/AGENTS.md names; scripts/test-install-skills.py checks that.
+GROK_MODEL = "grok-4.6"
+GROK_SETTINGS = [("models", "default", GROK_MODEL), ("features", "campaigns", False)]
 
 PLUGINS = [
     (["claude", "plugin", "marketplace", "add", "anthropics/claude-plugins-official"],
@@ -256,6 +264,77 @@ def uninstall_rules(names: set, dry: bool) -> str:
     return f"rules: removed {removed}"
 
 
+def set_toml_key(text: str, table: str, key: str, value) -> str:
+    """Set key in [table] by changing or adding one line; append the table if missing."""
+    line = f"{key} = {json.dumps(value)}\n"  # JSON and TOML agree on strings and booleans
+    lines = text.splitlines(keepends=True)
+    header = re.compile(rf"\s*\[\s*{re.escape(table)}\s*\]\s*(#.*)?$")
+    for i, current in enumerate(lines):
+        if not header.match(current):
+            continue
+        end = next((j for j in range(i + 1, len(lines)) if lines[j].lstrip().startswith("[")),
+                   len(lines))
+        for j in range(i + 1, end):
+            if re.match(rf"\s*{re.escape(key)}\s*=", lines[j]):
+                lines[j] = line
+                return "".join(lines)
+        lines.insert(i + 1, line)
+        return "".join(lines)
+    if not text.strip():
+        return f"[{table}]\n{line}"
+    return text + ("" if text.endswith("\n") else "\n") + f"\n[{table}]\n{line}"
+
+
+def install_grok_config(runner: Runner) -> str:
+    """Pin Grok's default model in ~/.grok/config.toml, touching only GROK_SETTINGS."""
+    try:
+        import tomllib
+    except ModuleNotFoundError:
+        return "grok config: skipped, needs Python 3.11 or newer"
+    path = (home() / ".grok" / "config.toml").resolve()  # write through a symlink
+    try:
+        old = path.read_bytes().decode("utf-8") if path.exists() else ""
+        want = tomllib.loads(old)
+    except (UnicodeDecodeError, tomllib.TOMLDecodeError):
+        return f"grok config: skipped, {path} does not parse"
+    new, changed = old, []
+    for table, key, value in GROK_SETTINGS:
+        section = want.setdefault(table, {})
+        if not isinstance(section, dict):
+            return f"grok config: skipped, {table} in {path} is not a table"
+        if type(section.get(key)) is type(value) and section[key] == value:
+            continue
+        section[key] = value
+        new = set_toml_key(new, table, key, value)
+        changed.append(f"{table}.{key}")
+    if not changed:
+        return "grok config: unchanged"
+    try:
+        safe = tomllib.loads(new) == want  # same file apart from GROK_SETTINGS
+    except tomllib.TOMLDecodeError:
+        safe = False
+    if not safe:
+        return f"grok config: skipped, set {', '.join(changed)} in {path} by hand"
+    if runner.dry:
+        return f"[dry-run] grok config: set {', '.join(changed)} in {path}"
+    note = ""
+    if path.exists():
+        backup = home() / ".fleet-backup" / runner.stamp / "grok" / "config.toml"
+        backup.parent.mkdir(parents=True, exist_ok=True)
+        # The file can hold API keys, so only the owner may read the backup.
+        with os.fdopen(os.open(backup, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb") as f:
+            f.write(old.encode("utf-8"))
+        note = f" (backup {backup})"
+    mode = stat.S_IMODE(path.stat().st_mode) if path.exists() else 0o600
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".fleet-tmp")
+    with os.fdopen(os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "wb") as f:
+        f.write(new.encode("utf-8"))
+    os.chmod(tmp, mode)
+    os.replace(tmp, path)
+    return f"grok config: set {', '.join(changed)} in {path}{note}"
+
+
 def install_plugins(dry: bool):
     if shutil.which("claude") is None:
         print("plugins: claude not on PATH, skipping")
@@ -305,6 +384,8 @@ def main() -> int:
             continue
         print(install(t, manifest, runner))
     install_rules(names, runner)
+    if "grok" in names:
+        print(install_grok_config(runner))
     if args.plugins:
         install_plugins(args.dry_run)
     return 0

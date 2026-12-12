@@ -40,7 +40,9 @@ The installer also sets up [`rules/AGENTS.md`](rules/AGENTS.md) as each agent's 
 
 Edit the rules in this repo, commit, and `git pull` on each machine. Don't put repo-specific rules here; those go in that repo's own `AGENTS.md`.
 
-Flags: `--agents claude,codex` limits targets, `--copy` copies instead of linking (use it on Windows), and `--force` backs up a conflicting real folder to `~/.fleet-backup/`. `--uninstall` removes only the links and the import line this script made.
+A rule can't change which model Grok runs, so the installer also sets two lines in `~/.grok/config.toml`: `models.default` to the Grok model the rules name, and `features.campaigns = false`. Grok's server sent a campaign that made grok-4.7 the default, and a campaign outranks `config.toml`, so campaigns have to be off for the pin to hold. The installer changes only those two lines, backs up the old file to `~/.fleet-backup/`, and skips the file if it can't make the change safely. The model comes from `GROK_MODEL` in `scripts/install-skills.py`. When the rules change model, change it there too; `scripts/test-install-skills.py` fails until both match. The weekly sync puts the two lines back if they change. To try another model for one session, run `grok -m <model>`.
+
+Flags: `--agents claude,codex` limits targets, `--copy` copies instead of linking (use it on Windows), and `--force` backs up a conflicting real folder to `~/.fleet-backup/`. `--uninstall` removes only the links and the import line this script made. It leaves the two Grok config lines in place.
 
 ## Install Locky
 
@@ -55,7 +57,7 @@ Fleet uses [Locky](skills/LOCKY.md), a smaller, on-demand skill pack maintained 
 
 Then commit. Don't run `scripts/collect-skills.py` for now. It still writes the old `skills/custom` and `skills/vendor` layout and overwrites `skills/README.md` and the manifest, so it would undo the flat layout. The next section describes what it does.
 
-CI runs `.github/workflows/check.yml` on every push and pull request. Run the same checks locally with `python3 scripts/test-catalog.py && python3 scripts/test-teach-visual.py`.
+CI runs `.github/workflows/check.yml` on every push and pull request. Run the same checks locally with `python3 scripts/test-catalog.py && python3 scripts/test-teach-visual.py && python3 scripts/test-install-skills.py`.
 
 ## Where the skills come from
 
