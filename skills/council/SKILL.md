@@ -10,53 +10,39 @@ relevant checks. Give council the updated implementation; do not defer known
 fixes until reviews return. If the user wants to discard the implementation
 and explore new ideas, skip fixes to code being replaced.
 
-Bring in three delegates to help with the user's request, usually for review
+Bring in two delegates to help with the user's request, usually for review
 or feedback. If the user's instructions name council members, use those.
-Otherwise use these three, each at `xhigh` reasoning effort:
+Otherwise use these two, each at `xhigh` reasoning effort:
 
-| Member | Model |
-| --- | --- |
-| Claude | The newest Claude Opus model. |
-| Codex | The newest GPT Sol model, an id shaped `gpt-<version>-sol`. |
-| Grok | `grok-4.6`. Never `grok-4.7`, and never a Fast or `build-fast` variant. |
+| Member | Model | Reviews work written by |
+| --- | --- | --- |
+| Claude | `claude-opus-5-5` | GPT |
+| Codex | `gpt-6.1-sol` | Claude |
 
-For Claude and Codex, the newest model is the one with the highest version
-number in the provider's live model list. Look it up each time the council
-runs. Do not take their version number from this skill, an older PR, a memory,
-or your own knowledge, because the providers release new models.
+Use these exact ids even when a newer Opus or Sol is listed. Grok is not a
+council member.
 
-In T3 Code, call `orchestrator_capabilities` and pick the Claude and Codex
-models from its list. If the short list leaves one out, call it again with
-`search` (for example `sol` or `opus`). For Grok, use `grok-4.6` even when a
-newer Grok is listed. Then call `delegate_task` once per model, in parallel:
+In T3 Code, call `orchestrator_capabilities` and confirm both models are in
+its list. If the short list leaves one out, call it again with `search` (for
+example `sol` or `opus`). Then call `delegate_task` once per model, in
+parallel:
 
 | Member | Provider | Effort option |
 | --- | --- | --- |
 | Claude | `claudeAgent` | `effort`: `xhigh` |
 | Codex | `codex` | `reasoningEffort`: `xhigh` |
-| Grok | `grok` | `reasoningEffort`: `xhigh` |
 
-Elsewhere, run Claude with the harness's subagent tool, model alias `opus`
-(the alias always points to the newest Opus) and effort `xhigh`. Run Codex and
-Grok through their CLIs. Look up the newest Sol model first:
+Elsewhere, run Claude with the harness's subagent tool, model
+`claude-opus-5-5` and effort `xhigh`. Run Codex through its CLI:
 
 ```bash
-SOL=$(codex debug models | python3 -c 'import json, re, sys
-ids = [m["slug"] for m in json.load(sys.stdin)["models"]
-       if re.fullmatch(r"gpt-[\d.]+-sol", m["slug"])]
-print(max(ids, key=lambda s: [int(n) for n in re.findall(r"\d+", s)]))')
-GROK=grok-4.6
-
-codex exec -s read-only -m "$SOL" -c model_reasoning_effort="xhigh" \
+codex exec -s read-only -m gpt-6.1-sol -c model_reasoning_effort="xhigh" \
   --ephemeral -C <repo> -o <reply-file> "<brief>"
-
-grok -p "<brief>" -m "$GROK" --effort xhigh --sandbox read-only \
-  --always-approve --no-subagents --cwd <repo> > <reply-file>
 ```
 
-If a lookup finds no model, a chosen model does not accept `xhigh`, you
-cannot reach all three providers, or a named member is unavailable, report it
-instead of substituting.
+If a chosen model is missing, does not accept `xhigh`, you cannot reach both
+providers, or a named member is unavailable, report it instead of
+substituting.
 
 Give each delegate the request and relevant context. For review or feedback,
 keep their work read-only. Collect their responses and summarize the useful
@@ -78,7 +64,6 @@ Rounds: 2
 | --- | --- | --- |
 | `<claude model id>` | 7/10 | 9/10 |
 | `<codex model id>` | 8/10 | 10/10 |
-| `<grok model id>` | 8/10 | 9/10 |
 ```
 
 Name each delegate by the model id it ran on.
