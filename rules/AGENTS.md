@@ -68,3 +68,34 @@ skip either pass, even for short replies. The core rules, always:
 
 For Grok, use `grok-4.6`. Don't use `grok-4.7` or `grok-4.7-build-fast`,
 even when a skill or doc says to pick the newest Grok model.
+
+Pick the cheapest model that can do the job. Move up one tier after two
+failed tries or when the task turns out harder than it looked.
+
+| Work | Model |
+|---|---|
+| Finding files, simple lookups and research | Haiku 5.5 |
+| Docs, routine coding, bug fixes, standard review | Sonnet 5.5 |
+| Architecture, hard debugging, second-opinion research | Opus 5.5 |
+| Long autonomous coding in Codex | Codex's configured Sol model |
+
+A model I name, a council, or parallel agents I ask for overrides this table.
+
+## MCP and tool output
+
+- Fetch docs for a library once per task, then reuse them.
+- Read T3 threads in pieces with `itemId` and `textOffset`. Don't reread a
+  whole thread you already read.
+- Don't poll. Wait for the notification or a PR watch.
+- Ask browser tools for the smallest snapshot that answers the question.
+
+## Context
+
+- Start a new session when the task changes to something unrelated.
+- When a session passes about 100K tokens of context, tell me and offer a
+  handoff for a fresh session.
+- Keep a handoff under 300 words: goal, decisions, files touched, next steps.
+- Quote the lines that matter. Don't paste whole logs, transcripts or old
+  threads into a prompt.
+- Don't reload skills or rules mid-task. A stable prompt start keeps the
+  cache warm.
