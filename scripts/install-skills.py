@@ -12,6 +12,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import tempfile
 from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime
@@ -285,15 +286,43 @@ def set_toml_key(text: str, table: str, key: str, value) -> str:
     return text + ("" if text.endswith("\n") else "\n") + f"\n[{table}]\n{line}"
 
 
+def save_backup(runner: Runner, data: bytes) -> Path:
+    """Copy data into ~/.fleet-backup/<stamp>/grok/ under a name nothing else uses."""
+    folder = home() / ".fleet-backup" / runner.stamp / "grok"
+    folder.mkdir(parents=True, exist_ok=True)
+    n = 0
+    while True:
+        backup = folder / ("config.toml" if n == 0 else f"config.toml.{n}")
+        try:
+            # The file can hold API keys, so only the owner may read the backup.
+            fd = os.open(backup, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        except FileExistsError:
+            n += 1
+            continue
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+        return backup
+
+
 def install_grok_config(runner: Runner) -> str:
     """Pin Grok's default model in ~/.grok/config.toml, touching only GROK_SETTINGS."""
     try:
         import tomllib
     except ModuleNotFoundError:
         return "grok config: skipped, needs Python 3.11 or newer"
-    path = (home() / ".grok" / "config.toml").resolve()  # write through a symlink
     try:
-        old = path.read_bytes().decode("utf-8") if path.exists() else ""
+        return edit_grok_config(runner, tomllib)
+    except (OSError, RuntimeError) as e:  # RuntimeError is a symlink loop before Python 3.13
+        return f"grok config: skipped, {e}"
+
+
+def edit_grok_config(runner: Runner, tomllib) -> str:
+    path = (home() / ".grok" / "config.toml").resolve()  # write through a symlink
+    if path.is_symlink():
+        return f"grok config: skipped, {path} is a symlink that does not resolve"
+    raw = path.read_bytes() if path.exists() else None
+    try:
+        old = (raw or b"").decode("utf-8")
         want = tomllib.loads(old)
     except (UnicodeDecodeError, tomllib.TOMLDecodeError):
         return f"grok config: skipped, {path} does not parse"
@@ -317,21 +346,23 @@ def install_grok_config(runner: Runner) -> str:
         return f"grok config: skipped, set {', '.join(changed)} in {path} by hand"
     if runner.dry:
         return f"[dry-run] grok config: set {', '.join(changed)} in {path}"
-    note = ""
-    if path.exists():
-        backup = home() / ".fleet-backup" / runner.stamp / "grok" / "config.toml"
-        backup.parent.mkdir(parents=True, exist_ok=True)
-        # The file can hold API keys, so only the owner may read the backup.
-        with os.fdopen(os.open(backup, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb") as f:
-            f.write(old.encode("utf-8"))
-        note = f" (backup {backup})"
-    mode = stat.S_IMODE(path.stat().st_mode) if path.exists() else 0o600
+    mode = stat.S_IMODE(path.stat().st_mode) if raw is not None else 0o600
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".fleet-tmp")
-    with os.fdopen(os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "wb") as f:
-        f.write(new.encode("utf-8"))
-    os.chmod(tmp, mode)
-    os.replace(tmp, path)
+    # mkstemp makes a new owner-only file under a random name, so it never
+    # writes through a link or into a file someone left there.
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=f"{path.name}.", suffix=".fleet-tmp")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(new.encode("utf-8"))
+        os.chmod(tmp, mode)
+        # If Grok saved a setting since the read, replacing the file would lose it.
+        if (path.read_bytes() if path.exists() else None) != raw:
+            return f"grok config: skipped, {path} changed during the edit; run again"
+        note = "" if raw is None else f" (backup {save_backup(runner, raw)})"
+        os.replace(tmp, path)
+    finally:
+        if os.path.lexists(tmp):
+            os.unlink(tmp)
     return f"grok config: set {', '.join(changed)} in {path}{note}"
 
 

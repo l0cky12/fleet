@@ -8,6 +8,7 @@ import stat
 import tempfile
 import tomllib
 import unittest
+from unittest import mock
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent
@@ -43,12 +44,18 @@ class GrokConfigTest(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def run_step(self, dry=False):
+    def runner(self, dry=False):
         args = argparse.Namespace(copy=False, force=False, dry_run=dry)
-        return install_skills.install_grok_config(install_skills.Runner(args))
+        return install_skills.Runner(args)
+
+    def run_step(self, dry=False, runner=None):
+        return install_skills.install_grok_config(runner or self.runner(dry))
 
     def backups(self):
-        return sorted((self.home / ".fleet-backup").glob("*/grok/config.toml"))
+        return sorted((self.home / ".fleet-backup").glob("*/grok/config.toml*"))
+
+    def leftovers(self):
+        return sorted(self.config.parent.glob("*.fleet-tmp"))
 
     def test_model_matches_the_rules(self):
         rules = install_skills.RULES.read_text(encoding="utf-8")
@@ -77,6 +84,7 @@ class GrokConfigTest(unittest.TestCase):
         [backup] = self.backups()
         self.assertEqual(backup.read_text(), OLD)
         self.assertEqual(stat.S_IMODE(backup.stat().st_mode), 0o600)
+        self.assertEqual(self.leftovers(), [])
 
     def test_second_run_changes_nothing(self):
         self.config.write_text(OLD)
@@ -114,17 +122,61 @@ class GrokConfigTest(unittest.TestCase):
                      'models = { default = "grok-4.7" }\n',  # inline table
                      '[models]\ndefault = [\n"grok-4.7"]\n',  # value spans lines
                      'models = "grok-4.7"\n',  # not a table
+                     'note = """\n[models]\ndefault = "grok-4.7"\n"""\n',  # looks like a table
                      '[models\n']:  # does not parse
             with self.subTest(text=text):
                 self.config.write_text(text)
                 self.assertIn("grok config: skipped", self.run_step())
                 self.assertEqual(self.config.read_text(), text)
                 self.assertEqual(self.backups(), [])
+                self.assertEqual(self.leftovers(), [])
 
     def test_file_that_is_not_utf8_is_left_alone(self):
         self.config.write_bytes(b'[models]\ndefault = "\xff"\n')
         self.assertIn("grok config: skipped", self.run_step())
         self.assertEqual(self.config.read_bytes(), b'[models]\ndefault = "\xff"\n')
+
+    def test_file_saved_during_the_edit_is_left_alone(self):
+        self.config.write_text(OLD)
+        real_mkstemp = tempfile.mkstemp
+
+        def grok_saves_then_mkstemp(*args, **kwargs):
+            self.config.write_text(OLD + "late = true\n")
+            return real_mkstemp(*args, **kwargs)
+
+        with mock.patch.object(install_skills.tempfile, "mkstemp", grok_saves_then_mkstemp):
+            self.assertIn("changed during the edit", self.run_step())
+        self.assertEqual(self.config.read_text(), OLD + "late = true\n")
+        self.assertEqual(self.backups(), [])
+        self.assertEqual(self.leftovers(), [])
+
+    def test_leftover_temp_link_is_not_followed(self):
+        victim = self.home / "victim.txt"
+        victim.write_text("keep me")
+        (self.config.parent / "config.toml.fleet-tmp").symlink_to(victim)
+        self.config.write_text(OLD)
+        self.run_step()
+        self.assertEqual(victim.read_text(), "keep me")
+        self.assertFalse(self.config.is_symlink())
+        self.assertEqual(tomllib.loads(self.config.read_text())["models"]["default"],
+                         install_skills.GROK_MODEL)
+
+    def test_paths_it_cannot_read_are_skipped_not_raised(self):
+        self.config.mkdir()  # a folder where the file should be
+        self.assertIn("grok config: skipped", self.run_step())
+        self.config.rmdir()
+        self.config.symlink_to(self.config)  # a link to itself
+        self.assertIn("grok config: skipped", self.run_step())
+        self.assertTrue(self.config.is_symlink())
+
+    def test_two_changes_in_one_run_keep_both_backups(self):
+        runner = self.runner()
+        self.config.write_text(OLD)
+        self.run_step(runner=runner)
+        self.config.write_text(OLD.replace("other = true", "other = false"))
+        self.assertIn("backup", self.run_step(runner=runner))
+        self.assertEqual([b.read_text() for b in self.backups()],
+                         [OLD, OLD.replace("other = true", "other = false")])
 
     def test_already_set_reports_unchanged(self):
         self.config.write_text(f'[models]\ndefault = "{install_skills.GROK_MODEL}"\n'
