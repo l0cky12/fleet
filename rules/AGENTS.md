@@ -66,8 +66,6 @@ skip either pass, even for short replies. The core rules, always:
 
 ## Models
 
-For Grok, use `grok-4.6`. Don't use `grok-4.7` or `grok-4.7-build-fast`,
-even when a skill or doc says to pick the newest Grok model.
 Never use Grok to review code. Reviews cross providers: GPT Sol reviews
 what Claude wrote, and Opus 5.5 reviews what GPT wrote.
 
