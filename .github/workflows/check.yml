@@ -19,3 +19,5 @@ jobs:
         run: python3 scripts/test-catalog.py
       - name: teach-visual tests
         run: python3 scripts/test-teach-visual.py
+      - name: install-skills tests
+        run: python3 scripts/test-install-skills.py
