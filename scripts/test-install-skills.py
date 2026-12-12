@@ -137,18 +137,28 @@ class GrokConfigTest(unittest.TestCase):
         self.assertEqual(self.config.read_bytes(), b'[models]\ndefault = "\xff"\n')
 
     def test_file_saved_during_the_edit_is_left_alone(self):
-        self.config.write_text(OLD)
-        real_mkstemp = tempfile.mkstemp
+        for owner, name in [(install_skills.tempfile, "mkstemp"), (install_skills, "save_backup")]:
+            with self.subTest(during=name):
+                self.config.write_text(OLD)
+                real = getattr(owner, name)
 
-        def grok_saves_then_mkstemp(*args, **kwargs):
-            self.config.write_text(OLD + "late = true\n")
-            return real_mkstemp(*args, **kwargs)
+                def grok_saves_first(*args, real=real, **kwargs):
+                    self.config.write_text(OLD + "late = true\n")
+                    return real(*args, **kwargs)
 
-        with mock.patch.object(install_skills.tempfile, "mkstemp", grok_saves_then_mkstemp):
-            self.assertIn("changed during the edit", self.run_step())
-        self.assertEqual(self.config.read_text(), OLD + "late = true\n")
-        self.assertEqual(self.backups(), [])
-        self.assertEqual(self.leftovers(), [])
+                with mock.patch.object(owner, name, grok_saves_first):
+                    self.assertIn("changed during the edit", self.run_step())
+                self.assertEqual(self.config.read_text(), OLD + "late = true\n")
+                self.assertEqual(self.backups(), [])
+                self.assertEqual(self.leftovers(), [])
+
+    def test_long_file_name_behind_a_link_still_works(self):
+        real = self.home / ("g" * 240 + ".toml")
+        real.write_text(OLD)
+        self.config.symlink_to(real)
+        self.assertIn("grok config: set", self.run_step())
+        self.assertEqual(tomllib.loads(real.read_text())["models"]["default"],
+                         install_skills.GROK_MODEL)
 
     def test_leftover_temp_link_is_not_followed(self):
         victim = self.home / "victim.txt"

@@ -349,20 +349,25 @@ def edit_grok_config(runner: Runner, tomllib) -> str:
     mode = stat.S_IMODE(path.stat().st_mode) if raw is not None else 0o600
     path.parent.mkdir(parents=True, exist_ok=True)
     # mkstemp makes a new owner-only file under a random name, so it never
-    # writes through a link or into a file someone left there.
-    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=f"{path.name}.", suffix=".fleet-tmp")
+    # writes through a link or into a file someone left there. The short
+    # prefix keeps the name legal when the config's own name is long.
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix="config.", suffix=".fleet-tmp")
     try:
         with os.fdopen(fd, "wb") as f:
             f.write(new.encode("utf-8"))
         os.chmod(tmp, mode)
-        # If Grok saved a setting since the read, replacing the file would lose it.
+        backup = None if raw is None else save_backup(runner, raw)
+        # If Grok saved a setting since the read, replacing the file would lose
+        # it, so check last. A save after this check can still be lost.
         if (path.read_bytes() if path.exists() else None) != raw:
+            if backup:
+                backup.unlink()
             return f"grok config: skipped, {path} changed during the edit; run again"
-        note = "" if raw is None else f" (backup {save_backup(runner, raw)})"
         os.replace(tmp, path)
     finally:
         if os.path.lexists(tmp):
             os.unlink(tmp)
+    note = "" if backup is None else f" (backup {backup})"
     return f"grok config: set {', '.join(changed)} in {path}{note}"
 
 
