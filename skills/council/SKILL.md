@@ -59,6 +59,7 @@ Put this section before the model and harness line at the end:
 ## Council review
 
 Rounds: 2
+Stopped: agreed
 
 | Delegate | Round 1 | Round 2 |
 | --- | --- | --- |
@@ -67,13 +68,26 @@ Rounds: 2
 ```
 
 Name each delegate by the model id it ran on.
+Write `Stopped: agreed` when the loop ended early, or `Stopped: round 5 cap` when the cap ended it.
 If a delegate gives no score, write `no score`. Do not invent one.
 If the PR is open, edit the description. Do not post a comment for this.
 If there is no PR, put the same results in the final reply only.
 
 If you agree with their recommendations, make the changes and request a fresh
-review after. Continue this process until all delegates are satisfied with the
-outcome.
+review after. Repeat until all delegates are satisfied or round 5 ends,
+whichever comes first.
+
+Round cap:
+- Run at most 5 rounds. This cap beats any "until 10/10" or "until they
+  agree" wording in the request. Only the user can name a different number.
+- Say which round you are on in every update.
+- Fix a finding only if it is a bug or breaks something the user asked for.
+  Put taste and polish items in a "not done" list. Do not fix them.
+- Stop before round 5 if both scores are 9 or higher and every finding is
+  minor, or if the same finding comes back two rounds in a row.
+- After the last round, stop. Do not start another one. Report the final
+  scores, the "not done" list, and why you stopped. A delegate that gave no
+  score or has not replied is not approval.
 
 Do not let repeated reviews result in scope creep. It is your job to fight to
 keep scope limited.
