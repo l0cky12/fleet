@@ -30,5 +30,29 @@
     "category": "engineering",
     "description": "Cut a repo's agent-facing text (AGENTS.md, skills, rules, spec docs) down to what earns its context window. Turn enforceable claims into lints and tests, then measure what is left with a blinded ablation across Claude, Codex and Grok.",
     "path": "audit-agent-text"
+  },
+  {
+    "name": "bug-fix",
+    "kind": "custom",
+    "pack": "pstack-claude",
+    "category": "engineering",
+    "description": "Fix a bug from evidence: reproduce it, find the first wrong state, fix only that.",
+    "path": "bug-fix"
+  },
+  {
+    "name": "feature",
+    "kind": "custom",
+    "pack": "pstack-claude",
+    "category": "engineering",
+    "description": "Build a feature in small checked steps with the data shape chosen first.",
+    "path": "feature"
+  },
+  {
+    "name": "opening-a-pr",
+    "kind": "custom",
+    "pack": "pstack-claude",
+    "category": "engineering",
+    "description": "Open a pull request with a short description a reviewer can check.",
+    "path": "opening-a-pr"
   }
 ]

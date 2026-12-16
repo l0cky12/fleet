@@ -5,7 +5,7 @@ This repo describes every machine on the tailnet except wazuh, and it holds the 
 | Folder | What's in it |
 |---|---|
 | [`machines/`](machines/README.md) | One page per machine, plus [`tailnet.md`](machines/tailnet.md), a generated table of every Tailscale device. |
-| [`skills/`](skills/README.md) | One folder per skill: the Locky pack plus a few others. [`skills/locky-skills.html`](skills/locky-skills.html) lists every skill, and [`skills/README.md`](skills/README.md) covers the ones outside Locky. |
+| [`skills/`](skills/README.md) | One folder per skill. [`skills/README.md`](skills/README.md) lists them. |
 | [`rules/`](rules/AGENTS.md) | Global rules every agent follows on every repo, such as waiting for a PR's checks to pass before calling it done. |
 | [`scripts/`](scripts) | The tools that build and deploy this repo. |
 
@@ -44,15 +44,15 @@ A rule can't change which model Grok runs, so the installer also sets two lines 
 
 Flags: `--agents claude,codex` limits targets, `--copy` copies instead of linking (use it on Windows), and `--force` backs up a conflicting real folder to `~/.fleet-backup/`. `--uninstall` removes only the links and the import line this script made. It leaves the two Grok config lines in place.
 
-## Install Locky
+## Install pstack
 
-Fleet uses [Locky](skills/LOCKY.md), a smaller, on-demand skill pack maintained in Fleet. It began as a one-time snapshot of pstack-claude at `659af62`. The regular installer includes it. To remove an old pstack plugin, run `claude plugin uninstall pstack@pstack-claude` and `codex plugin remove pstack@pstack-claude`.
+Fleet uses the [pstack](https://github.com/michael-denyer/pstack-claude) plugin for `poteto-mode`, `thermos`, `unslop`, `babysit`, `fix-ci` and the rest of the pstack skills. It replaced Locky, Fleet's old fork of pstack. Install it with [INSTALL.md section 3c](INSTALL.md#3c-pstack-native-plugin-not-a-pack). The fleet installer removes links to skills that were deleted from this repo, so the old Locky links go away on the next run.
 
 ## Keep it current
 
 | When | Run on | Command |
 |---|---|---|
-| You added, removed or renamed a skill | any | Add or fix its row in `skills/locky-skills.html` (and in `skills/README.md` and `manifest.json` if it is outside Locky), then `python3 scripts/test-catalog.py` |
+| You added, removed or renamed a skill | any | Add or fix its row in `skills/README.md` and `skills/manifest.json`, then `python3 scripts/test-catalog.py` |
 | A machine joined or changed | hermes | `python3 scripts/tailnet-snapshot.py` |
 
 Then commit. Don't run `scripts/collect-skills.py` for now. It still writes the old `skills/custom` and `skills/vendor` layout and overwrites `skills/README.md` and the manifest, so it would undo the flat layout. The next section describes what it does.

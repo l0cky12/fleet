@@ -204,5 +204,43 @@ class GrokConfigTest(unittest.TestCase):
         self.assertNotRegex(self.run_step(), re.escape("not-a-real-key"))
 
 
+
+class PruneTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name) / "skills"
+        self.dir.mkdir()
+        self.outside = Path(self.tmp.name) / "elsewhere"
+        self.outside.mkdir()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def run_prune(self, dry=False):
+        args = argparse.Namespace(copy=False, force=False, dry_run=dry)
+        counts = install_skills.Counter()
+        install_skills.prune(self.dir, install_skills.Runner(args), counts)
+        return counts["pruned"]
+
+    def make_links(self):
+        (self.dir / "gone").symlink_to(install_skills.SKILLS / "no-such-skill")
+        (self.dir / "live").symlink_to(install_skills.SKILLS / "council")
+        (self.dir / "foreign").symlink_to(self.outside / "missing")
+        (self.dir / "real").mkdir()
+
+    def test_removes_only_broken_links_into_fleet_skills(self):
+        self.make_links()
+        self.assertEqual(self.run_prune(), 1)
+        self.assertEqual(sorted(p.name for p in self.dir.iterdir()), ["foreign", "live", "real"])
+
+    def test_dry_run_changes_nothing(self):
+        self.make_links()
+        self.assertEqual(self.run_prune(dry=True), 1)
+        self.assertTrue((self.dir / "gone").is_symlink())
+
+    def test_missing_folder_is_fine(self):
+        self.dir.rmdir()
+        self.assertEqual(self.run_prune(), 0)
+
 if __name__ == "__main__":
     unittest.main()

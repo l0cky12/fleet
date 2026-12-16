@@ -7,6 +7,7 @@ This file is for an AI agent. Read all of it, then follow it in order. If a step
 1. Fleet's own skills and global rules, with `scripts/install-skills.py`.
 2. The third-party skill packs in the table below. Each is pinned to one commit and fetched from its upstream repo. Fleet does not hold copies of them.
 3. Impeccable, a design skill, pinned to one npm version (section 3b).
+4. pstack, installed as a native plugin in Claude Code, Codex and Grok (section 3c).
 
 ## Rules
 
@@ -102,6 +103,29 @@ sha256sum ~/.impeccable/bin/0.1.36/impeccable
 The hash must equal the table, `findings` must be `[]`, and telemetry must read `off`.
 
 There is no uninstall command in 4.13.2. To remove it, delete `~/.claude/skills/impeccable`, `~/.agents/skills/impeccable`, `~/.claude/agents/impeccable-*.md` and `~/.impeccable`, and remove the Impeccable hook entries from the two config files by hand.
+
+## 3c. pstack (native plugin, not a pack)
+
+pstack is [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude), a port of Lauren Tan's pstack. It replaced Locky, Fleet's old fork of it, on 2026-12-15. It installs through each agent's own plugin command, so it is not in the table and its skills are not linked by `install_pack`. Skills show up as `pstack:<name>`, such as `pstack:poteto-mode`, `pstack:thermos` and `pstack:unslop`. The plugin also adds a SessionStart hook that tells the agent to route tasks through `poteto-mode`.
+
+Reviewed on 2026-12-15 at 0.9.188 (commit `843f044e93e711ab78a4dbbf617570ca0873f676`): the hooks and skill scripts make no network calls. `poteto-mode` scripts need `bun` to run.
+
+Run only the lines for agents on this machine:
+
+```bash
+claude plugin marketplace add michael-denyer/pstack-claude
+claude plugin install pstack@pstack-claude
+codex plugin marketplace add michael-denyer/pstack-claude
+codex plugin add pstack@pstack-claude
+d=~/.fleet/packs/pstack-claude
+[ -d "$d/.git" ] || git clone -q https://github.com/michael-denyer/pstack-claude "$d"
+grok plugin install "$d/plugins/pstack" --trust
+grok plugin enable pstack
+```
+
+Grok copies the plugin from that checkout. Hermes has no pstack plugin, so it gets nothing.
+
+Check: `claude plugin list`, `codex plugin list` and `grok plugin list` each show `pstack` enabled. To update, run `claude plugin update pstack@pstack-claude` and `codex plugin marketplace upgrade pstack-claude` followed by `codex plugin add pstack@pstack-claude`. For Grok, pull the checkout, run `grok plugin uninstall pstack --keep-data`, then repeat the last two lines above.
 
 ## 4. Check it worked
 

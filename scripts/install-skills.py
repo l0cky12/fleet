@@ -99,12 +99,12 @@ TARGETS = [
 
 
 def load_manifest() -> list:
-    # Skills listed in manifest.json, plus any other skills/<name>/SKILL.md
-    # (the Locky skills), so the collector rewriting the manifest drops none.
+    # Skills listed in manifest.json, plus any other skills/<name>/SKILL.md,
+    # so the collector rewriting the manifest drops none.
     listed = json.loads((SKILLS / "manifest.json").read_text())
     known = {entry["name"] for entry in listed}
     extra = [
-        {"name": skill.parent.name, "kind": "custom", "pack": "locky",
+        {"name": skill.parent.name, "kind": "custom", "pack": "fleet",
          "path": skill.parent.name}
         for skill in sorted(SKILLS.glob("*/SKILL.md"))
         if skill.parent.name not in known
@@ -215,11 +215,29 @@ def install(target: Target, manifest: list, runner: Runner) -> str:
             runner.say(f"skip {name}: original already under ~/.hermes/skills")
             continue
         runner.place(target.name, d / name, chosen[name], counts)
+    prune(d, runner, counts)
     for msg in lost:
         print(f"  collision, {msg}")
     return (f"{target.name}: {counts['linked']} linked, {counts['replaced']} replaced, "
             f"{counts['unchanged']} unchanged, {counts['skipped']} skipped, "
-            f"{len(lost)} collisions")
+            f"{counts['pruned']} pruned, {len(lost)} collisions")
+
+
+def prune(d: Path, runner: Runner, counts: Counter):
+    # Remove links into this repo whose skill folder was deleted, so a skill
+    # removed upstream does not leave a broken link on every machine.
+    if not d.is_dir():
+        return
+    for entry in sorted(d.iterdir()):
+        if not entry.is_symlink() or entry.exists():
+            continue
+        target = Path(os.path.normpath(entry.parent / os.readlink(entry)))
+        if target.parent != SKILLS:
+            continue
+        runner.say(f"prune {entry}: {target.name} is no longer in fleet")
+        if not runner.dry:
+            entry.unlink()
+        counts["pruned"] += 1
 
 
 def claude_md() -> Path:
