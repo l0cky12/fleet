@@ -54,5 +54,13 @@
     "category": "engineering",
     "description": "Open a pull request with a short description a reviewer can check.",
     "path": "opening-a-pr"
+  },
+  {
+    "name": "sol-loop",
+    "kind": "custom",
+    "pack": "fleet",
+    "category": "engineering",
+    "description": "Use when the user says \"sol loop\".",
+    "path": "sol-loop"
   }
 ]
