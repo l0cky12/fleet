@@ -47,7 +47,7 @@ The page is the reply. Do not also paste the explanation into chat.
 
 ## Writing rules
 
-Run every line of text through the `unslop` skill if it is installed, in plain spoken English, the way you would explain it to a colleague. Be tight, not terse. Normal sentence case. No em dashes or en dashes (the checker fails them). Keep each sentence to one or two commas. No mirror sentences ("A without B, or B without A"). No tidy closers ("the rest follows").
+Run every line of text through the `pstack:unslop` skill if it is installed, in plain spoken English, the way you would explain it to a colleague. Be tight, not terse. Normal sentence case. No em dashes or en dashes (the checker fails them). Keep each sentence to one or two commas. No mirror sentences ("A without B, or B without A"). No tidy closers ("the rest follows").
 
 ## Files
 

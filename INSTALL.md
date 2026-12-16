@@ -108,24 +108,35 @@ There is no uninstall command in 4.13.2. To remove it, delete `~/.claude/skills/
 
 pstack is [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude), a port of Lauren Tan's pstack. It replaced Locky, Fleet's old fork of it, on 2026-12-15. It installs through each agent's own plugin command, so it is not in the table and its skills are not linked by `install_pack`. Skills show up as `pstack:<name>`, such as `pstack:poteto-mode`, `pstack:thermos` and `pstack:unslop`. The plugin also adds a SessionStart hook that tells the agent to route tasks through `poteto-mode`.
 
-Reviewed on 2026-12-15 at 0.9.188 (commit `843f044e93e711ab78a4dbbf617570ca0873f676`): the hooks and skill scripts make no network calls. `poteto-mode` scripts need `bun` to run.
+Reviewed on 2026-12-15 at 0.9.188, commit `843f044e93e711ab78a4dbbf617570ca0873f676`. All three agents install from a local checkout at that commit, so nothing newer loads until someone reviews it and changes the commit here. The SessionStart hooks make no network calls. Some `poteto-mode` scripts do. They need `bun`, the first run downloads their npm dependencies through `bun install`, and the PR watcher calls GitHub through `gh api`.
 
-Run only the lines for agents on this machine:
+Run only the lines for agents on this machine. A second run changes nothing:
 
 ```bash
-claude plugin marketplace add michael-denyer/pstack-claude
-claude plugin install pstack@pstack-claude
-codex plugin marketplace add michael-denyer/pstack-claude
-codex plugin add pstack@pstack-claude
 d=~/.fleet/packs/pstack-claude
+c=843f044e93e711ab78a4dbbf617570ca0873f676
 [ -d "$d/.git" ] || git clone -q https://github.com/michael-denyer/pstack-claude "$d"
-grok plugin install "$d/plugins/pstack" --trust
+git -C "$d" fetch -q origin && git -C "$d" checkout -q --detach "$c"
+[ "$(git -C "$d" rev-parse HEAD)" = "$c" ] || echo "WRONG COMMIT, stop"
+
+claude plugin marketplace list | grep -q "$d" || claude plugin marketplace add "$d"
+claude plugin install pstack@pstack-claude
+
+codex plugin marketplace list | grep -q "$d" || codex plugin marketplace add "$d"
+codex plugin add pstack@pstack-claude
+
+grok plugin list | grep -q "$d/plugins/pstack" || grok plugin install "$d/plugins/pstack" --trust
 grok plugin enable pstack
 ```
 
-Grok copies the plugin from that checkout. Hermes has no pstack plugin, so it gets nothing.
+If a marketplace named `pstack-claude` already points somewhere else, such as GitHub, the `add` line fails. Stop and tell the owner. Hermes has no pstack plugin, so it gets nothing.
 
-Check: `claude plugin list`, `codex plugin list` and `grok plugin list` each show `pstack` enabled. To update, run `claude plugin update pstack@pstack-claude` and `codex plugin marketplace upgrade pstack-claude` followed by `codex plugin add pstack@pstack-claude`. For Grok, pull the checkout, run `grok plugin uninstall pstack --keep-data`, then repeat the last two lines above.
+Check: `claude plugin list`, `codex plugin list` and `grok plugin list` each show `pstack` enabled, and the checkout is at the commit above. Enabled does not mean routing works yet:
+
+- Codex runs the routing hook only after the owner trusts it. Tell them to open `/hooks` in Codex and trust "Loading pstack routing".
+- Grok has no hook. It gets a routing hint in a skill description, which the model may ignore. Tell the owner to call `poteto-mode` by name in Grok when they want it.
+
+To update, review the new commit, change it here in a pull request, then rerun the block above. Claude Code reads the plugin from the checkout. Codex and Grok copy it, so also run `codex plugin add pstack@pstack-claude` again, and for Grok run `grok plugin uninstall pstack --keep-data` before the Grok lines.
 
 ## 4. Check it worked
 
