@@ -46,7 +46,7 @@ Flags: `--agents claude,codex` limits targets, `--copy` copies instead of linkin
 
 ## Install pstack
 
-Fleet uses the [pstack](https://github.com/michael-denyer/pstack-claude) plugin for `poteto-mode`, `thermos`, `unslop`, `babysit`, `fix-ci` and the rest of the pstack skills. It replaced Locky, Fleet's old fork of pstack. Install it with [INSTALL.md section 3c](INSTALL.md#3c-pstack-native-plugin-not-a-pack). The fleet installer removes links to skills that were deleted from this repo, so the old Locky links go away on the next run.
+Fleet uses the [pstack](https://github.com/michael-denyer/pstack-claude) plugin for `poteto-mode`, `thermos`, `unslop`, `babysit`, `fix-ci` and the rest of the pstack skills. It replaced Locky, Fleet's old fork of pstack. Install it with `bash scripts/install-pstack.sh`, which [INSTALL.md section 3c](INSTALL.md#3c-pstack-native-plugin-not-a-pack) explains. The weekly sync runs it too. The fleet installer removes links to skills that were deleted from this repo, so the old Locky links go away on the next run.
 
 ## Keep it current
 

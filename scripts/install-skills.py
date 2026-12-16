@@ -32,12 +32,12 @@ CLAUDE_BLOCK = f"\n## Fleet rules\n\n{CLAUDE_IMPORT}\n"
 # Skills this repo used to ship. A --copy install left real folders for them,
 # which prune() cannot tell apart from the owner's own, so it backs them up
 # only with --force.
-RETIRED = frozenset({
-    "babysit", "bro", "deslop", "fix-ci", "fix-merge-conflicts",
-    "get-pr-comments", "locky-help", "locky-mode", "make-pr-easy-to-review",
-    "setup", "thermo-nuclear-code-quality-review", "thermo-nuclear-review",
-    "thermos", "unslop", "what-did-i-get-done",
-})
+RETIRED_FILE = REPO / "scripts" / "retired-skills.txt"
+
+
+def retired() -> frozenset:
+    lines = RETIRED_FILE.read_text().splitlines()
+    return frozenset(l.strip() for l in lines if l.strip() and not l.startswith("#"))
 
 # Earlier wins when two selected skills share a name.
 PRECEDENCE = ["custom", "mattpocock-skills", "council", "codex-loose"]
@@ -242,19 +242,23 @@ def prune(d: Path, agent: str, runner: Runner, counts: Counter):
     # removed upstream does not linger on every machine.
     if not d.is_dir():
         return
+    gone = retired()
     for entry in sorted(d.iterdir()):
         if entry.is_symlink():
             if entry.exists():
                 continue
-            # realpath, not normpath: "x/.." must follow x before it climbs.
-            target = Path(os.path.realpath(entry))
+            # Resolve the folder the link names, which exists, then add the
+            # missing last part. realpath on the whole dangling path stops
+            # early on Windows, and normpath reads "x/.." before following x.
+            raw = entry.parent / os.readlink(entry)
+            target = Path(os.path.realpath(raw.parent)) / raw.name
             if target.parent != SKILLS:
                 continue
             runner.say(f"prune {entry}: {target.name} is no longer in fleet")
             if not runner.dry:
                 entry.unlink()
             counts["pruned"] += 1
-        elif entry.name in RETIRED and (entry / "SKILL.md").is_file():
+        elif entry.name in gone and (entry / "SKILL.md").is_file():
             if not runner.force:
                 runner.say(f"skip {entry}: {entry.name} left fleet, "
                            "use --force to back it up")

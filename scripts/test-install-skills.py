@@ -266,13 +266,20 @@ class PruneTest(unittest.TestCase):
 
     def test_retired_copy_needs_force(self):
         self.make_copy("locky-mode")
+        self.make_copy("architect")  # removed in an earlier PR
         self.make_copy("my-own")
         self.assertEqual(self.run_prune(), 0)
         self.assertTrue((self.dir / "locky-mode" / "SKILL.md").is_file())
-        self.assertEqual(self.run_prune(force=True), 1)
+        self.assertEqual(self.run_prune(force=True), 2)
         self.assertEqual([p.name for p in self.dir.iterdir()], ["my-own"])
         backups = list(Path(self.tmp.name, ".fleet-backup").glob("*/claude/locky-mode/SKILL.md"))
         self.assertEqual(len(backups), 1)
+
+
+    def test_retired_list_names_no_current_skill(self):
+        current = {p.parent.name for p in install_skills.SKILLS.glob("*/SKILL.md")}
+        self.assertTrue(install_skills.retired())
+        self.assertEqual(install_skills.retired() & current, set())
 
 
 class RedundantGrokTest(unittest.TestCase):

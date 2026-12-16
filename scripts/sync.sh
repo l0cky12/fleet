@@ -11,7 +11,13 @@ echo "== $(date -Is) fleet sync on $(hostname)"
 
 # 1. Fleet itself. A fast-forward pull only, so local edits never get merged over.
 git pull --ff-only || { echo "sync: git pull failed, stopping"; exit 1; }
-python3 scripts/install-skills.py --plugins || rc=1
+# pstack before the relink, so the relink never removes old skills that
+# pstack has not replaced yet.
+if bash scripts/install-pstack.sh; then
+  python3 scripts/install-skills.py --plugins || rc=1
+else
+  echo "sync: pstack install failed, skipping the relink"; rc=1
+fi
 
 # 2. Packs. Reuse install_pack from INSTALL.md and read the table rows.
 eval "$(sed -n '/^install_pack() {/,/^}/p' INSTALL.md)"
