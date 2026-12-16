@@ -7,6 +7,7 @@ This file is for an AI agent. Read all of it, then follow it in order. If a step
 1. Fleet's own skills and global rules, with `scripts/install-skills.py`.
 2. The third-party skill packs in the table below. Each is pinned to one commit and fetched from its upstream repo. Fleet does not hold copies of them.
 3. Impeccable, a design skill, pinned to one npm version (section 3b).
+4. pstack, installed as a native plugin in Claude Code, Codex and Grok (section 3c).
 
 ## Rules
 
@@ -102,6 +103,29 @@ sha256sum ~/.impeccable/bin/0.1.36/impeccable
 The hash must equal the table, `findings` must be `[]`, and telemetry must read `off`.
 
 There is no uninstall command in 4.13.2. To remove it, delete `~/.claude/skills/impeccable`, `~/.agents/skills/impeccable`, `~/.claude/agents/impeccable-*.md` and `~/.impeccable`, and remove the Impeccable hook entries from the two config files by hand.
+
+## 3c. pstack (native plugin, not a pack)
+
+pstack is [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude), a port of Lauren Tan's pstack. It replaced Locky, Fleet's old fork of it, on 2026-12-15. It installs through each agent's own plugin command, so it is not in the table and its skills are not linked by `install_pack`. Skills show up as `pstack:<name>`, such as `pstack:poteto-mode`, `pstack:thermos` and `pstack:unslop`. The plugin also adds a SessionStart hook that tells the agent to route tasks through `poteto-mode`.
+
+Reviewed on 2026-12-15 at 0.9.188, pstack commit `843f044e93e711ab78a4dbbf617570ca0873f676`. `scripts/install-pstack.sh` reads that commit from this line. All three agents install from a local checkout at that commit, so nothing newer loads until someone reviews it and changes the commit here. The SessionStart hooks make no network calls. Some `poteto-mode` scripts do. They need `bun`, the first run downloads their npm dependencies through `bun install`, and the PR watcher calls GitHub through `gh api`.
+
+Run this. It handles only the agents on this machine, and a second run changes nothing:
+
+```bash
+bash ~/fleet/scripts/install-pstack.sh
+```
+
+The weekly sync runs the same script before it relinks fleet's skills, so a machine that still has Locky gets pstack in the same run that removes Locky's links.
+
+If a marketplace named `pstack-claude` already points somewhere else, such as GitHub, the script stops at the `add` step. Tell the owner. Hermes has no pstack plugin, so it gets nothing.
+
+Check: `claude plugin list`, `codex plugin list` and `grok plugin list` each show `pstack` enabled, and the checkout is at the commit above. Enabled does not mean routing works yet:
+
+- Codex runs the routing hook only after the owner trusts it. Tell them to open `/hooks` in Codex and trust "Loading pstack routing".
+- Grok has no hook. It gets a routing hint in a skill description, which the model may ignore. Tell the owner to call `poteto-mode` by name in Grok when they want it.
+
+To update, review the new commit, change it here in a pull request, then rerun the script. Claude Code reads the plugin from the checkout and Codex reinstalls it on each run. Grok keeps its copy, so run `grok plugin uninstall pstack --keep-data` before the script.
 
 ## 4. Check it worked
 

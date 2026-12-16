@@ -204,5 +204,99 @@ class GrokConfigTest(unittest.TestCase):
         self.assertNotRegex(self.run_step(), re.escape("not-a-real-key"))
 
 
+
+class PruneTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name) / "skills"
+        self.dir.mkdir()
+        self.outside = Path(self.tmp.name) / "elsewhere"
+        self.outside.mkdir()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def run_prune(self, dry=False, force=False):
+        args = argparse.Namespace(copy=False, force=force, dry_run=dry)
+        counts = install_skills.Counter()
+        with mock.patch.object(install_skills, "home", return_value=Path(self.tmp.name)):
+            install_skills.prune(self.dir, "claude", install_skills.Runner(args), counts)
+        return counts["pruned"]
+
+    def make_links(self):
+        (self.dir / "gone").symlink_to(install_skills.SKILLS / "no-such-skill")
+        (self.dir / "live").symlink_to(install_skills.SKILLS / "council")
+        (self.dir / "foreign").symlink_to(self.outside / "missing")
+        (self.dir / "real").mkdir()
+
+    def test_removes_only_broken_links_into_fleet_skills(self):
+        self.make_links()
+        self.assertEqual(self.run_prune(), 1)
+        self.assertEqual(sorted(p.name for p in self.dir.iterdir()), ["foreign", "live", "real"])
+
+    def test_dry_run_changes_nothing(self):
+        self.make_links()
+        self.assertEqual(self.run_prune(dry=True), 1)
+        self.assertTrue((self.dir / "gone").is_symlink())
+
+    def test_missing_folder_is_fine(self):
+        self.dir.rmdir()
+        self.assertEqual(self.run_prune(), 0)
+
+    def test_follows_symlinks_before_dotdot(self):
+        # normpath would read this as SKILLS/gone; the real target is elsewhere.
+        deep = self.outside / "a" / "b"
+        deep.mkdir(parents=True)
+        (Path(self.tmp.name) / "hop").symlink_to(deep)
+        rel = os.path.relpath(install_skills.SKILLS / "gone", self.tmp.name)
+        (self.dir / "personal").symlink_to(f"{self.tmp.name}/hop/../{rel}")
+        self.assertEqual(self.run_prune(), 0)
+        self.assertTrue((self.dir / "personal").is_symlink())
+
+    def test_prunes_link_through_a_symlinked_checkout(self):
+        alias = Path(self.tmp.name) / "fleet-alias"
+        alias.symlink_to(install_skills.REPO)
+        (self.dir / "gone").symlink_to(alias / "skills" / "no-such-skill")
+        self.assertEqual(self.run_prune(), 1)
+        self.assertFalse((self.dir / "gone").is_symlink())
+
+    def make_copy(self, name):
+        (self.dir / name).mkdir()
+        (self.dir / name / "SKILL.md").write_text("old copy\n")
+
+    def test_retired_copy_needs_force(self):
+        self.make_copy("locky-mode")
+        self.make_copy("architect")  # removed in an earlier PR
+        self.make_copy("my-own")
+        self.assertEqual(self.run_prune(), 0)
+        self.assertTrue((self.dir / "locky-mode" / "SKILL.md").is_file())
+        self.assertEqual(self.run_prune(force=True), 2)
+        self.assertEqual([p.name for p in self.dir.iterdir()], ["my-own"])
+        backups = list(Path(self.tmp.name, ".fleet-backup").glob("*/claude/locky-mode/SKILL.md"))
+        self.assertEqual(len(backups), 1)
+
+
+    def test_retired_list_names_no_current_skill(self):
+        current = {p.parent.name for p in install_skills.SKILLS.glob("*/SKILL.md")}
+        self.assertTrue(install_skills.retired())
+        self.assertEqual(install_skills.retired() & current, set())
+
+
+class RedundantGrokTest(unittest.TestCase):
+    def test_prunes_grok_even_when_claude_covers_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            (home / ".claude" / "skills").mkdir(parents=True)
+            grok = home / ".grok" / "skills"
+            grok.mkdir(parents=True)
+            (grok / "gone").symlink_to(install_skills.SKILLS / "no-such-skill")
+            argv = ["install-skills.py", "--agents", "grok,claude"]
+            with mock.patch.object(install_skills, "home", return_value=home), \
+                 mock.patch.object(install_skills, "install_rules"), \
+                 mock.patch.object(install_skills, "install_grok_config", return_value=""), \
+                 mock.patch("sys.argv", argv):
+                install_skills.main()
+            self.assertFalse((grok / "gone").is_symlink())
+
 if __name__ == "__main__":
     unittest.main()

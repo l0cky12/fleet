@@ -28,7 +28,7 @@ write code.
 Add one sentence I can check myself: "Done means: ...".
 
 - All no: small. Go ahead normally.
-- One or two yes: big. Ask me if I want to use `$locky-mode`.
+- One or two yes: big. Ask me if I want to use pstack's `poteto-mode`.
   If question 3 is a yes, also sketch the plan in plain words and show me
   the sketch before you code.
   Whether or not I say yes, prove the result with a test run, and tell me
@@ -46,9 +46,9 @@ of the failed patches.
 ## Humanize and unslop every reply
 
 Before you send any message to the user, run your draft through the
-humanizer skill first, then the unslop skill
-(`~/.agents/skills/unslop/SKILL.md`), and rewrite it to pass both. Never
-skip either pass, even for short replies. The core rules, always:
+humanizer skill first, then pstack's unslop skill (`pstack:unslop`), and
+rewrite it to pass both. Never skip either pass, even for short replies.
+The core rules, always:
 
 - No AI vocabulary: additionally, crucial, delve, enhance, foster,
   landscape, pivotal, showcase, testament, underscore, vibrant.

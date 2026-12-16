@@ -50,7 +50,7 @@ class Skill:
 def frontmatter(skill_md: Path) -> dict:
     text = skill_md.read_text(errors="ignore")
     m = re.match(r"---\n(.*?)\n---", text, re.S)
-    fm = {"locky_port": "\n<!-- Adapted from pstack-claude/" in text}
+    fm = {"pstack_port": "\n<!-- Adapted from pstack-claude/" in text}
     if m:
         for key in ("name", "description"):
             hit = re.search(rf"^{key}:\s*(.+)$", m.group(1), re.M)
@@ -148,7 +148,7 @@ def main():
     for d in skill_dirs(HOME / ".codex/skills"):
         fm = frontmatter(d / "SKILL.md")
         name = fm.get("name", d.name)
-        if (fm["locky_port"] or name.startswith(LEFT_OUT_PREFIX)
+        if (fm["pstack_port"] or name.startswith(LEFT_OUT_PREFIX)
                 or name in third_party or name in {s.name for s in skills}):
             continue
         copy_tree(d, codex_loose / d.name)
@@ -179,7 +179,7 @@ def main():
     for d, origin in candidates:
         fm = frontmatter(d / "SKILL.md")
         name = fm.get("name", d.name)
-        if fm["locky_port"] or name.startswith(LEFT_OUT_PREFIX):
+        if fm["pstack_port"] or name.startswith(LEFT_OUT_PREFIX):
             continue
         if name in seen:
             sys.exit(f"name collision: {name} in {seen[name]} and {d}")
@@ -214,7 +214,6 @@ def write_catalog(skills, quarantined):
         "",
         "- `custom/` holds skills you wrote: claude.ai custom skills, the skills your Hermes agent built, and your ai-skills repo.",
         "- `vendor/` holds pinned snapshots of third-party packs (Matt Pocock, council, and a few loose Codex skills).",
-        "- [Locky](LOCKY.md) is Fleet's independently maintained skill pack from a one-time pstack-claude snapshot. See its [catalog](locky-skills.html).",
         "- `manifest.json` is the machine-readable list that `scripts/install-skills.py` reads.",
         "",
     ]

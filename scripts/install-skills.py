@@ -29,6 +29,16 @@ RULE_LINKS = {"codex": ".codex/AGENTS.md", "grok": ".grok/AGENTS.md"}
 CLAUDE_IMPORT = f"@{RULES}"
 CLAUDE_BLOCK = f"\n## Fleet rules\n\n{CLAUDE_IMPORT}\n"
 
+# Skills this repo used to ship. A --copy install left real folders for them,
+# which prune() cannot tell apart from the owner's own, so it backs them up
+# only with --force.
+RETIRED_FILE = REPO / "scripts" / "retired-skills.txt"
+
+
+def retired() -> frozenset:
+    lines = RETIRED_FILE.read_text().splitlines()
+    return frozenset(l.strip() for l in lines if l.strip() and not l.startswith("#"))
+
 # Earlier wins when two selected skills share a name.
 PRECEDENCE = ["custom", "mattpocock-skills", "council", "codex-loose"]
 
@@ -99,12 +109,12 @@ TARGETS = [
 
 
 def load_manifest() -> list:
-    # Skills listed in manifest.json, plus any other skills/<name>/SKILL.md
-    # (the Locky skills), so the collector rewriting the manifest drops none.
+    # Skills listed in manifest.json, plus any other skills/<name>/SKILL.md,
+    # so the collector rewriting the manifest drops none.
     listed = json.loads((SKILLS / "manifest.json").read_text())
     known = {entry["name"] for entry in listed}
     extra = [
-        {"name": skill.parent.name, "kind": "custom", "pack": "locky",
+        {"name": skill.parent.name, "kind": "custom", "pack": "fleet",
          "path": skill.parent.name}
         for skill in sorted(SKILLS.glob("*/SKILL.md"))
         if skill.parent.name not in known
@@ -145,6 +155,19 @@ class Runner:
     def say(self, msg: str):
         print(("[dry-run] " if self.dry else "") + msg)
 
+    def back_up(self, agent: str, dest: Path):
+        backup = home() / ".fleet-backup" / self.stamp / agent / dest.name
+        self.say(f"backup {dest} -> {backup}")
+        if self.dry:
+            return
+        backup.parent.mkdir(parents=True, exist_ok=True)
+        if dest.is_symlink():
+            target = dest.parent.resolve() / os.readlink(dest)
+            backup.symlink_to(target, target_is_directory=dest.is_dir())
+            dest.unlink()
+        else:
+            shutil.move(str(dest), str(backup))
+
     def place(self, agent: str, dest: Path, src: Path, counts: Counter):
         is_link = dest.is_symlink()
         current = Path(os.path.realpath(dest)) if is_link else None
@@ -161,16 +184,7 @@ class Runner:
                 self.say(f"skip {dest}: real path exists (use --force to back it up)")
                 counts["skipped"] += 1
                 return
-            backup = home() / ".fleet-backup" / self.stamp / agent / dest.name
-            self.say(f"backup {dest} -> {backup}")
-            if not self.dry:
-                backup.parent.mkdir(parents=True, exist_ok=True)
-                if is_link:
-                    target = dest.parent.resolve() / os.readlink(dest)
-                    backup.symlink_to(target, target_is_directory=dest.is_dir())
-                    dest.unlink()
-                else:
-                    shutil.move(str(dest), str(backup))
+            self.back_up(agent, dest)
             counts["linked"] += 1
         else:
             counts["linked"] += 1
@@ -215,11 +229,43 @@ def install(target: Target, manifest: list, runner: Runner) -> str:
             runner.say(f"skip {name}: original already under ~/.hermes/skills")
             continue
         runner.place(target.name, d / name, chosen[name], counts)
+    prune(d, target.name, runner, counts)
     for msg in lost:
         print(f"  collision, {msg}")
     return (f"{target.name}: {counts['linked']} linked, {counts['replaced']} replaced, "
             f"{counts['unchanged']} unchanged, {counts['skipped']} skipped, "
-            f"{len(lost)} collisions")
+            f"{counts['pruned']} pruned, {len(lost)} collisions")
+
+
+def prune(d: Path, agent: str, runner: Runner, counts: Counter):
+    # Remove what this repo placed for skills it no longer ships, so a skill
+    # removed upstream does not linger on every machine.
+    if not d.is_dir():
+        return
+    gone = retired()
+    for entry in sorted(d.iterdir()):
+        if entry.is_symlink():
+            if entry.exists():
+                continue
+            # Resolve the folder the link names, which exists, then add the
+            # missing last part. realpath on the whole dangling path stops
+            # early on Windows, and normpath reads "x/.." before following x.
+            raw = entry.parent / os.readlink(entry)
+            target = Path(os.path.realpath(raw.parent)) / raw.name
+            if target.parent != SKILLS:
+                continue
+            runner.say(f"prune {entry}: {target.name} is no longer in fleet")
+            if not runner.dry:
+                entry.unlink()
+            counts["pruned"] += 1
+        elif entry.name in gone and (entry / "SKILL.md").is_file():
+            if not runner.force:
+                runner.say(f"skip {entry}: {entry.name} left fleet, "
+                           "use --force to back it up")
+                counts["skipped"] += 1
+                continue
+            runner.back_up(agent, entry)
+            counts["pruned"] += 1
 
 
 def claude_md() -> Path:
@@ -416,7 +462,10 @@ def main() -> int:
     runner = Runner(args)
     for t in selected:
         if t.redundant(names):
-            print(f"{t.name}: nothing to do, it already reads ~/.claude/skills")
+            counts: Counter = Counter()
+            prune(t.skills_dir(), t.name, runner, counts)
+            print(f"{t.name}: nothing to link, it already reads ~/.claude/skills, "
+                  f"{counts['pruned']} pruned")
             continue
         print(install(t, manifest, runner))
     install_rules(names, runner)
