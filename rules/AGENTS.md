@@ -20,20 +20,22 @@ Outside T3 Code, run `gh pr checks <number> --watch` instead.
 When I start a new task without naming a skill, make your first line a
 suggestion: the skill from the table below and a prompt I can paste. The
 prompt states the goal, a done check that can pass or fail, and the proof
-I'll get. Then wait for my answer. Skip this for questions and one-line
-edits. On an issue, put the suggestion above the size check.
+I'll get. Then wait for my answer. Skip this for one-line edits and for
+questions that match no row. On an issue, put the suggestion and the size
+check in the same reply and wait once.
 
 When you finish a step and work is left, end the reply with one line:
 `Next: <skill>` and a few words on why. Between steps, keep going unless
-the step needs my call.
+the step needs my call. A PR waiting on checks follows Pull requests
+instead: watch it and end your turn.
 
 Write each skill the way this agent runs it: `/name` in Claude Code,
 `$name` in Codex. If this agent doesn't have the skill, say so.
 
 | Job | Skill |
 |---|---|
-| Build a feature, fix a bug, refactor, speed something up, audit a repo | `pstack:poteto-mode` |
-| An idea or plan that isn't settled | `grilling` |
+| Build a feature, fix a bug, refactor, speed something up, audit a repo, open a PR | `pstack:poteto-mode` |
+| An idea or plan that isn't settled | `mattpocock-skills:grilling` in Claude Code, `grill-me` in Codex |
 | A vague prompt | `pstack:sharpen` |
 | A change is built but not reviewed | `pstack:blast-radius` |
 | Review a branch or PR | `pstack:thermos`, plus the cross-provider review in Models |
