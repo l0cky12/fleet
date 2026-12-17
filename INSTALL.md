@@ -37,6 +37,7 @@ On Windows add `--copy` to both `install-skills.py` lines.
 | --- | --- | --- | --- | --- | --- |
 | emilkowalski-skills | https://github.com/emilkowalski/skills | f2a50de0df80919bea4a498af1c7d2b38bce5ebf | skills/* | MIT | 21 skills, 15 linked. UI and animation. Read in full on 2026-12-03: instructions plus one Playwright script, no network calls. On 2026-12-11 the owner put 6 unused skills on the `skip` list in section 3: `animation-vocabulary`, `ask-emil`, `ask-sonner`, `fix-layout-shift`, `mobile-native` and `write-swift`. The Playwright script is in `fix-layout-shift`, so no linked skill has a script. |
 | ui-ux-pro-max-skill | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill | eceaaca451febd5d6928f7edde90809ad20d7831 | .claude/skills/* | MIT | 7 skills. Review skipped by the owner on 2026-12-03, only partly read. Its `design` skill has scripts that call image APIs when `GEMINI_API_KEY`, `MUAPI_API_KEY` or `UBERLLM_API_KEY` is set, and they read keys from `~/.claude/skills/.env`. `ui-styling/scripts/shadcn_add.py` runs `npx`. Take only `.claude/skills/*`: the repo also keeps copies of the same data in `src/` and `cli/`. |
+| jakubkrehel-skills | https://github.com/jakubkrehel/skills | 672ae44ace6aaed65b86cbb1e2fd6fbea0e79578 | skills/* | MIT | 16 skills, all linked. Interface design and review, plus `afk`, which improves a project on a local branch while the owner is away. Seven skills set `disable-model-invocation: true`, so agents never start them on their own: `afk`, `break`, `explain-interface`, `interface-review`, `state-machine`, `upskill` and `variant`. Checked on 2026-12-17: Markdown and `agents/openai.yaml` files only, no scripts. `afk` runs `curl` to check routes and redirects, and `explain-interface` runs it to fetch a page's HTML and CSS when no browser is available. Only `afk` was read in full. It was already linked on the owner's Linux machine on 2026-12-04 at this commit, outside fleet. |
 
 ## 3. Install each pack
 
@@ -141,9 +142,10 @@ for t in ~/.claude/skills ~/.codex/skills ~/.hermes/skills/fleet; do
 done
 git -C ~/.fleet/packs/emilkowalski-skills rev-parse HEAD
 git -C ~/.fleet/packs/ui-ux-pro-max-skill rev-parse HEAD
+git -C ~/.fleet/packs/jakubkrehel-skills rev-parse HEAD
 ```
 
-No `BROKEN` lines, each agent folder that exists shows 22 pack links (15 plus 7), and both commits equal the table. More than 22 can mean an older install left links to skills that are now on the `skip` list. Report them to the owner and do not remove them yourself.
+No `BROKEN` lines, each agent folder that exists shows 38 pack links (15, 7 and 16), and all three commits equal the table. More than 38 can mean an older install left links to skills that are now on the `skip` list. Report them to the owner and do not remove them yourself.
 
 ## 5. Report to the owner
 
