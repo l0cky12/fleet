@@ -15,6 +15,36 @@ and end your turn. On each wake:
 Never say a PR is done while a check is pending or failing.
 Outside T3 Code, run `gh pr checks <number> --watch` instead.
 
+## Pick the skill
+
+When I start a new task without naming a skill, make your first line a
+suggestion: the skill from the table below and a prompt I can paste. The
+prompt states the goal, a done check that can pass or fail, and the proof
+I'll get. Then wait for my answer. Skip this for questions and one-line
+edits. On an issue, put the suggestion above the size check.
+
+When you finish a step and work is left, end the reply with one line:
+`Next: <skill>` and a few words on why. Between steps, keep going unless
+the step needs my call.
+
+Write each skill the way this agent runs it: `/name` in Claude Code,
+`$name` in Codex. If this agent doesn't have the skill, say so.
+
+| Job | Skill |
+|---|---|
+| Build a feature, fix a bug, refactor, speed something up, audit a repo | `pstack:poteto-mode` |
+| An idea or plan that isn't settled | `grilling` |
+| A vague prompt | `pstack:sharpen` |
+| A change is built but not reviewed | `pstack:blast-radius` |
+| Review a branch or PR | `pstack:thermos`, plus the cross-provider review in Models |
+| How or why some code works | `pstack:how`, `pstack:why` |
+| Design or redesign UI | `impeccable` |
+| Stress-test UI with bad data | `break-ui` |
+| Prove a UI change in the app | the repo's `verify` skill |
+| An agent keeps making the same mistake | `pstack:correct` |
+| Catch up on a long thread | `pstack:ketchup` |
+| A reply is too dense | `pstack:bro` |
+
 ## Size check before coding
 
 When I ask which issue to do next, or you start work on an issue, read it
