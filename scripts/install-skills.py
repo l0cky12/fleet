@@ -23,11 +23,15 @@ REPO = Path(__file__).resolve().parent.parent
 SKILLS = REPO / "skills"
 RULES = REPO / "rules" / "AGENTS.md"
 
-# Where each agent reads its global rules file. Claude is not here: its
-# ~/.claude/CLAUDE.md holds personal settings too, so it imports RULES instead.
+# Where each agent reads its global rules file. Claude Code is not here on
+# purpose: the owner wants no global CLAUDE.md, so remove_claude_rules() takes
+# out what Fleet used to put there.
 RULE_LINKS = {"codex": ".codex/AGENTS.md", "grok": ".grok/AGENTS.md"}
-CLAUDE_IMPORT = f"@{RULES}"
-CLAUDE_BLOCK = f"\n## Fleet rules\n\n{CLAUDE_IMPORT}\n"
+CLAUDE_SECTIONS = re.compile(
+    r"^## Code review\n+Review agent-authored changes with .*?(?=^#{1,2} |\Z)"
+    r"|^## Fleet rules\n+@[^\n]*rules[\\/]AGENTS\.md[ \t]*(?:\n+|\Z)"
+    r"|^## pstack models\n+@[^\n]*pstack-models\.md[ \t]*(?:\n+|\Z)",
+    re.MULTILINE | re.DOTALL)
 
 # Skills this repo used to ship. A --copy install left real folders for them,
 # which prune() cannot tell apart from the owner's own, so it backs them up
@@ -272,42 +276,52 @@ def claude_md() -> Path:
     return home() / ".claude" / "CLAUDE.md"
 
 
+def remove_claude_rules(runner: Runner) -> int:
+    """Take Fleet's sections out of ~/.claude/CLAUDE.md; delete it if only headings are left."""
+    path = claude_md()
+    if not path.is_file():
+        return 0
+    text = path.read_text(encoding="utf-8")
+    rest = CLAUDE_SECTIONS.sub("", text)
+    if rest == text:
+        return 0
+    empty = all(not l.strip() or l.startswith("#") for l in rest.splitlines())
+    backup = home() / ".fleet-backup" / runner.stamp / "claude" / path.name
+    runner.say(f"backup {path} -> {backup}")
+    runner.say(f"delete {path}" if empty else f"remove Fleet's sections from {path}")
+    if not runner.dry:
+        backup.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(path, backup)
+        if empty:
+            path.unlink()
+        else:
+            path.write_text(rest.rstrip() + "\n", encoding="utf-8")
+    return 1
+
+
 def install_rules(names: set, runner: Runner):
     counts: Counter = Counter()
     for agent, rel in RULE_LINKS.items():
         if agent in names:
             runner.place(agent, home() / rel, RULES, counts)
     if "claude" in names:
-        path = claude_md()
-        text = path.read_text() if path.exists() else ""
-        if CLAUDE_IMPORT in text.splitlines():
-            counts["unchanged"] += 1
-        else:
-            runner.say(f"add {CLAUDE_IMPORT} to {path}")
-            counts["linked"] += 1
-            if not runner.dry:
-                path.parent.mkdir(parents=True, exist_ok=True)
-                sep = "" if text.endswith("\n") or not text else "\n"
-                path.write_text(text + sep + CLAUDE_BLOCK)
+        counts["removed"] += remove_claude_rules(runner)
     print(f"rules: {counts['linked']} linked, {counts['replaced']} replaced, "
-          f"{counts['unchanged']} unchanged, {counts['skipped']} skipped")
+          f"{counts['unchanged']} unchanged, {counts['skipped']} skipped, "
+          f"{counts['removed']} removed")
 
 
-def uninstall_rules(names: set, dry: bool) -> str:
+def uninstall_rules(names: set, runner: Runner) -> str:
     removed = 0
     for agent, rel in RULE_LINKS.items():
         link = home() / rel
         if agent in names and link.is_symlink() and os.path.realpath(link) == str(RULES):
-            print(("[dry-run] " if dry else "") + f"unlink {link}")
-            if not dry:
+            runner.say(f"unlink {link}")
+            if not runner.dry:
                 link.unlink()
             removed += 1
-    path = claude_md()
-    if "claude" in names and path.exists() and CLAUDE_BLOCK in path.read_text():
-        print(("[dry-run] " if dry else "") + f"remove {CLAUDE_IMPORT} from {path}")
-        if not dry:
-            path.write_text(path.read_text().replace(CLAUDE_BLOCK, ""))
-        removed += 1
+    if "claude" in names:
+        removed += remove_claude_rules(runner)
     return f"rules: removed {removed}"
 
 
@@ -452,14 +466,14 @@ def main() -> int:
         return 1
 
     names = {t.name for t in selected}
+    runner = Runner(args)
     if args.uninstall:
         for t in selected:
             print(uninstall(t, args.dry_run))
-        print(uninstall_rules(names, args.dry_run))
+        print(uninstall_rules(names, runner))
         return 0
 
     manifest = load_manifest()
-    runner = Runner(args)
     for t in selected:
         if t.redundant(names):
             counts: Counter = Counter()

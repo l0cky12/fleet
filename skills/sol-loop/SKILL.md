@@ -14,9 +14,11 @@ immediately.
 
 ## Reviewer
 
-Use OpenAI's latest GPT Sol model (via `delegate_task` with `role: "review"` in
-T3 Code, or a native Sol subagent outside T3), unless the user names another
-model. One reviewer at a time; it must not start subagents.
+Use GPT-6.3 Astra (`gpt-6.3-astra`) at `medium` reasoning effort, unless the
+user names another model. In T3 Code, call `delegate_task` with `role: "review"`,
+provider `codex` and the `reasoningEffort` option set to `medium`; the default
+is `low`. Outside T3, use a native subagent on the same model and effort. One
+reviewer at a time; it must not start subagents.
 
 ## Budget
 
