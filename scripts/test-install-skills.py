@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check install-skills.py's Grok config step on throwaway home folders."""
+"""Check install-skills.py on throwaway home folders."""
 import argparse
 import importlib.util
 import os
@@ -297,6 +297,55 @@ class RedundantGrokTest(unittest.TestCase):
                  mock.patch("sys.argv", argv):
                 install_skills.main()
             self.assertFalse((grok / "gone").is_symlink())
+
+
+class ClaudeRulesTest(unittest.TestCase):
+    REVIEW = "## Code review\n\nReview agent-authored changes with thermos.\n\n- One rule.\n"
+    FLEET = "\n## Fleet rules\n\n@/home/me/fleet/rules/AGENTS.md\n"
+    PSTACK = "\n## pstack models\n\n@/home/me/.claude/pstack-models.md\n"
+    OWN = "\n## My lock\n\nNever remove this.\n\n- `a`: keep\n"
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.home = Path(self.tmp.name)
+        self.path = self.home / ".claude" / "CLAUDE.md"
+        self.path.parent.mkdir()
+        patch = mock.patch.object(install_skills, "home", return_value=self.home)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def run_step(self, text=None, dry=False):
+        if text is not None:
+            self.path.write_text(text)
+        args = argparse.Namespace(copy=False, force=False, dry_run=dry)
+        install_skills.install_rules({"claude"}, install_skills.Runner(args))
+
+    def backups(self):
+        return list((self.home / ".fleet-backup").glob("*/claude/CLAUDE.md"))
+
+    def test_deletes_a_file_with_only_fleet_text(self):
+        text = self.REVIEW + self.FLEET + self.PSTACK
+        self.run_step(text)
+        self.assertFalse(self.path.exists())
+        self.assertEqual([b.read_text() for b in self.backups()], [text])
+        self.run_step()
+        self.assertFalse(self.path.exists())
+
+    def test_keeps_the_owners_sections(self):
+        self.run_step("# Personal settings\n\n" + self.REVIEW + self.FLEET + self.OWN)
+        self.assertEqual(self.path.read_text(), "# Personal settings\n" + self.OWN)
+
+    def test_leaves_a_personal_file_alone(self):
+        self.run_step("## Code review\n\nMy own rules.\n" + self.OWN)
+        self.assertEqual(self.path.read_text(), "## Code review\n\nMy own rules.\n" + self.OWN)
+        self.assertEqual(self.backups(), [])
+
+    def test_dry_run_changes_nothing(self):
+        self.run_step(self.FLEET, dry=True)
+        self.assertEqual(self.path.read_text(), self.FLEET)
+        self.assertEqual(self.backups(), [])
+
 
 if __name__ == "__main__":
     unittest.main()

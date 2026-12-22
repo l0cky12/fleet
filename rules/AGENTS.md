@@ -1,7 +1,7 @@
 # Global agent rules
 
 `install-skills.py` links this file into Codex (`~/.codex/AGENTS.md`) and
-Grok (`~/.grok/AGENTS.md`), and imports it into `~/.claude/CLAUDE.md`.
+Grok (`~/.grok/AGENTS.md`). Claude Code doesn't load it.
 Edit it here, then `git pull` on each machine.
 
 ## Pull requests
