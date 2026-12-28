@@ -14,19 +14,39 @@ immediately.
 
 ## Reviewer
 
-Use GPT-6.3 Astra (`gpt-6.3-astra`) at `medium` reasoning effort, unless the
-user names another model. In T3 Code, call `delegate_task` with `role: "review"`,
-provider `codex` and the `reasoningEffort` option set to `medium`; the default
-is `low`. Outside T3, use a native subagent on the same model and effort. One
-reviewer at a time; it must not start subagents.
+Choose the reviewer once from the original chat's provider and keep it for
+every round. In T3 Code, check the parent provider in `orchestrator_capabilities`
+and pass the matching `target` to `delegate_task` with `role: "review"`.
+
+**Codex chat** — Claude Opus 5.6 at medium effort.
+
+```json
+{
+  "providerInstanceId": "claudeAgent",
+  "model": "claude-opus-5-6",
+  "options": { "effort": "medium" }
+}
+```
+
+**All other chats** — GPT-6.3 Astra at medium reasoning effort.
+
+```json
+{
+  "providerInstanceId": "codex",
+  "model": "gpt-6.3-astra",
+  "options": { "reasoningEffort": "medium" }
+}
+```
+
+Honor explicit user overrides for model or effort. Outside T3, use a native
+subagent with the selected model and effort. If the settings are unavailable,
+stop and report that without switching models. Run one reviewer at a time.
+The reviewer must not start subagents.
 
 ## Budget
 
-- Up to 3 rounds (up to 5 for security, auth, permissions, data loss, or
-
-  concurrency, or if the user asks).
+- At most 3 review rounds total, including the initial review. No exceptions.
 - Stop early if a round only has nits, or if your edits are only docs,
-
   comments, formatting, or deleting redundant tests.
 
 ## 1. Scope
@@ -76,7 +96,8 @@ from review changes, stop immediately and check with the user before doing more.
 
 ## 4. Follow-up rounds
 
-Run another round only if a blocker or `should` is still open, or if behavior
+After round 3, go straight to Finish. Otherwise, run another round only if
+a blocker or `should` is still open, or if behavior
 code changed after the last review.
 
 Send a fresh review task (or follow up the saved subagent) with the original
@@ -86,7 +107,8 @@ each old ID as `resolved` or `still open: <reason>`.
 
 ## 5. Finish
 
-- **Approved:** No open blockers or `should` items on the current diff.
+- **Approved:** The last review left no open blockers or `should` items, and
+  behavior code has not changed since that review.
 - **Stuck or out of rounds:** Summarize both sides in 2-3 lines each and let
 
   the user decide. Hitting the round limit is not approval.
