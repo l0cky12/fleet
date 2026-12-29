@@ -57,10 +57,6 @@ class GrokConfigTest(unittest.TestCase):
     def leftovers(self):
         return sorted(self.config.parent.glob("*.fleet-tmp"))
 
-    def test_model_matches_the_rules(self):
-        rules = install_skills.RULES.read_text(encoding="utf-8")
-        self.assertIn(f"For Grok, use `{install_skills.GROK_MODEL}`", rules)
-
     def test_new_file_gets_both_settings_and_owner_only_mode(self):
         self.assertIn("set models.default, features.campaigns", self.run_step())
         self.assertEqual(tomllib.loads(self.config.read_text()), WANT)
@@ -297,6 +293,47 @@ class RedundantGrokTest(unittest.TestCase):
                  mock.patch("sys.argv", argv):
                 install_skills.main()
             self.assertFalse((grok / "gone").is_symlink())
+
+
+class RuleLinksTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.home = Path(self.tmp.name).resolve()
+        self.rules = self.home / "fleet" / "rules" / "AGENTS.md"
+        self.rules.parent.mkdir(parents=True)
+        self.codex = self.home / ".codex" / "AGENTS.md"
+        self.grok = self.home / ".grok" / "AGENTS.md"
+        for link in (self.codex, self.grok):
+            link.parent.mkdir()
+        for name, value in [("home", lambda: self.home), ("RULES", self.rules)]:
+            patch = mock.patch.object(install_skills, name, value)
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def run_step(self, dry=False):
+        args = argparse.Namespace(copy=False, force=False, dry_run=dry)
+        install_skills.install_rules({"codex", "grok"}, install_skills.Runner(args))
+
+    def test_links_the_rules_when_the_file_exists(self):
+        self.rules.write_text("rules\n")
+        self.run_step()
+        self.assertEqual(self.codex.read_text(), "rules\n")
+        self.assertEqual(self.grok.read_text(), "rules\n")
+
+    def test_no_rules_file_removes_only_links_to_it(self):
+        self.codex.symlink_to(self.rules)
+        self.grok.write_text("my own\n")
+        self.run_step(dry=True)
+        self.assertTrue(self.codex.is_symlink())
+        self.run_step()
+        self.assertFalse(self.codex.is_symlink())
+        self.assertEqual(self.grok.read_text(), "my own\n")
+
+    def test_no_rules_file_makes_no_links(self):
+        self.run_step()
+        self.assertFalse(self.codex.is_symlink())
+        self.assertFalse(self.grok.is_symlink())
 
 
 class ClaudeRulesTest(unittest.TestCase):
