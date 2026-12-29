@@ -1,12 +1,11 @@
 # fleet
 
-This repo describes every machine on the tailnet except wazuh, and it holds the agent skills and global rules for those machines. Clone it on a new machine and run one command to get your skills into Claude Code, Codex, Grok, and Hermes.
+This repo describes every machine on the tailnet except wazuh, and it holds the agent skills for those machines. Clone it on a new machine and run one command to get your skills into Claude Code, Codex, Grok, and Hermes.
 
 | Folder | What's in it |
 |---|---|
 | [`machines/`](machines/README.md) | One page per machine, plus [`tailnet.md`](machines/tailnet.md), a generated table of every Tailscale device. |
 | [`skills/`](skills/README.md) | One folder per skill. [`skills/README.md`](skills/README.md) lists them. |
-| [`rules/`](rules/AGENTS.md) | Global rules every agent follows on every repo, such as waiting for a PR's checks to pass before calling it done. |
 | [`scripts/`](scripts) | The tools that build and deploy this repo. |
 
 ## Set up a new machine
@@ -30,17 +29,17 @@ Skills are symlinked into the repo, so `git pull` updates them everywhere. Each 
 | Grok | `~/.grok/skills` | nothing when Claude Code is present, because Grok already reads `~/.claude/skills` |
 | Hermes | `~/.hermes/skills/fleet` | custom skills that aren't already there |
 
-The installer also sets up [`rules/AGENTS.md`](rules/AGENTS.md) as the global rules for Codex and Grok:
+Fleet has no global agent rules right now. To add some, write them in `rules/AGENTS.md`, commit, then `git pull` and run `python3 scripts/install-skills.py` on each machine:
 
-| Agent | How it gets the rules |
+| Agent | What the installer does |
 |---|---|
-| Claude Code | It doesn't. The installer removes the sections Fleet used to put in `~/.claude/CLAUDE.md`, and deletes the file if nothing else is in it. It saves a copy in `~/.fleet-backup/` first. |
-| Codex | `~/.codex/AGENTS.md` links to it |
-| Grok | `~/.grok/AGENTS.md` links to it |
+| Codex | Links `~/.codex/AGENTS.md` to `rules/AGENTS.md`, or removes that link if the file doesn't exist |
+| Grok | Does the same with `~/.grok/AGENTS.md` |
+| Claude Code | Never links the rules. It removes the sections Fleet used to put in `~/.claude/CLAUDE.md`, and deletes the file if nothing else is in it. It saves a copy in `~/.fleet-backup/` first. |
 
-Edit the rules in this repo, commit, and `git pull` on each machine. Don't put repo-specific rules here; those go in that repo's own `AGENTS.md`.
+Don't put repo-specific rules here; those go in that repo's own `AGENTS.md`.
 
-A rule can't change which model Grok runs, so the installer also sets two lines in `~/.grok/config.toml`: `models.default` to the Grok model the rules name, and `features.campaigns = false`. Grok's server sent a campaign that made grok-4.7 the default, and a campaign outranks `config.toml`, so campaigns have to be off for the pin to hold. The installer changes only those two lines, backs up the old file to `~/.fleet-backup/`, and skips the file if it can't make the change safely. The model comes from `GROK_MODEL` in `scripts/install-skills.py`. When the rules change model, change it there too; `scripts/test-install-skills.py` fails until both match. The weekly sync puts the two lines back if they change. To try another model for one session, run `grok -m <model>`.
+The installer also sets two lines in `~/.grok/config.toml`: `models.default` to `grok-4.6`, and `features.campaigns = false`. Grok's server sent a campaign that made grok-4.7 the default, and a campaign outranks `config.toml`, so campaigns have to be off for the pin to hold. The installer changes only those two lines, backs up the old file to `~/.fleet-backup/`, and skips the file if it can't make the change safely. The model comes from `GROK_MODEL` in `scripts/install-skills.py`. To change the model, change it there. The weekly sync puts the two lines back if they change. To try another model for one session, run `grok -m <model>`.
 
 Flags: `--agents claude,codex` limits targets, `--copy` copies instead of linking (use it on Windows), and `--force` backs up a conflicting real folder to `~/.fleet-backup/`. `--uninstall` removes the links this script made and Fleet's old sections in `~/.claude/CLAUDE.md`. It leaves the two Grok config lines in place.
 

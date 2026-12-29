@@ -23,7 +23,8 @@ REPO = Path(__file__).resolve().parent.parent
 SKILLS = REPO / "skills"
 RULES = REPO / "rules" / "AGENTS.md"
 
-# Where each agent reads its global rules file. Claude Code is not here on
+# Where each agent reads its global rules file. RULES may not exist: then
+# install_rules() removes the links instead of making them. Claude Code is not here on
 # purpose: the owner wants no global CLAUDE.md, so remove_claude_rules() takes
 # out what Fleet used to put there.
 RULE_LINKS = {"codex": ".codex/AGENTS.md", "grok": ".grok/AGENTS.md"}
@@ -47,8 +48,7 @@ def retired() -> frozenset:
 PRECEDENCE = ["custom", "mattpocock-skills", "council", "codex-loose"]
 
 # A server campaign ("grok-4.7-launch") set models.default above config.toml,
-# so pinning the model also needs campaigns off. GROK_MODEL must match the
-# model rules/AGENTS.md names; scripts/test-install-skills.py checks that.
+# so pinning the model also needs campaigns off.
 GROK_MODEL = "grok-4.6"
 GROK_SETTINGS = [("models", "default", GROK_MODEL), ("features", "campaigns", False)]
 
@@ -299,19 +299,7 @@ def remove_claude_rules(runner: Runner) -> int:
     return 1
 
 
-def install_rules(names: set, runner: Runner):
-    counts: Counter = Counter()
-    for agent, rel in RULE_LINKS.items():
-        if agent in names:
-            runner.place(agent, home() / rel, RULES, counts)
-    if "claude" in names:
-        counts["removed"] += remove_claude_rules(runner)
-    print(f"rules: {counts['linked']} linked, {counts['replaced']} replaced, "
-          f"{counts['unchanged']} unchanged, {counts['skipped']} skipped, "
-          f"{counts['removed']} removed")
-
-
-def uninstall_rules(names: set, runner: Runner) -> str:
+def unlink_rules(names: set, runner: Runner) -> int:
     removed = 0
     for agent, rel in RULE_LINKS.items():
         link = home() / rel
@@ -320,6 +308,26 @@ def uninstall_rules(names: set, runner: Runner) -> str:
             if not runner.dry:
                 link.unlink()
             removed += 1
+    return removed
+
+
+def install_rules(names: set, runner: Runner):
+    counts: Counter = Counter()
+    if RULES.is_file():
+        for agent, rel in RULE_LINKS.items():
+            if agent in names:
+                runner.place(agent, home() / rel, RULES, counts)
+    else:
+        counts["removed"] += unlink_rules(names, runner)
+    if "claude" in names:
+        counts["removed"] += remove_claude_rules(runner)
+    print(f"rules: {counts['linked']} linked, {counts['replaced']} replaced, "
+          f"{counts['unchanged']} unchanged, {counts['skipped']} skipped, "
+          f"{counts['removed']} removed")
+
+
+def uninstall_rules(names: set, runner: Runner) -> str:
+    removed = unlink_rules(names, runner)
     if "claude" in names:
         removed += remove_claude_rules(runner)
     return f"rules: removed {removed}"

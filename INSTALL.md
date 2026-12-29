@@ -4,7 +4,7 @@ This file is for an AI agent. Read all of it, then follow it in order. If a step
 
 ## What you are setting up
 
-1. Fleet's own skills and global rules, with `scripts/install-skills.py`.
+1. Fleet's own skills, with `scripts/install-skills.py`.
 2. The third-party skill packs in the table below. Each is pinned to one commit and fetched from its upstream repo. Fleet does not hold copies of them.
 3. Impeccable, a design skill, pinned to one npm version (section 3b).
 4. pstack, installed as a native plugin in Claude Code, Codex and Grok (section 3c).
