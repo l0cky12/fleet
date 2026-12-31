@@ -1,0 +1,1 @@
+Check the active workspace and sandbox. Read required project instructions. Use available tools within permissions. Preserve user edits and keep test results tied to the checkout that produced them. A disabled implicit invocation policy requires an explicit skill request.

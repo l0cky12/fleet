@@ -4,7 +4,7 @@ Each folder here is one skill. `grill-me` and `grilling` are copied from [mattpo
 
 Fleet provides 14 short workflows and 24 engineering principles inspired by [pstack](https://github.com/michael-denyer/pstack-claude) ([MIT](LICENSE)). Use the plain names below for Fleet versions. The full plugin workflows, including `poteto-mode`, `thermos`, `unslop`, `babysit` and `fix-ci`, remain available through the pstack plugin. INSTALL.md section 3c installs it. The Fleet setup skill requires the native plugin to apply settings. Installing Fleet does not activate routing.
 
-Principles come from [pstack 1.0.4](https://github.com/michael-denyer/pstack-claude/tree/eeeed4acaf1d6b6cf4680b48c3d1510f659b8a68/plugins/pstack/skills) under the [MIT license](LICENSE). Fleet's context guidance uses targeted reads without automatic delegation. Poteto mode reads only the relevant principles.
+Principles come from [pstack 1.0.4](https://github.com/michael-denyer/pstack-claude/tree/eeeed4acaf1d6b6cf4680b48c3d1510f659b8a68/plugins/pstack/skills) under the [MIT license](LICENSE). Fleet's context guidance uses targeted reads without automatic delegation. [Liam Mode](liam-mode/SKILL.md) replaces the Fleet poteto-mode shortcut and reads only the relevant principles.
 
 - `manifest.json` is the machine-readable list that `scripts/install-skills.py` reads.
 
@@ -30,7 +30,7 @@ Principles come from [pstack 1.0.4](https://github.com/michael-denyer/pstack-cla
 | [`no-prose`](no-prose/SKILL.md) | pstack-claude | engineering | Use when asked to reduce agent instructions or replace prose with checks. |
 | [`babysit`](babysit/SKILL.md) | pstack-claude | engineering | Use when asked to shepherd an open PR through checks and review. |
 | [`show-me-your-work`](show-me-your-work/SKILL.md) | pstack-claude | engineering | Use when asked for a decision log during extended work. |
-| [`poteto-mode`](poteto-mode/SKILL.md) | pstack-claude | engineering | Use when explicitly asked for Fleet poteto mode. |
+| [`liam-mode`](liam-mode/SKILL.md) | fleet | engineering | Use only when Liam Mode is requested. Choose a focused workflow and verify the outcome. |
 | [`setup-pstack`](setup-pstack/SKILL.md) | pstack-claude | engineering | Use when explicitly asked to configure pstack model roles or session routing. |
 | [`principle-attack-the-premise`](principle-attack-the-premise/SKILL.md) | pstack-claude | engineering | Apply when two or more fixes that share one premise have failed the same gate. Write the premise down and test it directly before you write another fix that assumes it. |
 | [`principle-boundary-discipline`](principle-boundary-discipline/SKILL.md) | pstack-claude | engineering | Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions. |

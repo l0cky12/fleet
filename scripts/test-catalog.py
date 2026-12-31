@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check that the manifest and skills/README.md match the skill folders."""
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -21,6 +22,15 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(sorted(n for n in set(names) if names.count(n) > 1), [], "skills listed twice")
         self.assertEqual(sorted(folders() - set(names)), [], "skill folders missing from manifest.json")
         self.assertEqual(sorted(set(names) - folders()), [], "manifest entries with no skill folder")
+
+    def test_liam_mode_resources_are_reachable(self):
+        root = SKILLS / "liam-mode"
+        targets = re.findall(r"\]\(([^)]+)\)", read("liam-mode/SKILL.md"))
+        resources = {str(p.relative_to(root)) for p in root.glob("*/*.md")}
+        self.assertTrue(resources)
+        self.assertEqual(set(targets), resources)
+        for path in resources:
+            self.assertTrue((root / path).read_text(encoding="utf-8").strip())
 
     def test_readme_lists_every_manifest_skill(self):
         manifest = json.loads(read("manifest.json"))

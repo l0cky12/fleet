@@ -144,12 +144,12 @@
     "path": "show-me-your-work"
   },
   {
-    "name": "poteto-mode",
+    "name": "liam-mode",
     "kind": "custom",
-    "pack": "pstack-claude",
+    "pack": "fleet",
     "category": "engineering",
-    "description": "Use when explicitly asked for Fleet poteto mode.",
-    "path": "poteto-mode"
+    "description": "Use only when Liam Mode is requested. Choose a focused workflow and verify the outcome.",
+    "path": "liam-mode"
   },
   {
     "name": "setup-pstack",
