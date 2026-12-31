@@ -31,12 +31,14 @@ python3 scripts/install-skills.py --plugins
 
 On Windows add `--copy` to both `install-skills.py` lines.
 
+The installer also moves links to retired pack skills (`RETIRED_PACK_SKILLS`) out of every agent's skills folder into `~/.fleet-backup/`. With `--plugins` it turns off the Claude Code plugins in `RETIRED_PLUGINS`.
+
 ## 2. The packs
 
 | Pack | Repo | Commit | Skills inside | License | Notes |
 | --- | --- | --- | --- | --- | --- |
-| emilkowalski-skills | https://github.com/emilkowalski/skills | f2a50de0df80919bea4a498af1c7d2b38bce5ebf | skills/* | MIT | 21 skills, 15 linked. UI and animation. Read in full on 2026-12-03: instructions plus one Playwright script, no network calls. On 2026-12-11 the owner put 6 unused skills on the `skip` list in section 3: `animation-vocabulary`, `ask-emil`, `ask-sonner`, `fix-layout-shift`, `mobile-native` and `write-swift`. The Playwright script is in `fix-layout-shift`, so no linked skill has a script. |
-| ui-ux-pro-max-skill | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill | eceaaca451febd5d6928f7edde90809ad20d7831 | .claude/skills/* | MIT | 7 skills. Review skipped by the owner on 2026-12-03, only partly read. Its `design` skill has scripts that call image APIs when `GEMINI_API_KEY`, `MUAPI_API_KEY` or `UBERLLM_API_KEY` is set, and they read keys from `~/.claude/skills/.env`. `ui-styling/scripts/shadcn_add.py` runs `npx`. Take only `.claude/skills/*`: the repo also keeps copies of the same data in `src/` and `cli/`. |
+| emilkowalski-skills | https://github.com/emilkowalski/skills | f2a50de0df80919bea4a498af1c7d2b38bce5ebf | skills/* | MIT | 21 skills, 5 linked. UI and animation. Read in full on 2026-12-03: instructions plus one Playwright script, no network calls. On 2026-12-11 the owner put 6 unused skills on the `skip` list in section 3: `animation-vocabulary`, `ask-emil`, `ask-sonner`, `fix-layout-shift`, `mobile-native` and `write-swift`. On 2026-12-30 the owner added 10 animation skills to it: `animate`, `animate-expo`, `animation-performance`, `apple-design`, `choreograph`, `emil-design-eng`, `find-animation-opportunities`, `gestures`, `improve-animations` and `remove-animations`. The Playwright script is in `fix-layout-shift`, so no linked skill has a script. |
+| ui-ux-pro-max-skill | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill | eceaaca451febd5d6928f7edde90809ad20d7831 | .claude/skills/* | MIT | 7 skills, none linked: the owner put all of them on the `skip` list on 2026-12-30. Review skipped by the owner on 2026-12-03, only partly read. Its `design` skill has scripts that call image APIs when `GEMINI_API_KEY`, `MUAPI_API_KEY` or `UBERLLM_API_KEY` is set, and they read keys from `~/.claude/skills/.env`. `ui-styling/scripts/shadcn_add.py` runs `npx`. Take only `.claude/skills/*`: the repo also keeps copies of the same data in `src/` and `cli/`. |
 | jakubkrehel-skills | https://github.com/jakubkrehel/skills | 672ae44ace6aaed65b86cbb1e2fd6fbea0e79578 | skills/* | MIT | 16 skills, all linked. Interface design and review, plus `afk`, which improves a project on a local branch while the owner is away. Seven skills set `disable-model-invocation: true`, so agents never start them on their own: `afk`, `break`, `explain-interface`, `interface-review`, `state-machine`, `upskill` and `variant`. Checked on 2026-12-17: Markdown and `agents/openai.yaml` files only, no scripts. `afk` runs `curl` to check routes and redirects, and `explain-interface` runs it to fetch a page's HTML and CSS when no browser is available. Only `afk` was read in full. It was already linked on the owner's Linux machine on 2026-12-04 at this commit, outside fleet. |
 
 ## 3. Install each pack
@@ -46,7 +48,7 @@ Define this function, then call it once per row of the table: `install_pack <Pac
 ```bash
 install_pack() { # name repo commit glob
   local name=$1 repo=$2 sha=$3 glob=$4 dir="$HOME/.fleet/packs/$1" agents=() s t n
-  local skip=" emilkowalski-skills/animation-vocabulary emilkowalski-skills/ask-emil emilkowalski-skills/ask-sonner emilkowalski-skills/fix-layout-shift emilkowalski-skills/mobile-native emilkowalski-skills/write-swift " # owner only: pack/skill pairs never linked
+  local skip=" emilkowalski-skills/animation-vocabulary emilkowalski-skills/ask-emil emilkowalski-skills/ask-sonner emilkowalski-skills/fix-layout-shift emilkowalski-skills/mobile-native emilkowalski-skills/write-swift emilkowalski-skills/animate emilkowalski-skills/animate-expo emilkowalski-skills/animation-performance emilkowalski-skills/apple-design emilkowalski-skills/choreograph emilkowalski-skills/emil-design-eng emilkowalski-skills/find-animation-opportunities emilkowalski-skills/gestures emilkowalski-skills/improve-animations emilkowalski-skills/remove-animations ui-ux-pro-max-skill/banner-design ui-ux-pro-max-skill/brand ui-ux-pro-max-skill/design ui-ux-pro-max-skill/design-system ui-ux-pro-max-skill/slides ui-ux-pro-max-skill/ui-styling ui-ux-pro-max-skill/ui-ux-pro-max " # owner only: pack/skill pairs never linked
   [ -d "$HOME/.claude" ] && agents+=("$HOME/.claude/skills")
   [ -d "$HOME/.codex" ] && agents+=("$HOME/.codex/skills")
   [ -d "$HOME/.hermes" ] && agents+=("$HOME/.hermes/skills/fleet")
@@ -145,7 +147,7 @@ git -C ~/.fleet/packs/ui-ux-pro-max-skill rev-parse HEAD
 git -C ~/.fleet/packs/jakubkrehel-skills rev-parse HEAD
 ```
 
-No `BROKEN` lines, each agent folder that exists shows 38 pack links (15, 7 and 16), and all three commits equal the table. More than 38 can mean an older install left links to skills that are now on the `skip` list. Report them to the owner and do not remove them yourself.
+No `BROKEN` lines, each agent folder that exists shows 21 pack links (5, 0 and 16), and all three commits equal the table. More than 38 can mean an older install left links to skills that are now on the `skip` list. Report them to the owner and do not remove them yourself.
 
 ## 5. Report to the owner
 

@@ -16,7 +16,7 @@ Tell an agent: "Read ~/fleet/INSTALL.md and follow it." It installs fleet's skil
 git clone git@github.com:l0cky12/fleet.git ~/fleet
 cd ~/fleet
 python3 scripts/install-skills.py --dry-run     # preview
-python3 scripts/install-skills.py --plugins     # link skills, install the Matt Pocock plugin
+python3 scripts/install-skills.py --plugins     # link skills, turn off retired plugins
 bash scripts/host-facts.sh                      # paste into machines/<host>.md
 ```
 
@@ -24,7 +24,7 @@ Skills are symlinked into the repo, so `git pull` updates them everywhere. Each 
 
 | Agent | Skills dir | Gets |
 |---|---|---|
-| Claude Code | `~/.claude/skills` | custom skills and council. Matt Pocock comes in as a plugin (`--plugins`). |
+| Claude Code | `~/.claude/skills` | custom skills, council, `grill-me` and `grilling`. |
 | Codex | `~/.codex/skills` | custom skills and every vendor pack |
 | Grok | `~/.grok/skills` | nothing when Claude Code is present, because Grok already reads `~/.claude/skills` |
 | Hermes | `~/.hermes/skills/fleet` | custom skills that aren't already there |
