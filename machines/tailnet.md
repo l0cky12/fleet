@@ -1,11 +1,11 @@
 # Tailnet snapshot
 
-Generated 2026-11-07 22:45 UTC by `scripts/tailnet-snapshot.py` (admin API). Rerun it to refresh.
+Generated 2026-11-07 22:45 UTC by `scripts/tailnet-snapshot.py` (admin API). Rerun it to refresh. The galileo row was added by hand on 2026-12-31 because the admin API key expired, so its distro and client are blank, and hubble was removed.
 
 | Host | Tailscale IP | OS | Distro | Client | Online | Last seen | Key expires | Routes |
 |---|---|---|---|---|---|---|---|---|
 | [hermes](hermes.md) | 100.100.64.121 | linux | debian 13.7 | 1.104.1 | yes | 2026-11-07 22:45 | 2027-03-11 |  |
-| [hubble](hubble.md) | 100.119.13.105 | linux | debian 13.7 | 1.104.2 | yes | 2026-11-07 22:45 | 2027-04-20 |  |
+| [galileo](galileo.md) | 100.79.26.107 | linux |  |  | yes | 2026-12-31 | 2027-06-29 |  |
 | iphone-15-plus-1 | 100.106.243.70 | iOS |  | 1.104.4 | yes | 2026-11-07 22:45 | 2027-02-17 |  |
 | [kelper](kelper.md) | 100.71.65.102 | linux | Arch Linux | 1.104.4 | yes | 2026-11-07 22:45 | 2027-03-09 |  |
 | [p-5960-3999](p-5960-3999.md) | 100.91.180.4 | windows |  | 1.104.2 | yes | 2026-11-07 22:45 | 2027-04-13 |  |
