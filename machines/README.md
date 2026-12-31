@@ -5,7 +5,7 @@ Every device on the `tail36fb9.ts.net` tailnet except wazuh, which this repo lea
 | Machine | What it is | Page |
 |---|---|---|
 | hermes | Proxmox LXC on the 10.2.1.0/24 LAN. Runs Hermes Agent, Claude Code, Codex, Grok, T3 Code. Source of the custom skills. | [hermes.md](hermes.md) |
-| hubble | Debian 13 box on the 10.2.1.0/24 LAN | [hubble.md](hubble.md) |
+| galileo | Linux box on the 10.2.1.0/24 LAN | [galileo.md](galileo.md) |
 | kelper | Arch Linux box on the 192.168.1.0/24 LAN | [kelper.md](kelper.md) |
 | p-5960-3999 | "The 3999", a Windows machine | [p-5960-3999.md](p-5960-3999.md) |
 | tycho | Arch Linux, runs the Hermes desktop app. Assumed to be the laptop. | [tycho.md](tycho.md) |
@@ -24,6 +24,6 @@ Every device on the `tail36fb9.ts.net` tailnet except wazuh, which this repo lea
 
 1. Join it to the tailnet.
 2. Clone this repo and run `bash scripts/host-facts.sh` (or `scripts\host-facts.ps1` on Windows).
-3. Create `machines/<host>.md` from the output, using `hubble.md` as the template.
+3. Create `machines/<host>.md` from the output, using `galileo.md` as the template.
 4. Run `python3 scripts/install-skills.py --plugins` to deploy skills.
 5. From hermes, run `python3 scripts/tailnet-snapshot.py` and commit.
