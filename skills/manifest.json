@@ -46,5 +46,53 @@
     "category": "engineering",
     "description": "Use when the user says \"sol loop\".",
     "path": "sol-loop"
+  },
+  {
+    "name": "blast-radius",
+    "kind": "custom",
+    "pack": "fleet",
+    "category": "engineering",
+    "description": "Use when asked what a change could break or who depends on it.",
+    "path": "blast-radius"
+  },
+  {
+    "name": "correct",
+    "kind": "custom",
+    "pack": "fleet",
+    "category": "engineering",
+    "description": "Use when asked to prevent a recurring mistake in a project.",
+    "path": "correct"
+  },
+  {
+    "name": "ketchup",
+    "kind": "custom",
+    "pack": "fleet",
+    "category": "productivity",
+    "description": "Use when asked for ketchup or a quick catch-up on this thread.",
+    "path": "ketchup"
+  },
+  {
+    "name": "create-verification-skill",
+    "kind": "custom",
+    "pack": "fleet",
+    "category": "engineering",
+    "description": "Use when asked to create a reusable project skill for testing real user workflows.",
+    "path": "create-verification-skill"
+  },
+  {
+    "name": "benchmark-checklist",
+    "kind": "custom",
+    "pack": "fleet",
+    "category": "engineering",
+    "description": "Use when asked to benchmark a change or verify a performance claim.",
+    "path": "benchmark-checklist"
+  },
+  {
+    "name": "engineering",
+    "kind": "custom",
+    "pack": "fleet",
+    "category": "engineering",
+    "description": "Use when asked for a focused engineering pass on a change.",
+    "path": "engineering"
   }
 ]

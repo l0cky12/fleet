@@ -5,12 +5,8 @@ architect
 arena
 automate-me
 babysit
-benchmark-checklist
-blast-radius
 bro
-correct
 create-formal-verification-skill
-create-verification-skill
 deslop
 figure-it-out
 fix-ci
@@ -19,7 +15,6 @@ get-pr-comments
 how
 interrogate
 in-your-own-words
-ketchup
 ketchup-video
 locky-help
 locky-mode
