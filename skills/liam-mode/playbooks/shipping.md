@@ -1,6 +1,6 @@
 # Land verified PRs
 
-Landing needs Liam's explicit authority. Confirm each landing before starting the next.
+Landing needs the owner's explicit authority. Confirm each landing before starting the next.
 
 1. Capture the chain bottom to top: head and base branches and SHAs, destination repo and branch. Leave unrelated PRs alone. Inspect pending merge requests on entry and cancel any lacking the gates below.
 2. Verify each PR independently. A reviewer who did not write the code runs the change as a user would, parent against head, and records PASS, PASS+NOTES or FAIL with head SHA, base SHA and patch-id of the diff. Green CI and bot approval are not verdicts.

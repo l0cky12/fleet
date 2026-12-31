@@ -2,13 +2,13 @@
 
 Each folder here is one skill. `grill-me` and `grilling` are copied from [mattpocock/skills](https://github.com/mattpocock/skills). `council` comes from [fhlkfds/ai-skills](https://github.com/fhlkfds/ai-skills/tree/main/skills/council) (adapted from Theo Browne's [tstack](https://github.com/t3dotgg/tstack)) and runs three members: the newest Claude Opus, GPT Sol and GPT Astra. `teach-visual` is adapted from the [pstack-claude](https://github.com/michael-denyer/pstack-claude/blob/main/plugins/pstack/skills/teach/SKILL.md) `teach` skill, under the pstack [MIT license](LICENSE). `audit-agent-text` and `sol-loop` were written for Fleet. The copied skills are MIT, and each folder or its header names its license.
 
-Fleet provides short workflows, the full Liam Mode workflow and 24 engineering principles inspired by [pstack](https://github.com/michael-denyer/pstack-claude) ([MIT](LICENSE)). Use the plain names below for Fleet versions. The full plugin workflows, including `poteto-mode`, `thermos`, `unslop`, `babysit` and `fix-ci`, remain available through the pstack plugin. INSTALL.md section 3c installs it. `setup-pstack` requires the native plugin to apply settings. `setup-liam-mode` does not. Installing Fleet does not activate routing.
+Fleet provides short workflows, the full Liam Mode workflow and 24 engineering principles inspired by [pstack](https://github.com/michael-denyer/pstack-claude) ([MIT](LICENSE)). Use the plain names below for Fleet versions. The full plugin workflows, including `poteto-mode`, `thermos`, `babysit` and `fix-ci`, remain available through the pstack plugin. Fleet's `unslop`, `deslop`, `technical-writing` and `architect` are copies of pstack 0.9.188, and `swarm`, `arena` and `interrogate` are rewrites for T3 Code delegation, so Liam Mode no longer needs the plugin for its core skills. INSTALL.md section 3c installs it. `setup-pstack` requires the native plugin to apply settings. `setup-liam-mode` does not. Installing Fleet does not activate routing.
 
 Principles come from [pstack 1.0.4](https://github.com/michael-denyer/pstack-claude/tree/eeeed4acaf1d6b6cf4680b48c3d1510f659b8a68/plugins/pstack/skills) under the [MIT license](LICENSE). Fleet's context guidance uses targeted reads without automatic delegation. [Liam Mode](liam-mode/SKILL.md) replaces the Fleet poteto-mode shortcut and reads only the relevant principles.
 
 - `manifest.json` is the machine-readable list that `scripts/install-skills.py` reads.
 
-## Skills (45)
+## Skills (52)
 
 | Skill | Source | Category | What it does |
 |---|---|---|---|
@@ -33,6 +33,13 @@ Principles come from [pstack 1.0.4](https://github.com/michael-denyer/pstack-cla
 | [`liam-mode`](liam-mode/SKILL.md) | fleet | engineering | Use only when Liam Mode is requested. Choose a focused workflow and verify the outcome. |
 | [`setup-liam-mode`](setup-liam-mode/SKILL.md) | fleet | engineering | Use when asked to view or customize Liam Mode's models, effort levels, review gates or validation share. |
 | [`setup-pstack`](setup-pstack/SKILL.md) | pstack-claude | engineering | Use when explicitly asked to configure pstack model roles or session routing. |
+| [`unslop`](unslop/SKILL.md) | pstack-claude | engineering | Cut AI tells from any writing. |
+| [`deslop`](deslop/SKILL.md) | pstack-claude | engineering | Remove AI-generated code slop and clean up code style. |
+| [`technical-writing`](technical-writing/SKILL.md) | pstack-claude | engineering | Layered technical-writing standard for docs, PR descriptions and commit messages. |
+| [`architect`](architect/SKILL.md) | pstack-claude | engineering | Sketch types, signatures and module structure before code, then keep the sketch honest as implementation fills in. |
+| [`swarm`](swarm/SKILL.md) | fleet | engineering | Fan out N parallel helpers, wait for all of them, and return one report. Use for 'swarm this'. |
+| [`arena`](arena/SKILL.md) | fleet | engineering | Run N parallel candidates at the same task, pick a base and graft the best parts of the rest. Use for 'arena this'. |
+| [`interrogate`](interrogate/SKILL.md) | fleet | engineering | Adversaries try to break a change or design, and only findings proven by a run survive. Use for 'interrogate' or 'adversarial review'. |
 | [`principle-attack-the-premise`](principle-attack-the-premise/SKILL.md) | pstack-claude | engineering | Apply when two or more fixes that share one premise have failed the same gate. Write the premise down and test it directly before you write another fix that assumes it. |
 | [`principle-boundary-discipline`](principle-boundary-discipline/SKILL.md) | pstack-claude | engineering | Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions. |
 | [`principle-build-the-lever`](principle-build-the-lever/SKILL.md) | pstack-claude | engineering | Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks. Build the tool that does it or proves it (codemod, script, generator, or a skill your subagents follow) instead of working by hand. The tool is the artifact a reviewer can rerun. |

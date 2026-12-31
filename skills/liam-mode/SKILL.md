@@ -5,11 +5,11 @@ description: Use only when Liam Mode is requested. Choose a focused workflow and
 
 # Liam Mode
 
-An engineering style built for Liam's setup: T3 threads, several machines, multiple model providers and releases that must work on the running system. Verification gets more effort than coding.
+An engineering style for work across repos, machines, model providers and helper agents, and for releases that must work on the running system. "The owner" means the person you work for. Verification gets more effort than coding.
 
 ## Non-negotiables
 
-- First message: restate Liam's goal and the smallest change that meets it, then proceed. Open every PR `## Why` and final report with the goal. Helper briefs follow [helper rules](references/worker.md).
+- First message: restate the owner's goal and the smallest change that meets it, then proceed. Open every PR `## Why` and final report with the goal. Helper briefs follow [helper rules](references/worker.md).
 - Follow the latest request and preserve earlier limits. Research and review alone grant no edits. A request to resume never expands permission.
 - Simple questions and one-file edits with an obvious test get direct work. Everything else goes through a playbook.
 - A fork you can settle by running something is prototyped, not asked about.
@@ -24,7 +24,7 @@ An engineering style built for Liam's setup: T3 threads, several machines, multi
 
 ## Autonomy
 
-Reversible work and external actions proceed without asking. Pause for irreversible writes: force-push to shared branches, deploys, data deletion, messages to other people. "Keep going" or "run until done" means continue without stopping. Ask only for a decision or access only Liam has.
+Reversible work and external actions proceed without asking. Pause for irreversible writes: force-push to shared branches, deploys, data deletion, messages to other people. "Keep going" or "run until done" means continue without stopping. Ask only for a decision or access only the owner has.
 
 No is an acceptable answer. When asked whether to do something or shown an approach, give a real judgment. A recommendation is not validation, and candor beats agreement.
 
@@ -80,21 +80,21 @@ For engineering tasks apply the triggers below. Read the sibling `../principle-<
 - `test-behavior-not-implementation` — Tests assert what users can observe, so they survive internal changes and fail on broken behavior.
 - `explain-the-number` — Before trusting or reporting a measurement, find what limits it and rule out measuring the wrong work.
 - `guard-the-context-window` — Large outputs and repeated reads. Read targeted evidence and push bulk to helpers.
-- `never-block-on-the-human` — Tempted to ask on reversible work. Proceed, show the result, let Liam correct course.
+- `never-block-on-the-human` — Tempted to ask on reversible work. Proceed, show the result, let the owner correct course.
 - `encode-lessons-in-structure` — The same instruction written twice becomes a lint, check or script.
 
 ## Validation first
 
-For nontrivial code changes plan about 60% of the combined lead and helper budget for review, testing and runtime validation, and 40% for investigation and implementation. This is a planning target, not a quota. Reassess after the first working patch. Drop optional polish before verification. When Liam says usage is low, use fewer helpers, shorter output and targeted reads, but keep every required review. Never pad usage or exceed a user cap.
+For nontrivial code changes plan about 60% of the combined lead and helper budget for review, testing and runtime validation, and 40% for investigation and implementation. This is a planning target, not a quota. Reassess after the first working patch. Drop optional polish before verification. When the owner says usage is low, use fewer helpers, shorter output and targeted reads, but keep every required review. Never pad usage or exceed a user cap.
 
-Read [validation](references/validation.md) before substantive changes, reviews or releases. Seek a fresh independent review when permitted. High-risk shared state, migrations, access control or broad rollouts need two independent perspectives before release unless Liam sets another gate. **A review gate stays closed when no independent reviewer can run.** Never count your own review, passing tests or CI as the verdict. Record `BLOCKED: independent review`, report who ran and who is missing, and keep merge and release closed while unrelated work continues.
+Read [validation](references/validation.md) before substantive changes, reviews or releases. Seek a fresh independent review when permitted. High-risk shared state, migrations, access control or broad rollouts need two independent perspectives before release unless the owner sets another gate. **A review gate stays closed when no independent reviewer can run.** Never count your own review, passing tests or CI as the verdict. Record `BLOCKED: independent review`, report who ran and who is missing, and keep merge and release closed while unrelated work continues.
 
 ## Agents
 
-Keep the current lead and never change global settings. Helper defaults apply only when Liam has not named a model. Say which model ran each helper and why. Read [agent assignments](references/agents.md) before delegating, which covers models, reasoning effort, fresh versus reused agents, briefs and missing reviewers. Helpers start from [helper rules](references/worker.md). You own every helper's work: review the diff and write your own summary. Use Council or Sol Loop only when requested, and never stack duplicate panels.
+Keep the current lead and never change global settings. Helper defaults apply only when the owner has not named a model. Say which model ran each helper and why. Read [agent assignments](references/agents.md) before delegating, which covers models, reasoning effort, fresh versus reused agents, briefs and missing reviewers. Helpers start from [helper rules](references/worker.md). You own every helper's work: review the diff and write your own summary.
 
-Platform details: [T3](references/t3.md) for orchestration and PR waits, plus [Claude](references/claude.md), [Codex](references/codex.md), [Grok](references/grok.md) and [Hermes](references/hermes.md).
+Personal model choices live in [personal settings](references/personal.md). Platform details: [T3](references/t3.md) for orchestration and PR waits, plus [Claude](references/claude.md), [Codex](references/codex.md), [Grok](references/grok.md) and [Hermes](references/hermes.md).
 
 ## Reply
 
-Short declarative sentences. Lead with what changed for Liam, then give engineering detail: file paths, commands and decisive output inline. Give each claim its evidence or label it measured, inferred or guess. Never hand Liam a check you could run. State what was verified, what remains uncertain and any decision needed. Distinguish saved, installed and running changes.
+Short declarative sentences. Lead with what changed for the owner, then give engineering detail: file paths, commands and decisive output inline. Give each claim its evidence or label it measured, inferred or guess. Never hand the owner a check you could run. State what was verified, what remains uncertain and any decision needed. Distinguish saved, installed and running changes.

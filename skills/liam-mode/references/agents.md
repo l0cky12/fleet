@@ -1,17 +1,19 @@
 # Agent assignments
 
-Keep the current lead. GPT-6.3 Astra is the only OpenAI model Liam uses; never assign any other GPT model, even as a fallback. Apply these defaults only to permitted helpers. Explicit choices, named skill requirements and runtime restrictions take priority. No helpers for simple tasks or when prohibited. Never change global settings.
+Keep the current lead. Apply these defaults only to permitted helpers. Explicit choices, named skill requirements and runtime restrictions take priority. No helpers for simple tasks or when prohibited. Never change global settings.
 
-| Assignment | Preferred model | Effort |
+Model names come from the owner's settings, never from this file. Order of precedence: the task, then `~/.config/liam-mode/overrides.md`, then [personal settings](personal.md), then the roles below. When no setting names a model for a role, use the strongest model available to the session that fits it, and say which one ran.
+
+| Assignment | Model | Effort |
 | --- | --- | --- |
-| Bounded lookup, log triage or mechanical edits | GPT-6.3 Astra | medium |
-| Routine implementation and focused regression tests | GPT-6.3 Astra or Claude Sonnet 5.5 | medium |
-| Architecture, difficult diagnosis or cross-service changes | GPT-6.3 Astra or Claude Opus 5.6 | high |
-| Independent correctness review | Opus 5.6 for GPT authors, Astra for Claude authors | high |
-| High-risk review, races, migration recovery or subtle regressions | Astra and Opus 5.6 on distinct questions | xhigh |
-| Reproduce behavior on the actual target | Astra or Sonnet 5.5 with target access | high |
+| Bounded lookup, log triage or mechanical edits | fast, cheap model | medium |
+| Routine implementation and focused regression tests | mid-tier model | medium |
+| Architecture, difficult diagnosis or cross-service changes | strongest model | high |
+| Independent correctness review | strongest model from a different family than the author | high |
+| High-risk review, races, migration recovery or subtle regressions | two strongest models from different families, on distinct questions | xhigh |
+| Reproduce behavior on the actual target | mid-tier model with target access | high |
 
-Prefer a different family from the author. For other authors use either flagship. Independence requires a separate reviewer who did not implement the change. Model diversity alone proves nothing. Use high for judgment and medium for tightly bounded tasks. Raise to xhigh for unresolved ambiguity with serious consequences. Change the hypothesis before spending more effort. Avoid max or persistent unless requested.
+Prefer a different family from the author. If only one family is available, use a fresh session of the strongest model and say the family check did not run. Independence requires a separate reviewer who did not implement the change. Model diversity alone proves nothing. Use high for judgment and medium for tightly bounded tasks. Raise to xhigh for unresolved ambiguity with serious consequences. Change the hypothesis before spending more effort. Avoid max or persistent unless requested.
 
 ## Prepare the brief
 
