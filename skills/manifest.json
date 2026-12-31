@@ -54,5 +54,13 @@
     "category": "engineering",
     "description": "Use for open-ended optimization hunts and recurring autonomous investigations.",
     "path": "hunt"
+  },
+  {
+    "name": "two-strikes",
+    "kind": "custom",
+    "pack": "fleet",
+    "category": "engineering",
+    "description": "Use after two distinct attempted fixes fail to resolve the same underlying error.",
+    "path": "two-strikes"
   }
 ]
