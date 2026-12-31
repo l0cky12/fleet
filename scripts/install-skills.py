@@ -52,9 +52,27 @@ PRECEDENCE = ["custom", "mattpocock-skills", "council", "codex-loose"]
 GROK_MODEL = "grok-4.6"
 GROK_SETTINGS = [("models", "default", GROK_MODEL), ("features", "campaigns", False)]
 
-PLUGINS = [
-    (["claude", "plugin", "marketplace", "add", "anthropics/claude-plugins-official"],
-     ["claude", "plugin", "install", "mattpocock-skills@claude-plugins-official"]),
+# Claude Code plugins the owner stopped using. --plugins turns them off.
+RETIRED_PLUGINS = ["mattpocock-skills@claude-plugins-official",
+                   "frontend-design@claude-plugins-official"]
+
+# Pack skills the owner stopped using. None means the whole pack. Links to them
+# are moved to ~/.fleet-backup. Packs in INSTALL.md also need the `skip` list there,
+# or the next sync links them again.
+RETIRED_PACK_SKILLS = {
+    "replica-skill": None,
+    "ui-ux-pro-max-skill": None,
+    "emilkowalski-skills": frozenset({
+        "animate", "animate-expo", "animation-performance", "apple-design", "choreograph",
+        "emil-design-eng", "find-animation-opportunities", "gestures",
+        "improve-animations", "remove-animations"}),
+}
+
+# Every folder where an agent on these machines looks for skills.
+AGENT_SKILL_DIRS = [
+    ".agents/skills", ".claude/skills", ".codex/skills", ".codex-or-*/skills",
+    ".config/opencode/skills", ".copilot/skills", ".cursor/skills", ".gemini/skills",
+    ".grok/skills", ".hermes/skills/fleet", ".openclaw/skills", ".pi/agent/skills",
 ]
 
 
@@ -92,13 +110,20 @@ def hermes_originals(fleet_dir: Path) -> set:
     return names
 
 
+def grill_in_agents_dir() -> set:
+    # Codex also reads ~/.agents/skills, so a second copy would be listed twice.
+    root = home() / ".agents" / "skills"
+    return {n for n in ("grill-me", "grilling") if (root / n / "SKILL.md").is_file()}
+
+
 TARGETS = [
     Target("claude", on_path_or_dir("claude", ".claude"),
            lambda: home() / ".claude" / "skills",
-           frozenset({"custom", "council"})),
+           frozenset({"custom", "council", "mattpocock-skills"})),
     Target("codex", on_path_or_dir("codex", ".codex"),
            lambda: home() / ".codex" / "skills",
-           frozenset(PRECEDENCE)),
+           frozenset(PRECEDENCE),
+           exclude=lambda d: grill_in_agents_dir()),
     Target("grok", on_path_or_dir("grok", ".grok"),
            lambda: home() / ".grok" / "skills",
            frozenset({"custom"}),
@@ -107,7 +132,7 @@ TARGETS = [
            or (home() / ".claude" / "skills").is_dir()),
     Target("hermes", lambda: (home() / ".hermes").is_dir(),
            lambda: home() / ".hermes" / "skills" / "fleet",
-           frozenset({"custom"}),
+           frozenset({"custom", "mattpocock-skills"}),
            exclude=hermes_originals),
 ]
 
@@ -230,7 +255,7 @@ def install(target: Target, manifest: list, runner: Runner) -> str:
     for name in sorted(chosen):
         if name in skip:
             counts["skipped"] += 1
-            runner.say(f"skip {name}: original already under ~/.hermes/skills")
+            runner.say(f"skip {name}: {target.name} already has its own copy")
             continue
         runner.place(target.name, d / name, chosen[name], counts)
     prune(d, target.name, runner, counts)
@@ -439,15 +464,56 @@ def edit_grok_config(runner: Runner, tomllib) -> str:
     return f"grok config: set {', '.join(changed)} in {path}{note}"
 
 
-def install_plugins(dry: bool):
-    if shutil.which("claude") is None:
-        print("plugins: claude not on PATH, skipping")
-        return
-    for cmds in PLUGINS:
-        for cmd in cmds:
-            print(("[dry-run] " if dry else "") + "run " + " ".join(cmd))
-            if not dry:
-                subprocess.run(cmd, check=False)
+def is_retired_pack_link(entry: Path) -> bool:
+    if not entry.is_symlink():
+        return False
+    # Compare path parts, not the full path: Windows adds a prefix to link targets.
+    parts = Path(os.readlink(entry)).parts
+    if "packs" not in parts or ".fleet" not in parts:
+        return False
+    pack = parts[parts.index("packs") + 1]
+    if pack not in RETIRED_PACK_SKILLS:
+        return False
+    names = RETIRED_PACK_SKILLS[pack]
+    return names is None or parts[-1] in names
+
+
+def retire_pack_skills(runner: Runner) -> str:
+    moved = 0
+    seen = set()
+    for pattern in AGENT_SKILL_DIRS:
+        for d in sorted(home().glob(pattern)):
+            real = os.path.realpath(d)
+            if not d.is_dir() or real in seen:
+                continue
+            seen.add(real)
+            agent = d.relative_to(home()).as_posix().replace("/", "_")
+            for entry in sorted(d.iterdir()):
+                if is_retired_pack_link(entry):
+                    runner.back_up(agent, entry)
+                    moved += 1
+    return f"retired pack skills: {moved} moved to ~/.fleet-backup"
+
+
+def disable_plugins(dry: bool) -> int:
+    """Turn off RETIRED_PLUGINS. Return how many are still on afterwards."""
+    path = home() / ".claude" / "settings.json"
+    if not path.is_file():
+        return 0
+    enabled = json.loads(path.read_text(encoding="utf-8")).get("enabledPlugins", {})
+    claude = shutil.which("claude")
+    failed = 0
+    for name in RETIRED_PLUGINS:
+        if enabled.get(name) is not True:
+            continue
+        print(("[dry-run] " if dry else "") + f"plugins: turn off {name}")
+        if dry:
+            continue
+        if claude is None or subprocess.run(
+                [claude, "plugin", "disable", name, "--scope", "user"], check=False).returncode:
+            print(f"plugins: could not turn off {name}")
+            failed += 1
+    return failed
 
 
 def main() -> int:
@@ -461,7 +527,7 @@ def main() -> int:
     p.add_argument("--uninstall", action="store_true",
                    help="remove symlinks that point into this repo")
     p.add_argument("--plugins", action="store_true",
-                   help="also install mattpocock-skills as a Claude Code plugin")
+                   help="also turn off retired Claude Code plugins")
     args = p.parse_args()
 
     known = {t.name for t in TARGETS}
@@ -493,8 +559,9 @@ def main() -> int:
     install_rules(names, runner)
     if "grok" in names:
         print(install_grok_config(runner))
-    if args.plugins:
-        install_plugins(args.dry_run)
+    print(retire_pack_skills(runner))
+    if args.plugins and disable_plugins(args.dry_run):
+        return 1
     return 0
 
 

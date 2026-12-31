@@ -278,6 +278,61 @@ class PruneTest(unittest.TestCase):
         self.assertEqual(install_skills.retired() & current, set())
 
 
+class RetireTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.home = Path(self.tmp.name)
+        install_skills.home = lambda: self.home
+        for name in ("emilkowalski-skills/skills/animate", "emilkowalski-skills/skills/break-ui",
+                     "replica-skill/replica-recon", "ui-ux-pro-max-skill/.claude/skills/brand"):
+            source = self.home / ".fleet" / "packs" / name
+            source.mkdir(parents=True)
+            for agent in (".claude", ".codex", ".cursor"):
+                d = self.home / agent / "skills"
+                d.mkdir(parents=True, exist_ok=True)
+                (d / source.name).symlink_to(source, target_is_directory=True)
+        (self.home / ".gemini" / "skills" / "animate").mkdir(parents=True)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def names(self, agent):
+        return sorted(p.name for p in (self.home / agent / "skills").iterdir())
+
+    def runner(self, dry=False):
+        return install_skills.Runner(argparse.Namespace(copy=False, force=False, dry_run=dry))
+
+    def test_moves_retired_links_for_every_agent_and_keeps_the_rest(self):
+        self.assertIn("9 moved", install_skills.retire_pack_skills(self.runner()))
+        for agent in (".claude", ".codex", ".cursor"):
+            self.assertEqual(self.names(agent), ["break-ui"])
+        self.assertEqual(self.names(".gemini"), ["animate"])
+        saved = list((self.home / ".fleet-backup").glob("*/.cursor_skills/*"))
+        self.assertEqual(sorted(p.name for p in saved), ["animate", "brand", "replica-recon"])
+        self.assertTrue(all(p.is_dir() for p in saved))
+        self.assertIn(" 0 moved", install_skills.retire_pack_skills(self.runner()))
+
+    def test_dry_run_moves_nothing(self):
+        install_skills.retire_pack_skills(self.runner(dry=True))
+        self.assertEqual(len(self.names(".claude")), 4)
+
+    def test_turns_off_only_enabled_retired_plugins(self):
+        on, off = install_skills.RETIRED_PLUGINS
+        (self.home / ".claude" / "settings.json").write_text(
+            '{"enabledPlugins": {"%s": true, "%s": false, "other@x": true}}' % (on, off))
+        with mock.patch.object(install_skills.shutil, "which", return_value="claude"), \
+                mock.patch.object(install_skills.subprocess, "run") as run:
+            run.return_value.returncode = 0
+            self.assertEqual(install_skills.disable_plugins(False), 0)
+        self.assertEqual([c.args[0][3] for c in run.call_args_list], [on])
+
+    def test_skip_list_covers_every_retired_skill_in_an_installed_pack(self):
+        text = (SCRIPTS.parent / "INSTALL.md").read_text(encoding="utf-8")
+        skip = re.search(r'local skip="([^"]*)"', text)[1].split()
+        for name in install_skills.RETIRED_PACK_SKILLS["emilkowalski-skills"]:
+            self.assertIn(f"emilkowalski-skills/{name}", skip)
+
+
 class RedundantGrokTest(unittest.TestCase):
     def test_prunes_grok_even_when_claude_covers_it(self):
         with tempfile.TemporaryDirectory() as tmp:

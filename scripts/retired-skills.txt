@@ -54,6 +54,7 @@ principle-type-system-discipline
 recall
 reflect
 reframe
+retro
 setup
 sharpen
 show-me-your-work
