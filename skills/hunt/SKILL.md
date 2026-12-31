@@ -3,27 +3,12 @@ name: hunt
 description: Use for open-ended optimization hunts and recurring autonomous investigations.
 ---
 
-# Bound autonomous investigations
+# Run a bounded investigation
 
-Do not cap ordinary implementation or a requested exhaustive audit. Honor
-explicit budgets and completion criteria.
+1. **Set the goal.** Record the baseline, success criteria and deadline with timezone. Default to three rounds or 30 minutes, whichever comes first.
+2. **Test one idea per round.** Compare like inputs, repeat noisy measurements and verify correctness. Wait for completion. Read summaries before full logs.
+3. **Track progress.** Save results, time, rounds left and consecutive misses in the task. Resume the same budget across wakes. Pause if it's missing.
+4. **Stop** at success, the limit, two unproductive rounds or no new idea. Disable and verify only this hunt's authorized schedule. If that fails, flag it and skip future wakes.
+5. **Report** the best verified change, uncertainty, stop reason and next experiment.
 
-- State the goal, evidence of success, baseline and scope before starting.
-  Default to three rounds or 30 minutes, whichever comes first. Record an
-  absolute deadline with timezone. For recurring work use one shared budget
-  across wakes. Never create a schedule without a request.
-- Before each round check the deadline, remaining budget and prior results.
-  Test one new hypothesis with comparable inputs. For performance changes,
-  repeat noisy measurements and check correctness. For research, count new
-  verified evidence. A small reproducible improvement can matter.
-- Wait for jobs to finish instead of repeatedly checking status. Read summaries
-  and matching lines first. Keep complete evidence available for follow-up.
-- Record hypothesis, result, elapsed time, remaining rounds and consecutive
-  misses. Stop at success, budget exhaustion, two consecutive rounds without
-  meaningful progress or no viable new hypothesis.
-- Persist that record in the task before returning. If a recurring run cannot
-  recover its budget, pause investigation instead of resetting it. At a stop,
-  disable only this hunt's own authorized schedule and verify it. If unavailable,
-  report that the schedule may still wake and do no further work on later wakes.
-- Report baseline, best verified result, uncertainty, reason for stopping and
-  the next promising experiment. Do not extend the budget automatically.
+Honor explicit budgets. Never extend or schedule work unasked. Exempt ordinary builds and requested exhaustive audits.
