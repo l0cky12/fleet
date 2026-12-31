@@ -8,7 +8,7 @@ Principles come from [pstack 1.0.4](https://github.com/michael-denyer/pstack-cla
 
 - `manifest.json` is the machine-readable list that `scripts/install-skills.py` reads.
 
-## Skills (44)
+## Skills (45)
 
 | Skill | Source | Category | What it does |
 |---|---|---|---|
@@ -31,6 +31,7 @@ Principles come from [pstack 1.0.4](https://github.com/michael-denyer/pstack-cla
 | [`babysit`](babysit/SKILL.md) | pstack-claude | engineering | Use when asked to shepherd an open PR through checks and review. |
 | [`show-me-your-work`](show-me-your-work/SKILL.md) | pstack-claude | engineering | Use when asked for a decision log during extended work. |
 | [`liam-mode`](liam-mode/SKILL.md) | fleet | engineering | Use only when Liam Mode is requested. Choose a focused workflow and verify the outcome. |
+| [`setup-liam-mode`](setup-liam-mode/SKILL.md) | fleet | engineering | Use when asked to view or customize Liam Mode's models, effort levels, review gates or validation share. |
 | [`setup-pstack`](setup-pstack/SKILL.md) | pstack-claude | engineering | Use when explicitly asked to configure pstack model roles or session routing. |
 | [`principle-attack-the-premise`](principle-attack-the-premise/SKILL.md) | pstack-claude | engineering | Apply when two or more fixes that share one premise have failed the same gate. Write the premise down and test it directly before you write another fix that assumes it. |
 | [`principle-boundary-discipline`](principle-boundary-discipline/SKILL.md) | pstack-claude | engineering | Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions. |

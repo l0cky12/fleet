@@ -152,6 +152,14 @@
     "path": "liam-mode"
   },
   {
+    "name": "setup-liam-mode",
+    "kind": "custom",
+    "pack": "fleet",
+    "category": "engineering",
+    "description": "Use when asked to view or customize Liam Mode's models, effort levels, review gates or validation share.",
+    "path": "setup-liam-mode"
+  },
+  {
     "name": "setup-pstack",
     "kind": "custom",
     "pack": "pstack-claude",

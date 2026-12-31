@@ -24,3 +24,7 @@ Start fresh for independent reviews, new hypotheses, retries and final rechecks.
 ## Missing reviewer
 
 Check availability before dispatch. If a model, effort, access path or independent reviewer is unavailable, retain valid results, name the gap and continue unrelated checks. Never silently substitute, lower effort or turn self-review into approval. Use an authorized alternative only when the runtime allows it. Otherwise request a specific decision if needed. An unmet required gate blocks merge and deployment.
+
+## Overrides
+
+If `~/.config/liam-mode/overrides.md` exists, read it before assigning helpers. Its entries replace the matching defaults above, but never make self-review count as independent or unblock a required gate.
