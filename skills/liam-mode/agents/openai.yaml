@@ -1,0 +1,6 @@
+interface:
+  display_name: "Liam Mode"
+  short_description: "Choose a focused workflow and verify the result"
+  default_prompt: "Use $liam-mode to finish the requested task and show what you verified."
+policy:
+  allow_implicit_invocation: false

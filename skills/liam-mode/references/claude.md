@@ -1,0 +1,1 @@
+Check active project and user settings separately. A startup instruction can come from the native pstack plugin. Do not assume this skill replaced it. While pstack's hook is on, its routing wins unless Liam names this skill. Keep existing model choices. Use only tools present in this session.
