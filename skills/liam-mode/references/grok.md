@@ -1,0 +1,1 @@
+Resolve tools from the live session. Do not assume Claude tool names or hooks work here. Check whether a skill is already visible via Claude before installing another copy. Report capabilities that cannot be verified.
