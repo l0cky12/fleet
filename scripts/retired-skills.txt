@@ -1,17 +1,13 @@
 # Skills fleet used to ship, one per line. install-skills.py backs up --copy
 # folders with these names when run with --force. Add a name when you delete
 # a skill folder. Lines starting with # are ignored.
-architect
-arena
 automate-me
 bro
 create-formal-verification-skill
-deslop
 fix-ci
 fix-merge-conflicts
 get-pr-comments
 how
-interrogate
 in-your-own-words
 ketchup-video
 locky-help
@@ -25,14 +21,11 @@ retro
 setup
 sharpen
 statechart
-swarm
 tdd
 teach
-technical-writing
 thermo-nuclear-code-quality-review
 thermo-nuclear-review
 thermos
 typescript-best-practices
-unslop
 what-did-i-get-done
 why

@@ -262,7 +262,7 @@ class PruneTest(unittest.TestCase):
 
     def test_retired_copy_needs_force(self):
         self.make_copy("locky-mode")
-        self.make_copy("architect")  # removed in an earlier PR
+        self.make_copy("sharpen")  # removed in an earlier PR
         self.make_copy("my-own")
         self.assertEqual(self.run_prune(), 0)
         self.assertTrue((self.dir / "locky-mode" / "SKILL.md").is_file())

@@ -38,6 +38,16 @@ class CatalogTest(unittest.TestCase):
         self.assertTrue(available)
         self.assertCountEqual(["principle-" + name for name in triggers], available)
 
+    def test_liam_mode_core_skills_ship_in_fleet(self):
+        core = ["unslop", "deslop", "technical-writing", "architect", "swarm", "arena", "interrogate"]
+        text = "".join(p.read_text(encoding="utf-8") for p in (SKILLS / "liam-mode").rglob("*.md"))
+        for name in core:
+            self.assertIn(name, folders(), f"{name} must ship in Fleet so Liam Mode works without pstack")
+            self.assertIn(f"`{name}`", text, f"liam-mode never routes to {name}")
+            body = read(f"{name}/SKILL.md")
+            for stale in ("pstack-models.md", "platform mapping", "poteto-mode"):
+                self.assertNotIn(stale, body, f"{name} still depends on pstack: {stale}")
+
     def test_readme_lists_every_manifest_skill(self):
         manifest = json.loads(read("manifest.json"))
         readme = read("README.md")

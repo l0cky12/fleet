@@ -358,5 +358,61 @@
     "category": "engineering",
     "description": "Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, exhaust variants, derive from authoritative schemas.",
     "path": "principle-type-system-discipline"
+  },
+  {
+    "name": "unslop",
+    "kind": "custom",
+    "pack": "pstack-claude",
+    "category": "engineering",
+    "description": "Cut AI tells from any writing.",
+    "path": "unslop"
+  },
+  {
+    "name": "deslop",
+    "kind": "custom",
+    "pack": "pstack-claude",
+    "category": "engineering",
+    "description": "Remove AI-generated code slop and clean up code style.",
+    "path": "deslop"
+  },
+  {
+    "name": "technical-writing",
+    "kind": "custom",
+    "pack": "pstack-claude",
+    "category": "engineering",
+    "description": "Layered technical-writing standard for docs, PR descriptions and commit messages.",
+    "path": "technical-writing"
+  },
+  {
+    "name": "architect",
+    "kind": "custom",
+    "pack": "pstack-claude",
+    "category": "engineering",
+    "description": "Sketch types, signatures and module structure before code, then keep the sketch honest as implementation fills in.",
+    "path": "architect"
+  },
+  {
+    "name": "swarm",
+    "kind": "custom",
+    "pack": "fleet",
+    "category": "engineering",
+    "description": "Fan out N parallel helpers, wait for all of them, and return one report. Use for 'swarm this'.",
+    "path": "swarm"
+  },
+  {
+    "name": "arena",
+    "kind": "custom",
+    "pack": "fleet",
+    "category": "engineering",
+    "description": "Run N parallel candidates at the same task, pick a base and graft the best parts of the rest. Use for 'arena this'.",
+    "path": "arena"
+  },
+  {
+    "name": "interrogate",
+    "kind": "custom",
+    "pack": "fleet",
+    "category": "engineering",
+    "description": "Adversaries try to break a change or design, and only findings proven by a run survive. Use for 'interrogate' or 'adversarial review'.",
+    "path": "interrogate"
   }
 ]
