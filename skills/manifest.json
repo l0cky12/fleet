@@ -12,7 +12,7 @@
     "kind": "vendor",
     "pack": "council",
     "category": "",
-    "description": "Trigger this if the user says 'council'.",
+    "description": "Use when asked for council on any topic.",
     "path": "council"
   },
   {
