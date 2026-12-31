@@ -6,7 +6,7 @@ Everything else from pstack, including `poteto-mode`, `thermos`, `unslop`, `baby
 
 - `manifest.json` is the machine-readable list that `scripts/install-skills.py` reads.
 
-## Skills (6)
+## Skills (7)
 
 | Skill | Source | Category | What it does |
 |---|---|---|---|
@@ -16,3 +16,4 @@ Everything else from pstack, including `poteto-mode`, `thermos`, `unslop`, `baby
 | [`audit-agent-text`](audit-agent-text/SKILL.md) | fleet | engineering | Cut a repo's agent-facing text (AGENTS.md, skills, rules, spec docs) down to what earns its context window, then test what is left across Claude, Codex and Grok. |
 | [`sol-loop`](sol-loop/SKILL.md) | fleet | engineering | Review a diff for up to 3 rounds at medium effort. Codex chats use Claude Opus 5.6. Other chats use GPT-6.3 Astra. Use when the user says "sol loop". |
 | [`pr-watch`](pr-watch/SKILL.md) | fleet | engineering | Use when asked to watch a PR or when the requested action depends on checks or reviews. |
+| [`hunt`](hunt/SKILL.md) | fleet | engineering | Use for open-ended optimization hunts and recurring autonomous investigations. |

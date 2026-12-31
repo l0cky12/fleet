@@ -46,5 +46,13 @@
     "category": "engineering",
     "description": "Use when asked to watch a PR or when the requested action depends on checks or reviews.",
     "path": "pr-watch"
+  },
+  {
+    "name": "hunt",
+    "kind": "custom",
+    "pack": "fleet",
+    "category": "engineering",
+    "description": "Use for open-ended optimization hunts and recurring autonomous investigations.",
+    "path": "hunt"
   }
 ]
