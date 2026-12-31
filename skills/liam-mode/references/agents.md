@@ -5,13 +5,13 @@ Keep the current lead. Apply these defaults only to permitted helpers. Explicit 
 | Assignment | Preferred model | Effort |
 | --- | --- | --- |
 | Bounded lookup, log triage or mechanical edits | GPT-6.2 Sol | medium |
-| Routine implementation and focused regression tests | GPT-6.2 Sol or Claude Sonnet 5.5 | high |
+| Routine implementation and focused regression tests | GPT-6.2 Sol or Claude Sonnet 5.5 | medium |
 | Architecture, difficult diagnosis or cross-service changes | GPT-6.3 Astra or Claude Opus 5.6 | high |
 | Independent correctness review | Opus 5.6 for GPT authors, Astra for Claude authors | high |
 | High-risk review, races, migration recovery or subtle regressions | Astra and Opus 5.6 on distinct questions | xhigh |
 | Reproduce behavior on the actual target | Sol or Sonnet 5.5 with target access | high |
 
-Prefer a different family from the author. For other authors use either flagship. Independence requires a separate reviewer who did not implement the change. Model diversity alone proves nothing. Use high for judgment, medium for tightly bounded tasks. Raise to xhigh for unresolved ambiguity with serious consequences. Change the hypothesis before spending more effort. Avoid max or persistent unless requested.
+Prefer a different family from the author. For other authors use either flagship. Independence requires a separate reviewer who did not implement the change. Model diversity alone proves nothing. Use high for judgment and medium for tightly bounded tasks. Raise to xhigh for unresolved ambiguity with serious consequences. Change the hypothesis before spending more effort. Avoid max or persistent unless requested.
 
 ## Prepare the brief
 
@@ -28,3 +28,5 @@ Check availability before dispatch. If a model, effort, access path or independe
 ## Overrides
 
 If `~/.config/liam-mode/overrides.md` exists, read it before assigning helpers. Its entries replace the matching defaults above, but never make self-review count as independent or unblock a required gate.
+
+Briefs follow [helper rules](worker.md). Dispatch helpers in the background with full tool access and pass file pointers instead of inlined context. A helper reported completed may still have live children, so confirm it stopped before reassigning its work.
