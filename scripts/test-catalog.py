@@ -32,6 +32,12 @@ class CatalogTest(unittest.TestCase):
         for path in resources:
             self.assertTrue((root / path).read_text(encoding="utf-8").strip())
 
+    def test_liam_mode_routes_every_fleet_principle(self):
+        available = {p.parent.name for p in SKILLS.glob("principle-*/SKILL.md")}
+        triggers = re.findall(r"^- `([a-z-]+)` — ", read("liam-mode/SKILL.md"), re.M)
+        self.assertTrue(available)
+        self.assertCountEqual(["principle-" + name for name in triggers], available)
+
     def test_readme_lists_every_manifest_skill(self):
         manifest = json.loads(read("manifest.json"))
         readme = read("README.md")
