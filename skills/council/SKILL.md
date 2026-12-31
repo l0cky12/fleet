@@ -5,6 +5,16 @@ description: Trigger this if the user says 'council'.
 
 # Council
 
+For a new design without a chosen direction, show three inexpensive mockups
+before convening reviewers. Wait for a choice unless the user delegated that
+decision. Skip this step for an existing design review or a supplied direction.
+Review the chosen design once by default.
+
+Use high effort and at most two rounds for routine reviews. For security or
+major architecture reviews use xhigh and up to five rounds. Apply the selected
+effort to every example below. Explicit user instructions on effort, scope,
+rounds or required approval take priority. Never treat a cap as approval.
+
 Before an audit, address outstanding PR comments, fix known issues, and run
 relevant checks. Give council the updated implementation; do not defer known
 fixes until reviews return. If the user wants to discard the implementation
@@ -13,7 +23,7 @@ and explore new ideas, skip fixes to code being replaced.
 Bring in three delegates to help with the user's request, usually for review
 or feedback. If the user's instructions name council members, use those.
 Otherwise use the latest Claude Opus, the latest GPT Sol, and the latest GPT
-Astra model, each at `xhigh` reasoning effort. Grok is not a council member.
+Astra model, each at `high` reasoning effort. Grok is not a council member.
 
 In T3 Code, call `orchestrator_capabilities` with `search` set to `opus`,
 `sol` and `astra` to find each one. Then call `delegate_task` once per member,
@@ -21,19 +31,19 @@ in parallel:
 
 | Member | Provider | Effort option |
 | --- | --- | --- |
-| Opus | `claudeAgent` | `effort`: `xhigh` |
-| Sol | `codex` | `reasoningEffort`: `xhigh` |
-| Astra | `codex` | `reasoningEffort`: `xhigh` |
+| Opus | `claudeAgent` | `effort`: `high` |
+| Sol | `codex` | `reasoningEffort`: `high` |
+| Astra | `codex` | `reasoningEffort`: `high` |
 
-Elsewhere, run Opus with the harness's subagent tool at effort `xhigh`. Run
+Elsewhere, run Opus with the harness's subagent tool at effort `high`. Run
 Sol and Astra through the Codex CLI, once each:
 
 ```bash
-codex exec -s read-only -m <model id> -c model_reasoning_effort="xhigh" \
+codex exec -s read-only -m <model id> -c model_reasoning_effort="high" \
   --ephemeral -C <repo> -o <reply-file> "<brief>"
 ```
 
-If a chosen model is missing, does not accept `xhigh`, you cannot reach a
+If a chosen model is missing, does not accept `high`, you cannot reach a
 provider, or a named member is unavailable, report it instead of
 substituting.
 
@@ -69,22 +79,21 @@ Stopped: agreed
 ```
 
 Name each delegate by the model id it ran on.
-Write `Stopped: agreed` when the loop ended early, or `Stopped: round 5 cap` when the cap ended it.
+Write `Stopped: agreed` when the loop ended early, or `Stopped: round N cap` at the cap, replacing N with the actual count. For any other stop, give the actual reason.
 If a delegate gives no score, write `no score`. Do not invent one.
 If the PR is open, edit the description. Do not post a comment for this.
 If there is no PR, put the same results in the final reply only.
 
 If you agree with their recommendations, make the changes and request a fresh
-review after. Repeat until all delegates are satisfied or round 5 ends,
-whichever comes first.
+review only if another round remains and the stopping conditions below do not apply.
 
 Round cap:
-- Run at most 5 rounds. This cap beats any "until 10/10" or "until they
-  agree" wording in the request. Only the user can name a different number.
+- Use the applicable limit above. Report any unmet score or approval gate
+  and leave gated actions pending.
 - Say which round you are on in every update.
 - Fix a finding only if it is a bug or breaks something the user asked for.
   Put taste and polish items in a "not done" list. Do not fix them.
-- Stop before round 5 if all three scores reach the target and every finding is
+- Stop early if all three scores reach the target and every finding is
   minor, or if the same finding comes back two rounds in a row. The target is
   N from `council N`, or 9 when the user gave none.
 - After the last round, stop. Do not start another one. Report the final
