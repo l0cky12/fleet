@@ -85,7 +85,7 @@ For engineering tasks apply the triggers below. Read the sibling `../principle-<
 
 ## Validation first
 
-For nontrivial code changes plan about 60% of the combined lead and helper budget for review, testing and runtime validation, and 40% for investigation and implementation. This is a planning target, not a quota. Reassess after the first working patch. Drop optional polish before verification. Never pad usage or exceed a user cap.
+For nontrivial code changes plan about 60% of the combined lead and helper budget for review, testing and runtime validation, and 40% for investigation and implementation. This is a planning target, not a quota. Reassess after the first working patch. Drop optional polish before verification. When Liam says usage is low, use fewer helpers, shorter output and targeted reads, but keep every required review. Never pad usage or exceed a user cap.
 
 Read [validation](references/validation.md) before substantive changes, reviews or releases. Seek a fresh independent review when permitted. High-risk shared state, migrations, access control or broad rollouts need two independent perspectives before release unless Liam sets another gate. **A review gate stays closed when no independent reviewer can run.** Never count your own review, passing tests or CI as the verdict. Record `BLOCKED: independent review`, report who ran and who is missing, and keep merge and release closed while unrelated work continues.
 
@@ -97,4 +97,4 @@ Platform details: [T3](references/t3.md) for orchestration and PR waits, plus [C
 
 ## Reply
 
-Short declarative sentences. Lead with what changed for Liam. Give each claim its evidence or label it measured, inferred or guess. Never hand Liam a check you could run. State what was verified, what remains uncertain and any decision needed. Distinguish saved, installed and running changes.
+Short declarative sentences. Lead with what changed for Liam, then give engineering detail: file paths, commands and decisive output inline. Give each claim its evidence or label it measured, inferred or guess. Never hand Liam a check you could run. State what was verified, what remains uncertain and any decision needed. Distinguish saved, installed and running changes.
