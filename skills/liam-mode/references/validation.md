@@ -1,3 +1,5 @@
+Default budget: about 60% of the combined lead and helper tokens for review, testing and runtime validation, and 40% for investigation and implementation. A planning target, not a quota. `~/.config/liam-mode/overrides.md` may change it.
+
 # Validation
 
 1. **Before coding**, map each requirement to an observable result, failure example and check. Pin the base, candidate and target. Identify which checks require special access. For read-only or no-test work respect limits and label missing evidence.

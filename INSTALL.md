@@ -111,6 +111,8 @@ There is no uninstall command in 4.13.2. To remove it, delete `~/.claude/skills/
 
 pstack is [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude), a port of Lauren Tan's pstack. It replaced Locky, Fleet's old fork of it, on 2026-12-15. It installs through each agent's own plugin command, so it is not in the table and its skills are not linked by `install_pack`. Skills show up as `pstack:<name>`, such as `pstack:poteto-mode`, `pstack:thermos` and `pstack:unslop`. The plugin also adds a SessionStart hook that tells the agent to route tasks through `poteto-mode`.
 
+Liam Mode is opt-in and never starts on its own, so while that hook is on, pstack's routing wins unless the owner names `liam-mode`. To switch, run `pstack:setup-pstack` and turn its SessionStart hook off, then invoke `liam-mode` by name. Keep the plugin installed so its other skills stay available. To go back, turn the hook on again. Do not change either on your own.
+
 Reviewed on 2026-12-15 at 0.9.188, pstack commit `843f044e93e711ab78a4dbbf617570ca0873f676`. `scripts/install-pstack.sh` reads that commit from this line. All three agents install from a local checkout at that commit, so nothing newer loads until someone reviews it and changes the commit here. The SessionStart hooks make no network calls. Some `poteto-mode` scripts do. They need `bun`, the first run downloads their npm dependencies through `bun install`, and the PR watcher calls GitHub through `gh api`.
 
 Run this. It handles only the agents on this machine, and a second run changes nothing:
