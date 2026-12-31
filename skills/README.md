@@ -11,7 +11,7 @@ Everything else from pstack, including `poteto-mode`, `thermos`, `unslop`, `baby
 | Skill | Source | Category | What it does |
 |---|---|---|---|
 | [`retro`](retro/SKILL.md) | mattpocock-skills | engineering | Conduct a retrospective on a coding session. |
-| [`council`](council/SKILL.md) | council |  | Review or feedback from three delegates at xhigh effort: the newest Claude Opus, GPT Sol and GPT Astra. Trigger this if the user says 'council'. |
+| [`council`](council/SKILL.md) | council |  | Use when asked for council on any topic. |
 | [`teach-visual`](teach-visual/SKILL.md) | pstack-claude | productivity | Teach a topic, change, or system as one self-contained HTML page built for ADHD readers: short color-coded cards, a step-by-step diagram, real command output, and a focus mode. Use for "teach me X" or "explain X visually". |
 | [`audit-agent-text`](audit-agent-text/SKILL.md) | fleet | engineering | Cut a repo's agent-facing text (AGENTS.md, skills, rules, spec docs) down to what earns its context window, then test what is left across Claude, Codex and Grok. |
 | [`sol-loop`](sol-loop/SKILL.md) | fleet | engineering | Review a diff for up to 3 rounds at medium effort. Codex chats use Claude Opus 5.6. Other chats use GPT-6.3 Astra. Use when the user says "sol loop". |
