@@ -72,6 +72,7 @@ RETIRED_PACK_SKILLS = {
 AGENT_SKILL_DIRS = [
     ".agents/skills", ".claude/skills", ".codex/skills", ".codex-or-*/skills",
     ".config/opencode/skills", ".copilot/skills", ".cursor/skills", ".gemini/skills",
+    ".gemini/config/skills",
     ".grok/skills", ".hermes/skills/fleet", ".openclaw/skills", ".pi/agent/skills",
 ]
 
@@ -134,6 +135,11 @@ TARGETS = [
            lambda: home() / ".hermes" / "skills" / "fleet",
            frozenset({"custom", "mattpocock-skills"}),
            exclude=hermes_originals),
+    # The agy CLI reads this folder, and T3 Code points every Antigravity
+    # provider's profile at it.
+    Target("antigravity", lambda: shutil.which("agy") is not None,
+           lambda: home() / ".gemini" / "config" / "skills",
+           frozenset({"custom", "council", "mattpocock-skills"})),
 ]
 
 

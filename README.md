@@ -1,6 +1,6 @@
 # fleet
 
-This repo describes every machine on the tailnet except wazuh, and it holds the agent skills for those machines. Clone it on a new machine and run one command to get your skills into Claude Code, Codex, Grok, and Hermes.
+This repo describes every machine on the tailnet except wazuh, and it holds the agent skills for those machines. Clone it on a new machine and run one command to get your skills into Claude Code, Codex, Grok, Hermes, and Antigravity.
 
 | Folder | What's in it |
 |---|---|
@@ -28,6 +28,7 @@ Skills are symlinked into the repo, so `git pull` updates them everywhere. Each 
 | Codex | `~/.codex/skills` | custom skills and every vendor pack |
 | Grok | `~/.grok/skills` | nothing when Claude Code is present, because Grok already reads `~/.claude/skills` |
 | Hermes | `~/.hermes/skills/fleet` | custom skills that aren't already there |
+| Antigravity (`agy`) | `~/.gemini/config/skills` | the same as Claude Code. T3 Code's Antigravity providers read this folder too. |
 
 Fleet has no global agent rules right now. To add some, write them in `rules/AGENTS.md`, commit, then `git pull` and run `python3 scripts/install-skills.py` on each machine:
 
