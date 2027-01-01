@@ -32,6 +32,7 @@ Collected with `scripts/host-facts.sh` on 2026-11-07.
 | Codex | 0.167.0 | `~/.codex/skills` |
 | Grok | 1.0.77 | plugin `mattpocock-skills`, and it also reads `~/.claude/skills` |
 | Hermes Agent | 0.22.6 | `~/.hermes/skills` (origin of the `hermes` custom skills) |
+| Antigravity (`agy`) | 1.6.7 | `~/.gemini/config/skills`. T3 Code's provider has its own profile, which reads that folder too |
 | Docker | 29.9.0 | |
 | Node / Python | 22.22.3 / 3.13.5 | |
 

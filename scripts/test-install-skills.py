@@ -278,6 +278,20 @@ class PruneTest(unittest.TestCase):
         self.assertEqual(install_skills.retired() & current, set())
 
 
+class AntigravityTest(unittest.TestCase):
+    def test_links_skills_where_agy_and_t3_profiles_read_them(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            install_skills.home = lambda: Path(tmp)
+            [target] = [t for t in install_skills.TARGETS if t.name == "antigravity"]
+            args = argparse.Namespace(copy=False, force=False, dry_run=False)
+            runner = install_skills.Runner(args)
+            install_skills.install(target, install_skills.load_manifest(), runner)
+            skill = Path(tmp) / ".gemini" / "config" / "skills" / "liam-mode" / "SKILL.md"
+            self.assertTrue(skill.is_file())
+            again = install_skills.install(target, install_skills.load_manifest(), runner)
+            self.assertIn("antigravity: 0 linked, 0 replaced", again)
+
+
 class RetireTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

@@ -31,4 +31,18 @@ if command -v grok >/dev/null; then
   grep -qF "[local: $d/plugins/pstack]" <<<"$list" || grok plugin install "$d/plugins/pstack" --trust
   grok plugin enable pstack
 fi
+if command -v agy >/dev/null; then
+  # Antigravity bills a plugin's agents at a higher rate, so pstack says to leave
+  # agents/ out. T3 Code gives each Antigravity provider its own profile folder,
+  # and plugins load only from the profile in use, so install into every one.
+  # Installing again replaces the copy and keeps a disabled plugin disabled.
+  stage=$(mktemp -d)
+  trap 'rm -rf "$stage"' EXIT
+  cp -R "$d/plugins/pstack" "$stage/pstack"
+  rm -rf "$stage/pstack/agents"
+  for g in "$HOME/.gemini" "${T3CODE_HOME:-$HOME/.t3}"/userdata/providers/antigravity/*; do
+    [ "$g" = "$HOME/.gemini" ] || [ -d "$g" ] || continue
+    agy --gemini_dir="$g" plugin install "$stage/pstack"
+  done
+fi
 echo "pstack: at $c"

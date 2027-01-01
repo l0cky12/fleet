@@ -7,7 +7,7 @@ This file is for an AI agent. Read all of it, then follow it in order. If a step
 1. Fleet's own skills, with `scripts/install-skills.py`.
 2. The third-party skill packs in the table below. Each is pinned to one commit and fetched from its upstream repo. Fleet does not hold copies of them.
 3. Impeccable, a design skill, pinned to one npm version (section 3b).
-4. pstack, installed as a native plugin in Claude Code, Codex and Grok (section 3c).
+4. pstack, installed as a native plugin in Claude Code, Codex, Grok and Antigravity (section 3c).
 
 ## Rules
 
@@ -43,7 +43,7 @@ The installer also moves links to retired pack skills (`RETIRED_PACK_SKILLS`) ou
 
 ## 3. Install each pack
 
-Define this function, then call it once per row of the table: `install_pack <Pack> <Repo> <Commit> '<Skills inside>'`, with the last cell in single quotes exactly as written. For the first row that is `install_pack emilkowalski-skills https://github.com/emilkowalski/skills f2a50de0df80919bea4a498af1c7d2b38bce5ebf 'skills/*'`. It links into every agent whose home folder exists on this machine (`~/.claude`, `~/.codex`, `~/.hermes`): Claude Code (`~/.claude/skills`), Codex (`~/.codex/skills`) and Hermes (`~/.hermes/skills/fleet`). Grok reads Claude's folder, so it needs nothing extra. It does not link the skills on its `skip` list, and it prints `skipped by the owner` for each one.
+Define this function, then call it once per row of the table: `install_pack <Pack> <Repo> <Commit> '<Skills inside>'`, with the last cell in single quotes exactly as written. For the first row that is `install_pack emilkowalski-skills https://github.com/emilkowalski/skills f2a50de0df80919bea4a498af1c7d2b38bce5ebf 'skills/*'`. It links into every agent whose home folder exists on this machine (`~/.claude`, `~/.codex`, `~/.hermes`, `~/.gemini/config`): Claude Code (`~/.claude/skills`), Codex (`~/.codex/skills`), Hermes (`~/.hermes/skills/fleet`) and Antigravity (`~/.gemini/config/skills`). Grok reads Claude's folder, so it needs nothing extra. It does not link the skills on its `skip` list, and it prints `skipped by the owner` for each one.
 
 ```bash
 install_pack() { # name repo commit glob
@@ -52,6 +52,7 @@ install_pack() { # name repo commit glob
   [ -d "$HOME/.claude" ] && agents+=("$HOME/.claude/skills")
   [ -d "$HOME/.codex" ] && agents+=("$HOME/.codex/skills")
   [ -d "$HOME/.hermes" ] && agents+=("$HOME/.hermes/skills/fleet")
+  [ -d "$HOME/.gemini/config" ] && agents+=("$HOME/.gemini/config/skills")
   [ -d "$dir/.git" ] || { git init -q "$dir" && git -C "$dir" remote add origin "$repo"; } || return 1
   git -C "$dir" fetch -q --depth 1 origin "$sha" && git -C "$dir" checkout -q --detach "$sha" || return 1
   [ "$(git -C "$dir" rev-parse HEAD)" = "$sha" ] || { echo "$name: wrong commit"; return 1; }
@@ -113,7 +114,7 @@ pstack is [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstac
 
 Liam Mode is opt-in and never starts on its own, so while that hook is on, pstack's routing wins unless the owner names `liam-mode`. To switch, run `pstack:setup-pstack` and turn its SessionStart hook off, then invoke `liam-mode` by name. Keep the plugin installed so its other skills stay available. To go back, turn the hook on again. Do not change either on your own.
 
-Reviewed on 2026-12-15 at 0.9.188, pstack commit `843f044e93e711ab78a4dbbf617570ca0873f676`. `scripts/install-pstack.sh` reads that commit from this line. All three agents install from a local checkout at that commit, so nothing newer loads until someone reviews it and changes the commit here. The SessionStart hooks make no network calls. Some `poteto-mode` scripts do. They need `bun`, the first run downloads their npm dependencies through `bun install`, and the PR watcher calls GitHub through `gh api`.
+Reviewed on 2026-12-15 at 0.9.188, pstack commit `843f044e93e711ab78a4dbbf617570ca0873f676`. `scripts/install-pstack.sh` reads that commit from this line. All four agents install from a local checkout at that commit, so nothing newer loads until someone reviews it and changes the commit here. The SessionStart hooks make no network calls. Some `poteto-mode` scripts do. They need `bun`, the first run downloads their npm dependencies through `bun install`, and the PR watcher calls GitHub through `gh api`.
 
 Run this. It handles only the agents on this machine, and a second run changes nothing:
 
@@ -125,7 +126,9 @@ The weekly sync runs the same script before it relinks fleet's skills, so a mach
 
 If a marketplace named `pstack-claude` already points somewhere else, such as GitHub, the script stops at the `add` step. Tell the owner. Hermes has no pstack plugin, so it gets nothing.
 
-Check: `claude plugin list`, `codex plugin list` and `grok plugin list` each show `pstack` enabled, and the checkout is at the commit above. Enabled does not mean routing works yet:
+Antigravity plugins load only from the profile in use, so the script installs pstack into `~/.gemini` for the `agy` CLI and into each T3 Code Antigravity profile under `~/.t3/userdata/providers/antigravity/`. Rerun it after you add another Antigravity provider in T3 Code. It leaves out pstack's `agents/` folder, as pstack's own installer does, because Antigravity bills plugin agents at a higher rate.
+
+Check: `claude plugin list`, `codex plugin list`, `grok plugin list` and `agy plugin list` each show `pstack` enabled, and the checkout is at the commit above. Enabled does not mean routing works yet:
 
 - Codex runs the routing hook only after the owner trusts it. Tell them to open `/hooks` in Codex and trust "Loading pstack routing".
 - Grok has no hook. It gets a routing hint in a skill description, which the model may ignore. Tell the owner to call `poteto-mode` by name in Grok when they want it.
@@ -135,7 +138,7 @@ To update, review the new commit, change it here in a pull request, then rerun t
 ## 4. Check it worked
 
 ```bash
-for t in ~/.claude/skills ~/.codex/skills ~/.hermes/skills/fleet; do
+for t in ~/.claude/skills ~/.codex/skills ~/.hermes/skills/fleet ~/.gemini/config/skills; do
   [ -d "$t" ] || continue
   n=0
   for l in "$t"/*; do
@@ -179,7 +182,7 @@ Check it: `systemctl --user list-timers fleet-sync.timer` shows the next run, an
 First turn off the timer with `systemctl --user disable --now fleet-sync.timer`.
 
 ```bash
-for t in ~/.claude/skills ~/.codex/skills ~/.hermes/skills/fleet; do
+for t in ~/.claude/skills ~/.codex/skills ~/.hermes/skills/fleet ~/.gemini/config/skills; do
   for l in "$t"/*; do
     [ -L "$l" ] || continue
     case "$(readlink "$l")" in "$HOME"/.fleet/packs/*) rm "$l";; esac
